@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#526b50" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Språkflödet</title>
+  <title>Korn</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23526b50'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23f9f7f2'%3E%E2%97%88%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="style.css" />
@@ -14,94 +15,45 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <button id="brandBtn" class="brand" type="button">Språkflödet</button>
-      <nav class="top-actions" aria-label="Huvudmeny">
-        <button id="mixToggleBtn" class="icon-pill" type="button" aria-expanded="false" aria-controls="mixPanel">
-          🎛️ Språkmix
-        </button>
-        <button id="savedToggleBtn" class="icon-pill" type="button" aria-pressed="false">
-          ⭐ Sparade <span id="savedCount" class="count-badge">0</span>
-        </button>
-      </nav>
+      <button id="brandBtn" class="brand" type="button" aria-label="Korn – tillbaka till toppen">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <span>Korn</span>
+      </button>
+      <button id="savedToggleBtn" class="icon-pill" type="button" aria-pressed="false">
+        <span aria-hidden="true">☆</span>
+        <span>Guldkorn</span>
+        <span id="savedCount" class="count-badge">0</span>
+      </button>
     </div>
 
-    <div id="typeFilterBar" class="filter-bar" role="tablist" aria-label="Filtrera inläggstyp">
-      <button class="filter-chip is-active" data-filter="all" type="button">Alla</button>
-      <button class="filter-chip" data-filter="post" type="button">Inlägg</button>
-      <button class="filter-chip" data-filter="vocab" type="button">Glosövningar</button>
-      <button class="filter-chip" data-filter="quiz" type="button">Snabbquiz</button>
-    </div>
+    <div id="subjectFilterBar" class="subject-bar" aria-label="Filtrera på ämne"></div>
   </header>
-
-  <!-- Panel för språkfördelning -->
-  <section id="mixPanel" class="mix-panel hidden" aria-label="Styr språkfördelning">
-    <div class="mix-panel-inner">
-      <div class="mix-header">
-        <div>
-          <h2>Språkfördelning i flödet</h2>
-          <p class="muted">Styr hur ofta inlägg och övningar med respektive språk dyker upp. Svenska och engelska jämförelser följer med automatiskt.</p>
-        </div>
-        <button id="closeMixBtn" class="ghost-btn" type="button" aria-label="Stäng">✕</button>
-      </div>
-
-      <div class="slider-list">
-        <div class="slider-row">
-          <label for="weight-ru"><span class="flag-inline">🇷🇺</span> Ryska</label>
-          <input id="weight-ru" data-lang="ru" type="range" min="0" max="5" step="1" value="3" />
-          <span class="slider-val" id="val-ru">Medel</span>
-        </div>
-        <div class="slider-row">
-          <label for="weight-is"><span class="flag-inline">🇮🇸</span> Isländska</label>
-          <input id="weight-is" data-lang="is" type="range" min="0" max="5" step="1" value="3" />
-          <span class="slider-val" id="val-is">Medel</span>
-        </div>
-        <div class="slider-row">
-          <label for="weight-de"><span class="flag-inline">🇩🇪</span> Tyska</label>
-          <input id="weight-de" data-lang="de" type="range" min="0" max="5" step="1" value="3" />
-          <span class="slider-val" id="val-de">Medel</span>
-        </div>
-        <div class="slider-row">
-          <label for="weight-es"><span class="flag-inline">🇪🇸</span> Spanska</label>
-          <input id="weight-es" data-lang="es" type="range" min="0" max="5" step="1" value="3" />
-          <span class="slider-val" id="val-es">Medel</span>
-        </div>
-      </div>
-
-      <div class="mix-footer">
-        <button id="resetMixBtn" class="ghost-btn" type="button">Återställ jämnt</button>
-        <button id="applyMixBtn" class="primary-btn" type="button">Uppdatera flödet</button>
-      </div>
-    </div>
-  </section>
 
   <!-- Huvudflöde -->
   <main id="feedView" class="container">
+    <div id="activeFilterStrip" class="active-filter-strip hidden" aria-live="polite"></div>
+    <div id="feedNotice" class="feed-notice hidden" aria-live="polite"></div>
+
     <div id="feed" class="feed" aria-live="polite"></div>
 
-    <!-- Osynlig avkännare för oändlig skroll -->
     <div id="scrollSentinel" class="sentinel" aria-hidden="true"></div>
 
-    <!-- Pauskort efter var 40:e inlägg -->
     <section id="pauseCard" class="pause-card hidden" aria-live="polite">
-      <div class="pause-icon">☕</div>
-      <h2 id="pauseTitle">40 inlägg visade</h2>
-      <p class="muted">Bra jobbat! Vill du fortsätta skrolla vidare eller ta en paus här?</p>
+      <div class="pause-icon" aria-hidden="true">◈</div>
+      <h2 id="pauseTitle">Du är ikapp</h2>
+      <p id="pauseText" class="muted">Vill du blanda om och fortsätta, eller ta en paus?</p>
       <div class="pause-actions">
-        <button id="continueBtn" class="primary-btn" type="button">Fortsätt (40 inlägg till)</button>
-        <button id="backToTopBtn" class="secondary-btn" type="button">Ta paus – till toppen</button>
+        <button id="continueBtn" class="primary-btn" type="button">Blanda igen</button>
+        <button id="backToTopBtn" class="secondary-btn" type="button">Till toppen</button>
       </div>
     </section>
   </main>
 
-  <!-- Vy för sparade favoriter -->
+  <!-- Vy för sparade guldkorn -->
   <main id="savedView" class="container hidden">
     <div class="saved-header">
-      <h2>Sparade favoriter</h2>
-      <div class="saved-tabs">
-        <button class="filter-chip is-active" data-saved-tab="all" type="button">Alla</button>
-        <button class="filter-chip" data-saved-tab="vocab" type="button">Glosor</button>
-        <button class="filter-chip" data-saved-tab="posts" type="button">Inlägg</button>
-      </div>
+      <h2>Guldkorn</h2>
+      <button id="backToFeedBtn" class="ghost-btn" type="button">← Till flödet</button>
     </div>
     <div id="savedList" class="feed"></div>
   </main>
