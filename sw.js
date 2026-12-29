@@ -1,10 +1,12 @@
-const CACHE_NAME = "sprakflodet-v2";
+const CACHE_NAME = "korn-v1";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -50,7 +52,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first för HTML, CSS, JS och posts.json (ger färsk kod direkt, med offline-fallback)
+  // Network-first för HTML, CSS, JS och posts.json
   event.respondWith(
     fetch(request, { cache: "no-store" })
       .then((res) => {

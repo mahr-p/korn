@@ -1,64 +1,77 @@
 (() => {
   "use strict";
 
-  const CORE_LANGS = ["ru", "is", "de", "es"];
-  const LANG_INFO = {
-    ru: { name: "Ryska", flag: "🇷🇺", tts: "ru-RU" },
-    is: { name: "Isländska", flag: "🇮🇸", tts: "is-IS" },
-    de: { name: "Tyska", flag: "🇩🇪", tts: "de-DE" },
-    es: { name: "Spanska", flag: "🇪🇸", tts: "es-ES" },
-    sv: { name: "Svenska", flag: "🇸🇪", tts: "sv-SE" },
-    en: { name: "Engelska", flag: "🇬🇧", tts: "en-GB" }
+  /* ==========================================
+     Ämnesregister ("periodiska systemet")
+     Lägg enkelt till nya ämnen här vid behov.
+     ========================================== */
+  const SUBJECTS = {
+    ry:      { code: "Ry", label: "Ryska",     group: "lang", tts: "ru-RU" },
+    is:      { code: "Is", label: "Isländska", group: "lang", tts: "is-IS" },
+    ty:      { code: "Ty", label: "Tyska",     group: "lang", tts: "de-DE" },
+    ke:      { code: "Ke", label: "Kemi",      group: "sci" },
+    fy:      { code: "Fy", label: "Fysik",     group: "sci" },
+    bi:      { code: "Bi", label: "Biologi",   group: "sci" },
+    ma:      { code: "Ma", label: "Matematik", group: "sci" },
+    te:      { code: "Te", label: "Teknik",    group: "sci" },
+    hi:      { code: "Hi", label: "Historia",  group: "hum" },
+    mu:      { code: "Mu", label: "Musik",     group: "hum" },
+    pubquiz: { code: "pq", label: "Pubquiz",   group: "quiz", isPubquiz: true }
   };
 
-  const WORD_TAG_LABELS = {
-    masc: "Maskulinum",
-    fem: "Femininum",
-    neut: "Neutrum",
-    verb: "Verb",
-    adj: "Adjektiv",
-    adv: "Adverb",
-    phrase: "Uttryck / fras",
-    other: "Ord"
+  const BEER_SVG = `
+    <svg class="el-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 8.5h10v9.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8.5z"/><path d="M15 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><path d="M5 8.5c-.6-1.2.1-2.7 1.5-2.9a2.5 2.5 0 0 1 4.1-1.3A2.4 2.4 0 0 1 14 5.5c1.1.2 1.8 1.5 1 3"/><path d="M8.3 12v4.5"/><path d="M11.7 12v4.5"/>
+    </svg>
+  `;
+
+  const BEER_WATERMARK_SVG = `
+    <svg class="pubquiz-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 8.5h10v9.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8.5z"/><path d="M15 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><path d="M5 8.5c-.6-1.2.1-2.7 1.5-2.9a2.5 2.5 0 0 1 4.1-1.3A2.4 2.4 0 0 1 14 5.5c1.1.2 1.8 1.5 1 3"/><path d="M8.3 12v4.5"/><path d="M11.7 12v4.5"/>
+    </svg>
+  `;
+
+  const LEGACY_TAG_COLORS = {
+    masc: "blue",
+    fem: "terracotta",
+    neut: "sage",
+    verb: "ochre",
+    adj: "purple",
+    adv: "teal",
+    phrase: "stone"
   };
 
-  const WEIGHT_LABELS = ["Av", "Mycket lite", "Lite", "Medel", "Mycket", "Extra mycket"];
-
+  const STORAGE_KEY = "korn_state_v1";
   const PAUSE_INTERVAL = 40;
   const CHUNK_SIZE = 10;
-  const FRESH_DAYS = 14;
-
-  const STORAGE_KEYS = {
-    weights: "sprakflodet_weights_v1",
-    savedPosts: "sprakflodet_saved_posts_v1",
-    savedVocab: "sprakflodet_saved_vocab_v1",
-    likes: "sprakflodet_likes_v1"
-  };
+  const READ_DWELL_MS = 2000;
 
   const state = {
     allPosts: [],
     activePosts: [],
-    typeFilter: "all",
-    savedTab: "all",
+    selectedSubjects: new Set(),
+    selectedTag: "",
     view: "feed",
-    weights: loadJSON(STORAGE_KEYS.weights, { ru: 3, is: 3, de: 3, es: 3 }),
-    savedPosts: loadJSON(STORAGE_KEYS.savedPosts, []),
-    savedVocab: loadJSON(STORAGE_KEYS.savedVocab, {}),
-    likes: loadJSON(STORAGE_KEYS.likes, []),
-    renderedCount: 0,
+    userState: loadUserState(),
+    sessionQueue: [],
+    shownCount: 0,
     nextPauseAt: PAUSE_INTERVAL,
     isPaused: false,
-    freshQueue: [],
-    recentIds: [],
-    voices: []
+    pauseReason: "limit",
+    voices: [],
+    readTimers: new Map()
   };
 
   const $ = (id) => document.getElementById(id);
   const feedEl = $("feed");
+  const subjectBarEl = $("subjectFilterBar");
+  const activeFilterStripEl = $("activeFilterStrip");
+  const feedNoticeEl = $("feedNotice");
   const pauseCardEl = $("pauseCard");
   const pauseTitleEl = $("pauseTitle");
+  const pauseTextEl = $("pauseText");
+  const continueBtnEl = $("continueBtn");
   const sentinelEl = $("scrollSentinel");
-  const mixPanelEl = $("mixPanel");
   const feedViewEl = $("feedView");
   const savedViewEl = $("savedView");
   const savedListEl = $("savedList");
@@ -66,28 +79,107 @@
   const toastEl = $("toast");
 
   let toastTimer = null;
-  let observer = null;
+  let scrollObserver = null;
+  let readObserver = null;
+
+  /* ==========================================
+     Lokal lagring (endast ID:n och lästdatum)
+     ========================================== */
+  function loadUserState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { saved: [], read: {} };
+      const parsed = JSON.parse(raw);
+      return {
+        saved: Array.isArray(parsed.saved) ? parsed.saved : [],
+        read: parsed.read && typeof parsed.read === "object" ? parsed.read : {}
+      };
+    } catch {
+      return { saved: [], read: {} };
+    }
+  }
+
+  function saveUserState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.userState));
+    } catch {
+      // Ignorera om lokal lagring inte är tillgänglig
+    }
+  }
+
+  function isSaved(id) {
+    return state.userState.saved.includes(id);
+  }
+
+  function toggleSaved(id, label = "Sparat") {
+    const idx = state.userState.saved.indexOf(id);
+    if (idx >= 0) {
+      state.userState.saved.splice(idx, 1);
+      showToast("Borttaget från Guldkorn");
+    } else {
+      state.userState.saved.unshift(id);
+      showToast(`${label} som guldkorn ★`);
+    }
+    saveUserState();
+    updateSavedCount();
+    syncSaveButtons(id);
+  }
+
+  function isRead(postId) {
+    return Boolean(state.userState.read[postId]);
+  }
+
+  function markAsRead(postId) {
+    if (!postId) return;
+    const today = getLocalISODate();
+    const wasAlreadyRead = Boolean(state.userState.read[postId]);
+    state.userState.read[postId] = today;
+    saveUserState();
+
+    if (!wasAlreadyRead) {
+      document.querySelectorAll(`[data-read-indicator="${CSS.escape(postId)}"]`).forEach((el) => {
+        el.classList.remove("hidden");
+      });
+    }
+  }
+
+  function updateSavedCount() {
+    savedCountEl.textContent = String(state.userState.saved.length);
+  }
+
+  function syncSaveButtons(id) {
+    const saved = isSaved(id);
+    document.querySelectorAll(`[data-save-id="${CSS.escape(id)}"]`).forEach((btn) => {
+      btn.classList.toggle("is-active", saved);
+      if (btn.dataset.saveMode === "icon") {
+        btn.textContent = saved ? "★" : "☆";
+      } else {
+        btn.textContent = saved ? "★ Sparad" : "☆ Spara";
+      }
+    });
+  }
+
+  function reconcileSavedIds() {
+    const validIds = new Set();
+    state.allPosts.forEach((p) => {
+      validIds.add(p.id);
+      if (Array.isArray(p.items)) {
+        p.items.forEach((it) => {
+          if (it.itemId) validIds.add(it.itemId);
+        });
+      }
+    });
+    const pruned = state.userState.saved.filter((id) => validIds.has(id));
+    if (pruned.length !== state.userState.saved.length) {
+      state.userState.saved = pruned;
+      saveUserState();
+    }
+    updateSavedCount();
+  }
 
   /* ==========================================
      Hjälpfunktioner
      ========================================== */
-  function loadJSON(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch {
-      return fallback;
-    }
-  }
-
-  function saveJSON(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      // Ignorera om lokal lagring är full eller spärrad
-    }
-  }
-
   function escapeHtml(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -104,22 +196,65 @@
     return `${y}-${m}-${d}`;
   }
 
-  function daysSince(isoDate) {
-    if (!isoDate) return 9999;
-    const then = new Date(isoDate + "T00:00:00");
-    if (Number.isNaN(then.getTime())) return 9999;
-    return Math.floor((Date.now() - then.getTime()) / (1000 * 60 * 60 * 24));
-  }
-
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.remove("hidden");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2300);
+    toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2000);
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function getSubjectMeta(key) {
+    const norm = String(key || "").toLowerCase();
+    if (SUBJECTS[norm]) return { key: norm, ...SUBJECTS[norm] };
+    return {
+      key: norm,
+      code: norm.slice(0, 2).replace(/^./, (c) => c.toUpperCase()),
+      label: norm,
+      group: "other"
+    };
+  }
+
+  function getPostSubjects(post) {
+    if (Array.isArray(post.subjects) && post.subjects.length > 0) {
+      return post.subjects.map((s) => String(s).toLowerCase());
+    }
+    if (post.subject) {
+      return [String(post.subject).toLowerCase()];
+    }
+    return [];
+  }
+
+  function getPostType(post) {
+    if (post.type === "vocab") return "exercise";
+    return post.type || "textcard";
+  }
+
+  function getItemColor(item) {
+    if (item.color) return item.color;
+    if (item.wordTag && LEGACY_TAG_COLORS[item.wordTag]) return LEGACY_TAG_COLORS[item.wordTag];
+    return "neutral";
+  }
+
+  function getItemLabel(item) {
+    if (item.label) return item.label;
+    const legacy = {
+      masc: "Maskulinum", fem: "Femininum", neut: "Neutrum",
+      verb: "Verb", adj: "Adjektiv", adv: "Adverb", phrase: "Fras"
+    };
+    return legacy[item.wordTag] || "";
   }
 
   /* ==========================================
-     Datum- och säsongsfilter
+     Säsongsfilter
      ========================================== */
   function isPostActive(post, today = new Date()) {
     const isoToday = getLocalISODate(today);
@@ -130,9 +265,7 @@
     if (post.yearly && (start || end)) {
       const mdStart = start ? start.slice(5) : "01-01";
       const mdEnd = end ? end.slice(5) : "12-31";
-      if (mdStart <= mdEnd) {
-        return mdToday >= mdStart && mdToday <= mdEnd;
-      }
+      if (mdStart <= mdEnd) return mdToday >= mdStart && mdToday <= mdEnd;
       return mdToday >= mdStart || mdToday <= mdEnd;
     }
 
@@ -142,7 +275,7 @@
   }
 
   /* ==========================================
-     Uttal (Web Speech API)
+     Uppläsning (Web Speech API)
      ========================================== */
   function refreshVoices() {
     if ("speechSynthesis" in window) {
@@ -150,293 +283,285 @@
     }
   }
 
-  function speakWord(text, langCode) {
-    if (!("speechSynthesis" in window)) {
-      showToast("Uppläsning stöds inte i den här webbläsaren.");
+  function speakText(text, ttsCode) {
+    if (!ttsCode || !("speechSynthesis" in window)) {
+      showToast("Uppläsning stöds inte här.");
       return;
     }
-
-    const info = LANG_INFO[langCode] || LANG_INFO.en;
     const cleanText = String(text).replace(/\u0301/g, "");
-
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(cleanText);
-    utter.lang = info.tts;
+    utter.lang = ttsCode;
     utter.rate = 0.92;
 
     const voices = state.voices.length > 0 ? state.voices : window.speechSynthesis.getVoices();
-    const exact = voices.find((v) => v.lang.toLowerCase() === info.tts.toLowerCase());
-    const prefix = voices.find((v) => v.lang.toLowerCase().startsWith(langCode.toLowerCase()));
+    const exact = voices.find((v) => v.lang.toLowerCase() === ttsCode.toLowerCase());
+    const prefix = voices.find((v) => v.lang.toLowerCase().startsWith(ttsCode.slice(0, 2).toLowerCase()));
     if (exact || prefix) {
       utter.voice = exact || prefix;
-    } else if (langCode === "is") {
+    } else if (ttsCode.startsWith("is")) {
       showToast("Enheten saknar isländsk röst – försöker med standardröst.");
     }
-
     window.speechSynthesis.speak(utter);
   }
 
   /* ==========================================
-     Språkmix & urvalsmotor
+     Filterlogik (Ämnen = ELLER, Tagg = OCH)
      ========================================== */
-  function matchesTypeFilter(post) {
-    if (state.typeFilter === "all") return true;
-    if (state.typeFilter === "post") return post.type === "post" || post.type === "textcard";
-    return post.type === state.typeFilter;
+  function getAvailableSubjects() {
+    const present = new Set();
+    state.activePosts.forEach((p) => getPostSubjects(p).forEach((s) => present.add(s)));
+
+    const knownOrder = Object.keys(SUBJECTS);
+    const ordered = knownOrder.filter((k) => present.has(k));
+    const extras = [...present].filter((k) => !knownOrder.includes(k)).sort();
+    return [...ordered, ...extras];
   }
 
-  function postHasEnabledLanguage(post) {
-    const langs = Array.isArray(post.languages) ? post.languages : [];
-    const coreInPost = langs.filter((l) => CORE_LANGS.includes(l));
-    if (coreInPost.length === 0) return true;
-    return coreInPost.some((l) => (state.weights[l] || 0) > 0);
+  function renderSubjectBar() {
+    const available = getAvailableSubjects();
+    subjectBarEl.innerHTML = available.map((key) => {
+      const meta = getSubjectMeta(key);
+      const selected = state.selectedSubjects.has(key);
+      return `
+        <button
+          type="button"
+          class="el-tile is-compact ${selected ? "is-selected" : ""}"
+          data-group="${escapeHtml(meta.group)}"
+          data-filter-subject="${escapeHtml(key)}"
+          aria-pressed="${selected}"
+          title="Filtrera på ${escapeHtml(meta.label)}"
+        >
+          <span class="el-sym">${meta.isPubquiz ? BEER_SVG : escapeHtml(meta.code)}</span>
+          <span class="el-label">${escapeHtml(meta.label)}</span>
+        </button>
+      `;
+    }).join("");
+
+    subjectBarEl.querySelectorAll("[data-filter-subject]").forEach((btn) => {
+      btn.addEventListener("click", () => toggleSubjectFilter(btn.dataset.filterSubject, false));
+    });
   }
 
-  function getFilteredPool() {
-    return state.activePosts.filter((p) => matchesTypeFilter(p) && postHasEnabledLanguage(p));
+  function toggleSubjectFilter(key, fromCard) {
+    if (state.view !== "feed") switchView("feed");
+    if (state.selectedSubjects.has(key)) {
+      state.selectedSubjects.delete(key);
+      if (fromCard) showToast(`Tog bort filter: ${getSubjectMeta(key).label}`);
+    } else {
+      state.selectedSubjects.add(key);
+      if (fromCard) showToast(`Filter: ${getSubjectMeta(key).label}`);
+    }
+    renderSubjectBar();
+    renderActiveFilterStrip();
+    buildQueueAndRender();
+    if (fromCard) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function prepareFreshQueue(pool) {
-    state.freshQueue = pool
-      .filter((p) => daysSince(p.createdAt) <= FRESH_DAYS)
-      .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  function toggleTagFilter(tag) {
+    if (state.view !== "feed") switchView("feed");
+    const norm = String(tag || "").trim();
+    if (!norm) return;
+    if (state.selectedTag.toLowerCase() === norm.toLowerCase()) {
+      state.selectedTag = "";
+    } else {
+      state.selectedTag = norm;
+      showToast(`Filtrerar på #${norm}`);
+    }
+    renderActiveFilterStrip();
+    buildQueueAndRender();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function pickWeightedPost(candidates) {
-    const activeBuckets = CORE_LANGS
-      .map((lang) => ({
-        lang,
-        weight: Number(state.weights[lang]) || 0,
-        posts: candidates.filter((p) => Array.isArray(p.languages) && p.languages.includes(lang))
-      }))
-      .filter((b) => b.weight > 0 && b.posts.length > 0);
+  function clearAllFilters() {
+    state.selectedSubjects.clear();
+    state.selectedTag = "";
+    renderSubjectBar();
+    renderActiveFilterStrip();
+    buildQueueAndRender();
+  }
 
-    if (activeBuckets.length === 0) {
-      return candidates[Math.floor(Math.random() * candidates.length)];
+  function renderActiveFilterStrip() {
+    const hasSubjects = state.selectedSubjects.size > 0;
+    const hasTag = Boolean(state.selectedTag);
+    if (!hasSubjects && !hasTag) {
+      activeFilterStripEl.classList.add("hidden");
+      activeFilterStripEl.innerHTML = "";
+      return;
     }
 
-    const totalWeight = activeBuckets.reduce((sum, b) => sum + b.weight, 0);
-    let roll = Math.random() * totalWeight;
-    let chosenBucket = activeBuckets[activeBuckets.length - 1];
-    for (const bucket of activeBuckets) {
-      roll -= bucket.weight;
-      if (roll <= 0) {
-        chosenBucket = bucket;
-        break;
+    const parts = [];
+    if (hasSubjects) {
+      const names = [...state.selectedSubjects].map((k) => getSubjectMeta(k).label).join(" · ");
+      parts.push(`<span><strong>Ämnen:</strong> ${escapeHtml(names)}</span>`);
+    }
+    if (hasTag) {
+      parts.push(
+        `<button type="button" class="filter-tag-pill" id="removeTagFilterBtn">#${escapeHtml(state.selectedTag)} ×</button>`
+      );
+    }
+    parts.push(`<button type="button" class="clear-filters-btn" id="clearAllFiltersBtn">Rensa</button>`);
+
+    activeFilterStripEl.innerHTML = parts.join("");
+    activeFilterStripEl.classList.remove("hidden");
+
+    const rmTag = $("removeTagFilterBtn");
+    if (rmTag) rmTag.addEventListener("click", () => toggleTagFilter(state.selectedTag));
+    $("clearAllFiltersBtn").addEventListener("click", clearAllFilters);
+  }
+
+  function getFilteredPosts() {
+    return state.activePosts.filter((post) => {
+      if (state.selectedSubjects.size > 0) {
+        const postSubs = getPostSubjects(post);
+        if (!postSubs.some((s) => state.selectedSubjects.has(s))) return false;
       }
-    }
-    return chosenBucket.posts[Math.floor(Math.random() * chosenBucket.posts.length)];
-  }
-
-  function pickNextPost(pool) {
-    if (pool.length === 0) return null;
-
-    // 1. Nytillagda inlägg har företräde men respekterar fortfarande din språkmix
-    if (state.freshQueue.length > 0) {
-      const chosenFresh = pickWeightedPost(state.freshQueue);
-      const idx = state.freshQueue.indexOf(chosenFresh);
-      if (idx >= 0) state.freshQueue.splice(idx, 1);
-      rememberPost(chosenFresh.id, pool.length);
-      return chosenFresh;
-    }
-
-    // 2. Undvik täta upprepningar
-    const cooldownSize = Math.min(10, Math.max(0, pool.length - 1));
-    const recentSet = new Set(state.recentIds.slice(-cooldownSize));
-    const eligible = pool.filter((p) => !recentSet.has(p.id));
-    const candidates = eligible.length > 0 ? eligible : pool;
-
-    const chosen = pickWeightedPost(candidates);
-    rememberPost(chosen.id, pool.length);
-    return chosen;
-  }
-
-  function rememberPost(id, poolSize) {
-    state.recentIds.push(id);
-    const maxHistory = Math.max(15, poolSize);
-    if (state.recentIds.length > maxHistory) {
-      state.recentIds.shift();
-    }
+      if (state.selectedTag) {
+        const tags = Array.isArray(post.tags) ? post.tags.map((t) => String(t).toLowerCase()) : [];
+        if (!tags.includes(state.selectedTag.toLowerCase())) return false;
+      }
+      return true;
+    });
   }
 
   /* ==========================================
-     Favoriter & reaktioner
+     Läst-observatör (tyst markering efter 2 sek)
      ========================================== */
-  function isPostSaved(postId) {
-    return state.savedPosts.includes(postId);
-  }
+  function setupReadObserver() {
+    if (readObserver) readObserver.disconnect();
+    readObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const postId = entry.target.dataset.observeRead;
+          if (!postId || isRead(postId)) return;
 
-  function toggleSavePost(postId) {
-    const idx = state.savedPosts.indexOf(postId);
-    if (idx >= 0) {
-      state.savedPosts.splice(idx, 1);
-      showToast("Borttagen från sparade");
-    } else {
-      state.savedPosts.unshift(postId);
-      showToast("Inlägg sparat ⭐");
-    }
-    saveJSON(STORAGE_KEYS.savedPosts, state.savedPosts);
-    updateSavedCount();
-    syncPostActionButtons(postId);
-  }
-
-  function isPostLiked(postId) {
-    return state.likes.includes(postId);
-  }
-
-  function toggleLikePost(postId) {
-    const idx = state.likes.indexOf(postId);
-    if (idx >= 0) {
-      state.likes.splice(idx, 1);
-    } else {
-      state.likes.push(postId);
-    }
-    saveJSON(STORAGE_KEYS.likes, state.likes);
-    syncPostActionButtons(postId);
-  }
-
-  function isVocabSaved(itemId) {
-    return Boolean(state.savedVocab[itemId]);
-  }
-
-  function toggleSaveVocab(item, primaryLanguage, postTitle) {
-    if (state.savedVocab[item.itemId]) {
-      delete state.savedVocab[item.itemId];
-      showToast("Glosa borttagen från sparade");
-    } else {
-      state.savedVocab[item.itemId] = {
-        ...item,
-        primaryLanguage,
-        postTitle
-      };
-      showToast("Glosa sparad ⭐");
-    }
-    saveJSON(STORAGE_KEYS.savedVocab, state.savedVocab);
-    updateSavedCount();
-    syncVocabSaveButtons(item.itemId);
-  }
-
-  function updateSavedCount() {
-    const total = state.savedPosts.length + Object.keys(state.savedVocab).length;
-    savedCountEl.textContent = String(total);
-  }
-
-  function syncPostActionButtons(postId) {
-    document.querySelectorAll(`[data-save-post="${CSS.escape(postId)}"]`).forEach((btn) => {
-      const saved = isPostSaved(postId);
-      btn.classList.toggle("is-active", saved);
-      btn.textContent = saved ? "★ Sparad" : "☆ Spara";
-    });
-    document.querySelectorAll(`[data-like-post="${CSS.escape(postId)}"]`).forEach((btn) => {
-      const liked = isPostLiked(postId);
-      btn.classList.toggle("is-liked", liked);
-      btn.textContent = liked ? "♥ Gillad" : "♡ Gilla";
-    });
-  }
-
-  function syncVocabSaveButtons(itemId) {
-    const saved = isVocabSaved(itemId);
-    document.querySelectorAll(`[data-save-vocab="${CSS.escape(itemId)}"]`).forEach((btn) => {
-      btn.classList.toggle("is-active", saved);
-      if (btn.dataset.vocabBtnMode === "icon") {
-        btn.textContent = saved ? "★" : "☆";
-      } else {
-        btn.textContent = saved ? "★ Sparad" : "☆ Spara ord";
-      }
-    });
-  }
-
-  function reconcileSavedWithPosts() {
-    if (state.allPosts.length === 0) return;
-
-    // Rensa eventuella borttagna inläggs-ID:n så räknaren stämmer
-    const validIds = new Set(state.allPosts.map((p) => p.id));
-    const prunedPosts = state.savedPosts.filter((id) => validIds.has(id));
-    if (prunedPosts.length !== state.savedPosts.length) {
-      state.savedPosts = prunedPosts;
-      saveJSON(STORAGE_KEYS.savedPosts, state.savedPosts);
-    }
-
-    // Uppdatera sparade glosor om text/kommentar redigerats i posts.json
-    const latestVocabMap = new Map();
-    state.allPosts.forEach((p) => {
-      if (p.type === "vocab" && Array.isArray(p.items)) {
-        const lang = p.primaryLanguage || (p.languages && p.languages[0]) || "ru";
-        p.items.forEach((it) => {
-          if (it.itemId) {
-            latestVocabMap.set(it.itemId, { ...it, primaryLanguage: lang, postTitle: p.title || "" });
+          if (entry.isIntersecting) {
+            if (!state.readTimers.has(postId)) {
+              const timer = setTimeout(() => {
+                markAsRead(postId);
+                state.readTimers.delete(postId);
+              }, READ_DWELL_MS);
+              state.readTimers.set(postId, timer);
+            }
+          } else if (state.readTimers.has(postId)) {
+            clearTimeout(state.readTimers.get(postId));
+            state.readTimers.delete(postId);
           }
         });
-      }
-    });
+      },
+      { threshold: 0.55 }
+    );
+  }
 
-    let vocabChanged = false;
-    Object.keys(state.savedVocab).forEach((itemId) => {
-      if (latestVocabMap.has(itemId)) {
-        const latest = latestVocabMap.get(itemId);
-        if (JSON.stringify(state.savedVocab[itemId]) !== JSON.stringify(latest)) {
-          state.savedVocab[itemId] = latest;
-          vocabChanged = true;
-        }
-      }
-    });
-    if (vocabChanged) {
-      saveJSON(STORAGE_KEYS.savedVocab, state.savedVocab);
-    }
-    updateSavedCount();
+  function clearReadTimers() {
+    state.readTimers.forEach((t) => clearTimeout(t));
+    state.readTimers.clear();
   }
 
   /* ==========================================
-     Rendering av inlägg
+     Rendering av grundämnesrutor & metadata
      ========================================== */
-  function renderMetaHeader(post) {
-    const langs = (post.languages || [])
-      .map((code) => {
-        const info = LANG_INFO[code];
-        return info ? `<span class="lang-pill">${info.flag} ${info.name}</span>` : "";
+  function renderElementTile(key, size = "normal") {
+    const meta = getSubjectMeta(key);
+    const sizeClass = size === "hero" ? "is-hero" : size === "compact" ? "is-compact" : "";
+    if (size === "hero") {
+      return `
+        <div class="el-tile ${sizeClass}" data-group="${escapeHtml(meta.group)}">
+          <span class="el-sym">${meta.isPubquiz ? BEER_SVG : escapeHtml(meta.code)}</span>
+          <span class="el-label">${escapeHtml(meta.label)}</span>
+        </div>
+      `;
+    }
+    const selected = state.selectedSubjects.has(meta.key);
+    return `
+      <button
+        type="button"
+        class="el-tile ${sizeClass} ${selected ? "is-selected" : ""}"
+        data-group="${escapeHtml(meta.group)}"
+        data-card-subject="${escapeHtml(meta.key)}"
+        title="Filtrera på ${escapeHtml(meta.label)}"
+      >
+        <span class="el-sym">${meta.isPubquiz ? BEER_SVG : escapeHtml(meta.code)}</span>
+        <span class="el-label">${escapeHtml(meta.label)}</span>
+      </button>
+    `;
+  }
+
+  function renderTagChips(tags) {
+    if (!Array.isArray(tags) || tags.length === 0) return "";
+    return tags
+      .filter(Boolean)
+      .map((tag) => {
+        const active = state.selectedTag.toLowerCase() === String(tag).toLowerCase();
+        return `<button type="button" class="tag-chip ${active ? "is-active" : ""}" data-card-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`;
       })
       .join("");
+  }
 
-    const freshBadge = daysSince(post.createdAt) <= FRESH_DAYS
-      ? `<span class="fresh-pill">Nytt</span>`
+  function renderMetaHeader(post, showTags) {
+    const tiles = getPostSubjects(post).map((k) => renderElementTile(k)).join("");
+    const tagsHtml = showTags && Array.isArray(post.tags) && post.tags.length > 0
+      ? `<div class="tag-list">${renderTagChips(post.tags)}</div>`
       : "";
-
-    const cat = post.category
-      ? `<span class="category-tag">${escapeHtml(post.category)}</span>`
-      : "";
+    const readDone = isRead(post.id);
 
     return `
       <div class="post-meta">
-        <div class="lang-badges">${langs}${freshBadge}</div>
-        ${cat}
+        <div class="meta-left">
+          <div class="tile-row">${tiles}</div>
+          ${tagsHtml}
+        </div>
+        <span class="post-date">
+          <span class="read-check ${readDone ? "" : "hidden"}" data-read-indicator="${escapeHtml(post.id)}" title="Läst">✓</span>
+          <span>${escapeHtml(post.createdAt || "")}</span>
+        </span>
       </div>
     `;
   }
 
-  function renderPostFooter(post) {
-    const saved = isPostSaved(post.id);
-    const liked = isPostLiked(post.id);
+  function renderPostFooter(postId) {
+    const saved = isSaved(postId);
     return `
       <div class="post-footer">
-        <div class="action-group">
-          <button class="reaction-btn ${liked ? "is-liked" : ""}" type="button" data-like-post="${escapeHtml(post.id)}">
-            ${liked ? "♥ Gillad" : "♡ Gilla"}
-          </button>
-        </div>
-        <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-post="${escapeHtml(post.id)}">
+        <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(postId)}" data-save-mode="full">
           ${saved ? "★ Sparad" : "☆ Spara"}
         </button>
       </div>
     `;
   }
 
-  function createPostElement(post) {
-    const article = document.createElement("article");
-    article.className = `post-card post-type-${post.type}`;
+  function bindCardMetaEvents(root) {
+    root.querySelectorAll("[data-card-subject]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleSubjectFilter(btn.dataset.cardSubject, true);
+      });
+    });
+    root.querySelectorAll("[data-card-tag]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleTagFilter(btn.dataset.cardTag);
+      });
+    });
+    root.querySelectorAll("[data-save-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleSaved(btn.dataset.saveId, "Sparad");
+      });
+    });
+  }
 
-    if (post.type === "post") {
+  function createPostElement(post, options = {}) {
+    const type = getPostType(post);
+    const subjects = getPostSubjects(post);
+    const isPubquiz = type === "quiz" && subjects.includes("pubquiz");
+
+    const article = document.createElement("article");
+    article.className = `post-card post-type-${type} ${isPubquiz ? "is-pubquiz" : ""}`;
+
+    if (type === "post") {
       article.innerHTML = `
-        ${renderMetaHeader(post)}
+        ${renderMetaHeader(post, true)}
         ${post.image ? `
           <div class="post-image-wrap">
             <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt || post.title || "")}" loading="lazy" />
@@ -446,15 +571,20 @@
           ${post.title ? `<h3 class="post-title">${escapeHtml(post.title)}</h3>` : ""}
           ${post.body ? `<p class="post-body">${escapeHtml(post.body)}</p>` : ""}
         </div>
-        ${renderPostFooter(post)}
+        ${renderPostFooter(post.id)}
       `;
-    } else if (post.type === "textcard") {
-      const theme = post.theme || (post.languages && post.languages[0]) || "default";
+      if (!options.disableReadTracking && readObserver) {
+        article.dataset.observeRead = post.id;
+        readObserver.observe(article);
+      }
+      bindCardMetaEvents(article);
+    } else if (type === "textcard") {
+      const firstSub = subjects[0] || "default";
+      const theme = post.theme || firstSub;
       article.innerHTML = `
-        ${renderMetaHeader(post)}
+        ${renderMetaHeader(post, true)}
         <div class="textcard-visual theme-${escapeHtml(theme)}">
           ${post.decorativeChar ? `<span class="textcard-deco" aria-hidden="true">${escapeHtml(post.decorativeChar)}</span>` : ""}
-          ${post.category ? `<span class="textcard-kicker">${escapeHtml(post.category)}</span>` : ""}
           <h3 class="textcard-highlight">${escapeHtml(post.highlight || post.title || "")}</h3>
           ${post.title && post.highlight ? `<p class="textcard-subtitle">${escapeHtml(post.title)}</p>` : ""}
         </div>
@@ -463,43 +593,45 @@
             <p class="post-body">${escapeHtml(post.body)}</p>
           </div>
         ` : ""}
-        ${renderPostFooter(post)}
+        ${renderPostFooter(post.id)}
       `;
-    } else if (post.type === "quiz") {
-      renderQuizCard(article, post);
-    } else if (post.type === "vocab") {
-      renderVocabCard(article, post);
+      if (!options.disableReadTracking && readObserver) {
+        article.dataset.observeRead = post.id;
+        readObserver.observe(article);
+      }
+      bindCardMetaEvents(article);
+    } else if (type === "quiz") {
+      renderQuizCard(article, post, isPubquiz, options);
+    } else if (type === "exercise") {
+      renderExerciseCard(article, post, options);
     }
-
-    const likeBtn = article.querySelector(`[data-like-post]`);
-    if (likeBtn) likeBtn.addEventListener("click", () => toggleLikePost(post.id));
-
-    const saveBtn = article.querySelector(`[data-save-post]`);
-    if (saveBtn) saveBtn.addEventListener("click", () => toggleSavePost(post.id));
 
     return article;
   }
 
   /* ==========================================
-     Snabbquiz (fristående, neutral stil)
+     Quiz & Pubquiz (taggar döljs före svar)
      ========================================== */
-  function renderQuizCard(article, post) {
-    const options = Array.isArray(post.options) ? post.options : [];
+  function renderQuizCard(article, post, isPubquiz, options) {
+    const opts = Array.isArray(post.options) ? post.options : [];
+    const postTags = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
+
     article.innerHTML = `
-      ${renderMetaHeader(post)}
+      ${renderMetaHeader(post, false)}
       <div class="quiz-body">
+        ${isPubquiz ? BEER_WATERMARK_SVG : ""}
         <p class="quiz-question">${escapeHtml(post.question)}</p>
         <div class="quiz-options">
-          ${options.map((opt, idx) => `
-            <button class="quiz-opt-btn" type="button" data-idx="${idx}">
-              ${escapeHtml(opt)}
-            </button>
+          ${opts.map((opt, idx) => `
+            <button class="quiz-opt-btn" type="button" data-idx="${idx}">${escapeHtml(opt)}</button>
           `).join("")}
         </div>
         <div class="quiz-explanation hidden"></div>
       </div>
-      ${renderPostFooter(post)}
+      ${renderPostFooter(post.id)}
     `;
+
+    bindCardMetaEvents(article);
 
     const optButtons = [...article.querySelectorAll(".quiz-opt-btn")];
     const explEl = article.querySelector(".quiz-explanation");
@@ -509,148 +641,163 @@
       btn.addEventListener("click", () => {
         if (answered) return;
         answered = true;
-        const chosenIdx = Number(btn.dataset.idx);
-        const correctIdx = Number(post.correctIndex);
+
+        const chosen = Number(btn.dataset.idx);
+        const correct = Number(post.correctIndex);
 
         optButtons.forEach((b, i) => {
           b.disabled = true;
-          if (i === correctIdx) b.classList.add("is-correct");
-          if (i === chosenIdx && chosenIdx !== correctIdx) b.classList.add("is-wrong");
+          if (i === correct) b.classList.add("is-correct");
+          if (i === chosen && chosen !== correct) b.classList.add("is-wrong");
         });
 
-        const prefix = chosenIdx === correctIdx ? "Rätt! " : "Inte riktigt. ";
-        explEl.textContent = prefix + (post.explanation || "");
+        const prefix = chosen === correct ? "Rätt! " : "Inte riktigt. ";
+        explEl.innerHTML = `
+          <div>${escapeHtml(prefix + (post.explanation || ""))}</div>
+          ${postTags.length > 0 ? `<div class="revealed-tags">${renderTagChips(postTags)}</div>` : ""}
+        `;
         explEl.classList.remove("hidden");
+        bindCardMetaEvents(explEl);
+
+        if (!options.disableReadTracking) markAsRead(post.id);
       });
     });
   }
 
   /* ==========================================
-     5-ords-glosövning (Teaser -> Kort 1..5 -> Sammanställning)
+     5-stegs-övning (spoilerfri före sammanställning)
      ========================================== */
-  function renderVocabCard(article, post) {
+  function renderExerciseCard(article, post, options) {
     const items = (Array.isArray(post.items) ? post.items : []).slice(0, 5);
-    const langCode = post.primaryLanguage || (post.languages && post.languages[0]) || "ru";
-    const langInfo = LANG_INFO[langCode] || { name: langCode.toUpperCase(), flag: "🌍", tts: "en-GB" };
-    const teaserWords = (Array.isArray(post.teaserWords) && post.teaserWords.length > 0)
-      ? post.teaserWords
-      : items.slice(0, 3).map((i) => i.word);
+    const primaryKey = getPostSubjects(post)[0] || "ry";
+    const meta = getSubjectMeta(primaryKey);
+    const ttsCode = post.ttsLang !== undefined ? post.ttsLang : (meta.tts || "");
+    const teaserItems = Array.isArray(post.teaserItems) && post.teaserItems.length > 0
+      ? post.teaserItems
+      : Array.isArray(post.teaserWords) && post.teaserWords.length > 0
+        ? post.teaserWords
+        : items.slice(0, 3).map((i) => i.prompt || i.word || "");
+    const postTags = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
 
     let completedOnce = false;
 
     function showTeaser() {
+      const readDone = isRead(post.id) || completedOnce;
       article.innerHTML = `
-        <div class="vocab-teaser">
-          ${completedOnce ? `<span class="vocab-done-badge">✓ Genomförd</span>` : ""}
-          <span class="vocab-big-flag" aria-hidden="true">${langInfo.flag}</span>
-          <div class="vocab-teaser-kicker">Glosövning · ${escapeHtml(langInfo.name)}</div>
-          <h3 class="vocab-teaser-title">${escapeHtml(post.title || `${items.length} ord på ${langInfo.name.toLowerCase()}`)}</h3>
-          <div class="teaser-words">
-            ${teaserWords.map((w) => `<span class="teaser-word-pill">${escapeHtml(w)}</span>`).join("")}
+        <div class="exercise-teaser-meta">
+          <span class="post-date">
+            <span class="read-check ${readDone ? "" : "hidden"}" data-read-indicator="${escapeHtml(post.id)}" title="Läst">✓</span>
+            <span>${escapeHtml(post.createdAt || "")}</span>
+          </span>
+        </div>
+        <div class="exercise-teaser">
+          ${renderElementTile(primaryKey, "hero")}
+          <h3 class="exercise-teaser-title">${escapeHtml(post.title || `${items.length} kort · ${meta.label}`)}</h3>
+          <div class="teaser-items">
+            ${teaserItems.map((w) => `<span class="teaser-item-pill">${escapeHtml(w)}</span>`).join("")}
           </div>
-          <button class="primary-btn start-vocab-btn" type="button">
-            ${completedOnce ? "Öva igen" : `Starta övning (${items.length} ord)`}
+          <button class="primary-btn" type="button">
+            ${completedOnce ? "Öva igen" : `Starta (${items.length} kort)`}
           </button>
         </div>
       `;
 
-      const teaserBox = article.querySelector(".vocab-teaser");
-      teaserBox.addEventListener("click", () => {
-        if (items.length > 0) showWordStep(0);
+      article.querySelector(".exercise-teaser").addEventListener("click", () => {
+        if (items.length > 0) showStep(0);
       });
     }
 
-    function showWordStep(index) {
+    function showStep(index) {
       const item = items[index];
-      const tag = item.wordTag || "other";
-      const tagLabel = WORD_TAG_LABELS[tag] || WORD_TAG_LABELS.other;
-      const saved = isVocabSaved(item.itemId);
+      const prompt = item.prompt || item.word || "";
+      const answer = item.answer || item.translation || "";
+      const color = getItemColor(item);
+      const label = getItemLabel(item);
+      const saved = isSaved(item.itemId);
       const isLast = index === items.length - 1;
       let revealed = false;
 
       article.innerHTML = `
-        <div class="vocab-stage" data-tag="${escapeHtml(tag)}">
-          <div class="vocab-stage-top">
-            <span class="vocab-corner-lang">
-              <span>${langInfo.flag}</span>
-              <span>${escapeHtml(langInfo.name)}</span>
-              <span class="word-tag-label">${escapeHtml(tagLabel)}</span>
+        <div class="exercise-stage" data-color="${escapeHtml(color)}">
+          <div class="exercise-stage-top">
+            <span class="exercise-corner">
+              <span>${escapeHtml(meta.label)}</span>
+              ${label ? `<span class="item-label-badge">${escapeHtml(label)}</span>` : ""}
             </span>
-            <span class="vocab-progress">${index + 1} / ${items.length}</span>
+            <span class="exercise-progress">${index + 1} / ${items.length}</span>
           </div>
 
-          <div class="vocab-word-row">
-            <h3 class="vocab-word">${escapeHtml(item.word)}</h3>
-            <button class="audio-btn" type="button" title="Lyssna på uttal" aria-label="Lyssna på ${escapeHtml(item.word)}">🔊</button>
+          <div class="exercise-prompt-row">
+            <h3 class="exercise-prompt">${escapeHtml(prompt)}</h3>
+            ${ttsCode ? `<button class="audio-btn" type="button" aria-label="Lyssna">🔊</button>` : ""}
           </div>
 
-          <div class="vocab-answer-drawer" aria-hidden="true">
-            <div class="vocab-answer-inner">
-              <div class="vocab-answer-box">
-                <p class="vocab-translation">${escapeHtml(item.translation)}</p>
-                ${item.note ? `<p class="vocab-note">${escapeHtml(item.note)}</p>` : ""}
+          <div class="answer-drawer" aria-hidden="true">
+            <div class="answer-inner">
+              <div class="answer-box">
+                <p class="answer-text">${escapeHtml(answer)}</p>
+                ${item.note ? `<p class="answer-note">${escapeHtml(item.note)}</p>` : ""}
               </div>
             </div>
           </div>
 
-          <div class="vocab-controls">
-            <button class="reaction-btn save-word-btn ${saved ? "is-active" : ""}" type="button" data-save-vocab="${escapeHtml(item.itemId)}" data-vocab-btn-mode="full">
-              ${saved ? "★ Sparad" : "☆ Spara ord"}
+          <div class="exercise-controls">
+            <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="full">
+              ${saved ? "★ Sparad" : "☆ Spara"}
             </button>
             <button class="primary-btn next-step-btn" type="button">Visa svar</button>
           </div>
         </div>
       `;
 
-      const drawer = article.querySelector(".vocab-answer-drawer");
-      const nextBtn = article.querySelector(".next-step-btn");
-      const saveWordBtn = article.querySelector(".save-word-btn");
       const audioBtn = article.querySelector(".audio-btn");
+      if (audioBtn) audioBtn.addEventListener("click", () => speakText(prompt, ttsCode));
 
-      audioBtn.addEventListener("click", () => speakWord(item.word, langCode));
-      saveWordBtn.addEventListener("click", () => {
-        toggleSaveVocab(item, langCode, post.title || langInfo.name);
+      article.querySelector("[data-save-id]").addEventListener("click", () => {
+        toggleSaved(item.itemId, "Sparat");
       });
+
+      const drawer = article.querySelector(".answer-drawer");
+      const nextBtn = article.querySelector(".next-step-btn");
 
       nextBtn.addEventListener("click", () => {
         if (!revealed) {
           revealed = true;
           drawer.classList.add("is-open");
           drawer.setAttribute("aria-hidden", "false");
-          nextBtn.textContent = isLast ? "Klar – visa översikt" : "Nästa →";
+          nextBtn.textContent = isLast ? "Visa översikt" : "Nästa →";
         } else if (isLast) {
           completedOnce = true;
+          if (!options.disableReadTracking) markAsRead(post.id);
           showSummary();
         } else {
-          showWordStep(index + 1);
+          showStep(index + 1);
         }
       });
     }
 
     function showSummary() {
       article.innerHTML = `
-        <div class="vocab-summary">
-          <div class="vocab-stage-top">
-            <span class="vocab-corner-lang">
-              <span>${langInfo.flag}</span>
-              <span>${escapeHtml(langInfo.name)} · Sammanställning</span>
-            </span>
+        <div class="exercise-summary">
+          <div class="exercise-stage-top">
+            <span class="exercise-corner">${escapeHtml(meta.label)} · Översikt</span>
           </div>
-          <h3>Orden du just övade på</h3>
-          <p class="muted" style="margin:0;">En snabb återblick för minnet – spara gärna ord du vill kika på igen.</p>
+          <h3>${escapeHtml(post.title || "Översikt")}</h3>
           <ul class="summary-list">
             ${items.map((item) => {
-              const saved = isVocabSaved(item.itemId);
-              const tag = item.wordTag || "other";
+              const prompt = item.prompt || item.word || "";
+              const answer = item.answer || item.translation || "";
+              const color = getItemColor(item);
+              const saved = isSaved(item.itemId);
               return `
-                <li class="summary-item" data-tag="${escapeHtml(tag)}">
+                <li class="summary-item" data-color="${escapeHtml(color)}">
                   <div>
-                    <div class="summary-word">${escapeHtml(item.word)}</div>
-                    <div class="summary-trans">${escapeHtml(item.translation)}</div>
+                    <div class="summary-prompt">${escapeHtml(prompt)}</div>
+                    <div class="summary-answer">${escapeHtml(answer)}</div>
                   </div>
                   <div class="summary-item-actions">
-                    <button class="audio-btn small" type="button" data-speak="${escapeHtml(item.word)}" aria-label="Lyssna på ${escapeHtml(item.word)}">🔊</button>
-                    <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-vocab="${escapeHtml(item.itemId)}" data-vocab-btn-mode="icon" aria-label="Spara ord">
+                    ${ttsCode ? `<button class="audio-btn small" type="button" data-speak="${escapeHtml(prompt)}" aria-label="Lyssna">🔊</button>` : ""}
+                    <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="icon" aria-label="Spara som guldkorn">
                       ${saved ? "★" : "☆"}
                     </button>
                   </div>
@@ -658,213 +805,233 @@
               `;
             }).join("")}
           </ul>
-          <div class="vocab-controls">
-            <button class="secondary-btn repeat-vocab-btn" type="button">Öva igen</button>
-            <button class="primary-btn finish-vocab-btn" type="button">Klar</button>
+          ${postTags.length > 0 ? `<div class="revealed-tags" style="margin-bottom:0.9rem;">${renderTagChips(postTags)}</div>` : ""}
+          <div class="exercise-controls">
+            <button class="secondary-btn repeat-btn" type="button">Öva igen</button>
+            <button class="primary-btn done-btn" type="button">Klar</button>
           </div>
         </div>
       `;
 
       article.querySelectorAll("[data-speak]").forEach((btn) => {
-        btn.addEventListener("click", () => speakWord(btn.dataset.speak, langCode));
+        btn.addEventListener("click", () => speakText(btn.dataset.speak, ttsCode));
       });
-
-      article.querySelectorAll("[data-save-vocab]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = items.find((i) => i.itemId === btn.dataset.saveVocab);
-          if (!item) return;
-          toggleSaveVocab(item, langCode, post.title || langInfo.name);
-        });
-      });
-
-      article.querySelector(".repeat-vocab-btn").addEventListener("click", () => showWordStep(0));
-      article.querySelector(".finish-vocab-btn").addEventListener("click", showTeaser);
+      bindCardMetaEvents(article);
+      article.querySelector(".repeat-btn").addEventListener("click", () => showStep(0));
+      article.querySelector(".done-btn").addEventListener("click", showTeaser);
     }
 
     showTeaser();
   }
 
   /* ==========================================
-     Flödeshantering & paus vid 40 inlägg
+     Flödesmotor (olästa först, smart paus)
      ========================================== */
-  function resetAndRenderFeed() {
+  function buildQueueAndRender(forceIncludeRead = false) {
+    clearReadTimers();
     feedEl.innerHTML = "";
     pauseCardEl.classList.add("hidden");
-    state.renderedCount = 0;
+    feedNoticeEl.classList.add("hidden");
+    state.shownCount = 0;
     state.nextPauseAt = PAUSE_INTERVAL;
     state.isPaused = false;
-    state.recentIds = [];
 
-    const pool = getFilteredPool();
+    const pool = getFilteredPosts();
     if (pool.length === 0) {
       feedEl.innerHTML = `
         <div class="empty-state">
-          <p><strong>Inga aktiva inlägg matchar ditt val just nu.</strong></p>
-          <p>Testa att vrida upp något språk i <em>Språkmix</em> eller byt filter ovan.</p>
+          <p><strong>Inga inlägg matchar filtret just nu.</strong></p>
+          <p>Rensa eller ändra urvalet för att se fler korn.</p>
         </div>
       `;
       return;
     }
 
-    // Om exakt 1 inlägg matchar filtret – undvik 10 identiska kopior i rad
-    if (pool.length === 1) {
-      feedEl.appendChild(createPostElement(pool[0]));
-      const note = document.createElement("p");
-      note.className = "single-post-note";
-      note.textContent = "Endast 1 aktivt inlägg matchar detta filter just nu.";
-      feedEl.appendChild(note);
-      state.renderedCount = 1;
-      state.isPaused = true;
-      return;
+    const unread = shuffle(pool.filter((p) => !isRead(p.id)));
+    const readSortedOldestFirst = pool
+      .filter((p) => isRead(p.id))
+      .sort((a, b) => String(state.userState.read[a.id] || "").localeCompare(String(state.userState.read[b.id] || "")));
+
+    if (!forceIncludeRead && unread.length > 0) {
+      state.sessionQueue = unread;
+    } else {
+      state.sessionQueue = shuffle(readSortedOldestFirst.length > 0 ? readSortedOldestFirst : pool);
+      if (!forceIncludeRead && unread.length === 0 && pool.length > 0) {
+        feedNoticeEl.textContent = "Alla inlägg här är lästa – visar ett omblandat urval.";
+        feedNoticeEl.classList.remove("hidden");
+      }
     }
 
-    prepareFreshQueue(pool);
     appendChunk();
   }
 
   function appendChunk() {
     if (state.isPaused || state.view !== "feed") return;
-    const pool = getFilteredPool();
-    if (pool.length <= 1) return;
 
-    const remainingBeforePause = state.nextPauseAt - state.renderedCount;
-    const toAdd = Math.min(CHUNK_SIZE, remainingBeforePause);
+    const remainingLimit = state.nextPauseAt - state.shownCount;
+    const toAdd = Math.min(CHUNK_SIZE, remainingLimit, state.sessionQueue.length);
+
     if (toAdd <= 0) {
-      triggerPause();
+      if (state.sessionQueue.length === 0) {
+        triggerPause("caughtup");
+      } else {
+        triggerPause("limit");
+      }
       return;
     }
 
     const frag = document.createDocumentFragment();
     for (let i = 0; i < toAdd; i++) {
-      const post = pickNextPost(pool);
+      const post = state.sessionQueue.shift();
       if (!post) break;
       frag.appendChild(createPostElement(post));
-      state.renderedCount++;
+      state.shownCount++;
     }
     feedEl.appendChild(frag);
 
-    if (state.renderedCount >= state.nextPauseAt) {
-      triggerPause();
+    if (state.sessionQueue.length === 0) {
+      triggerPause("caughtup");
+    } else if (state.shownCount >= state.nextPauseAt) {
+      triggerPause("limit");
     }
   }
 
-  function triggerPause() {
+  function triggerPause(reason) {
     state.isPaused = true;
-    pauseTitleEl.textContent = `${state.renderedCount} inlägg visade`;
+    state.pauseReason = reason;
+    if (reason === "caughtup") {
+      const poolSize = getFilteredPosts().length;
+      if (poolSize === 1) {
+        pauseCardEl.classList.add("hidden");
+        return;
+      }
+      pauseTitleEl.textContent = "Du är ikapp";
+      pauseTextEl.textContent = "Alla olästa korn i det här urvalet har visats.";
+      continueBtnEl.textContent = "Blanda om allt";
+    } else {
+      pauseTitleEl.textContent = `${state.shownCount} korn visade`;
+      pauseTextEl.textContent = "Bra skroll! Vill du fortsätta vidare eller ta en paus?";
+      continueBtnEl.textContent = "Fortsätt";
+    }
     pauseCardEl.classList.remove("hidden");
   }
 
-  function continuePastPause() {
-    state.isPaused = false;
-    state.nextPauseAt += PAUSE_INTERVAL;
-    pauseCardEl.classList.add("hidden");
-    appendChunk();
+  function handlePauseContinue() {
+    if (state.pauseReason === "caughtup") {
+      buildQueueAndRender(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      state.isPaused = false;
+      state.nextPauseAt += PAUSE_INTERVAL;
+      pauseCardEl.classList.add("hidden");
+      appendChunk();
+    }
   }
 
   function setupInfiniteScroll() {
-    if (observer) observer.disconnect();
-    observer = new IntersectionObserver(
+    if (scrollObserver) scrollObserver.disconnect();
+    scrollObserver = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !state.isPaused && state.view === "feed") {
           appendChunk();
         }
       },
-      { rootMargin: "400px 0px" }
+      { rootMargin: "350px 0px" }
     );
-    observer.observe(sentinelEl);
+    scrollObserver.observe(sentinelEl);
   }
 
   /* ==========================================
-     Sparade favoriter-vyn
+     Guldkorn-vy (slår upp ID:n i allPosts)
      ========================================== */
+  function buildItemLookup() {
+    const map = new Map();
+    state.allPosts.forEach((p) => {
+      map.set(p.id, { kind: "post", post: p });
+      if (Array.isArray(p.items)) {
+        const subKey = getPostSubjects(p)[0] || "ry";
+        const meta = getSubjectMeta(subKey);
+        const ttsCode = p.ttsLang !== undefined ? p.ttsLang : (meta.tts || "");
+        p.items.forEach((it) => {
+          if (it.itemId) {
+            map.set(it.itemId, { kind: "item", item: it, meta, ttsCode });
+          }
+        });
+      }
+    });
+    return map;
+  }
+
   function renderSavedView() {
     savedListEl.innerHTML = "";
-    const showVocab = state.savedTab === "all" || state.savedTab === "vocab";
-    const showPosts = state.savedTab === "all" || state.savedTab === "posts";
+    const lookup = buildItemLookup();
     let count = 0;
 
-    if (showVocab) {
-      Object.values(state.savedVocab).forEach((item) => {
-        count++;
-        const langInfo = LANG_INFO[item.primaryLanguage] || { name: "", flag: "🌍" };
-        const tag = item.wordTag || "other";
-        const tagLabel = WORD_TAG_LABELS[tag] || WORD_TAG_LABELS.other;
+    state.userState.saved.forEach((id) => {
+      const entry = lookup.get(id);
+      if (!entry) return;
+      count++;
+
+      if (entry.kind === "post") {
+        savedListEl.appendChild(createPostElement(entry.post, { disableReadTracking: true }));
+      } else {
+        const { item, meta, ttsCode } = entry;
+        const prompt = item.prompt || item.word || "";
+        const answer = item.answer || item.translation || "";
+        const color = getItemColor(item);
+        const label = getItemLabel(item);
 
         const card = document.createElement("div");
-        card.className = "saved-vocab-card";
-        card.dataset.tag = tag;
+        card.className = "saved-item-card";
+        card.dataset.color = color;
         card.innerHTML = `
-          <div class="vocab-stage-top" style="margin-bottom:0.45rem;">
-            <span class="vocab-corner-lang">
-              <span>${langInfo.flag}</span>
-              <span>${escapeHtml(langInfo.name)}</span>
-              <span class="word-tag-label">${escapeHtml(tagLabel)}</span>
+          <div class="exercise-stage-top" style="margin-bottom:0.4rem;">
+            <span class="exercise-corner">
+              <span>${escapeHtml(meta.code)} · ${escapeHtml(meta.label)}</span>
+              ${label ? `<span class="item-label-badge">${escapeHtml(label)}</span>` : ""}
             </span>
             <div class="summary-item-actions">
-              <button class="audio-btn small" type="button" aria-label="Lyssna">🔊</button>
-              <button class="reaction-btn is-active" type="button" aria-label="Ta bort från sparade">★</button>
+              ${ttsCode ? `<button class="audio-btn small" type="button" aria-label="Lyssna">🔊</button>` : ""}
+              <button class="reaction-btn is-active" type="button" aria-label="Ta bort">★</button>
             </div>
           </div>
-          <div style="font-size:1.15rem;font-weight:700;">${escapeHtml(item.word)}</div>
-          <div style="font-size:0.95rem;color:#2f3532;">${escapeHtml(item.translation)}</div>
+          <div style="font-size:1.15rem;font-weight:700;">${escapeHtml(prompt)}</div>
+          <div style="font-size:0.95rem;color:#2f3532;">${escapeHtml(answer)}</div>
           ${item.note ? `<div class="muted" style="margin-top:0.25rem;font-size:0.84rem;">${escapeHtml(item.note)}</div>` : ""}
         `;
 
-        card.querySelector(".audio-btn").addEventListener("click", () => speakWord(item.word, item.primaryLanguage));
+        const audioBtn = card.querySelector(".audio-btn");
+        if (audioBtn) audioBtn.addEventListener("click", () => speakText(prompt, ttsCode));
         card.querySelector(".reaction-btn").addEventListener("click", () => {
-          toggleSaveVocab(item, item.primaryLanguage, item.postTitle);
+          toggleSaved(id);
           renderSavedView();
         });
         savedListEl.appendChild(card);
-      });
-    }
-
-    if (showPosts) {
-      state.savedPosts.forEach((postId) => {
-        const post = state.allPosts.find((p) => p.id === postId);
-        if (!post) return;
-        count++;
-        savedListEl.appendChild(createPostElement(post));
-      });
-    }
+      }
+    });
 
     if (count === 0) {
       savedListEl.innerHTML = `
         <div class="empty-state">
-          <p><strong>Inga sparade favoriter här ännu.</strong></p>
-          <p>Tryck på <em>☆ Spara</em> på ett inlägg eller en glosa i flödet för att samla dem här.</p>
+          <p><strong>Inga guldkorn sparade ännu.</strong></p>
+          <p>Tryck på <em>☆ Spara</em> på ett inlägg eller övningskort för att samla dem här.</p>
         </div>
       `;
     }
   }
 
   /* ==========================================
-     UI-händelser & initiering
+     Vyer & händelser
      ========================================== */
-  function syncSlidersUI() {
-    CORE_LANGS.forEach((lang) => {
-      const val = Number(state.weights[lang] ?? 3);
-      const input = $(`weight-${lang}`);
-      const label = $(`val-${lang}`);
-      if (input) input.value = String(val);
-      if (label) label.textContent = WEIGHT_LABELS[val] || "Medel";
-    });
-  }
-
-  function closeMixPanel() {
-    mixPanelEl.classList.add("hidden");
-    $("mixToggleBtn").setAttribute("aria-expanded", "false");
-  }
-
   function switchView(viewName) {
     state.view = viewName;
     const isSaved = viewName === "saved";
     feedViewEl.classList.toggle("hidden", isSaved);
     savedViewEl.classList.toggle("hidden", !isSaved);
-    $("typeFilterBar").classList.toggle("hidden", isSaved);
+    subjectBarEl.classList.toggle("hidden", isSaved);
     $("savedToggleBtn").setAttribute("aria-pressed", String(isSaved));
     if (isSaved) {
-      closeMixPanel();
+      clearReadTimers();
       renderSavedView();
     }
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -872,79 +1039,21 @@
 
   function bindEvents() {
     $("brandBtn").addEventListener("click", () => {
-      if (state.view !== "feed") {
-        switchView("feed");
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-
-    $("mixToggleBtn").addEventListener("click", () => {
       if (state.view !== "feed") switchView("feed");
-      const nowHidden = mixPanelEl.classList.toggle("hidden");
-      $("mixToggleBtn").setAttribute("aria-expanded", String(!nowHidden));
-      if (!nowHidden) syncSlidersUI();
+      else window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
-    $("closeMixBtn").addEventListener("click", () => {
-      syncSlidersUI();
-      closeMixPanel();
-    });
-
-    CORE_LANGS.forEach((lang) => {
-      const input = $(`weight-${lang}`);
-      input.addEventListener("input", () => {
-        $(`val-${lang}`).textContent = WEIGHT_LABELS[Number(input.value)];
-      });
-    });
-
-    $("resetMixBtn").addEventListener("click", () => {
-      CORE_LANGS.forEach((lang) => {
-        $(`weight-${lang}`).value = "3";
-        $(`val-${lang}`).textContent = WEIGHT_LABELS[3];
-      });
-    });
-
-    $("applyMixBtn").addEventListener("click", () => {
-      CORE_LANGS.forEach((lang) => {
-        state.weights[lang] = Number($(`weight-${lang}`).value);
-      });
-      saveJSON(STORAGE_KEYS.weights, state.weights);
-      closeMixPanel();
-      resetAndRenderFeed();
-      showToast("Språkmix uppdaterad");
-    });
-
     $("savedToggleBtn").addEventListener("click", () => {
       switchView(state.view === "saved" ? "feed" : "saved");
     });
-
-    document.querySelectorAll("#typeFilterBar .filter-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#typeFilterBar .filter-chip").forEach((c) => c.classList.remove("is-active"));
-        chip.classList.add("is-active");
-        state.typeFilter = chip.dataset.filter;
-        resetAndRenderFeed();
-      });
-    });
-
-    document.querySelectorAll("[data-saved-tab]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("[data-saved-tab]").forEach((c) => c.classList.remove("is-active"));
-        chip.classList.add("is-active");
-        state.savedTab = chip.dataset.savedTab;
-        renderSavedView();
-      });
-    });
-
-    $("continueBtn").addEventListener("click", continuePastPause);
+    $("backToFeedBtn").addEventListener("click", () => switchView("feed"));
+    continueBtnEl.addEventListener("click", handlePauseContinue);
     $("backToTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
   async function init() {
-    syncSlidersUI();
     updateSavedCount();
     bindEvents();
+    setupReadObserver();
     setupInfiniteScroll();
 
     if ("speechSynthesis" in window) {
@@ -957,13 +1066,14 @@
       if (!res.ok) throw new Error(`Kunde inte läsa posts.json (${res.status})`);
       const data = await res.json();
       state.allPosts = Array.isArray(data) ? data : [];
-      reconcileSavedWithPosts();
+      reconcileSavedIds();
       state.activePosts = state.allPosts.filter((p) => isPostActive(p));
-      resetAndRenderFeed();
+      renderSubjectBar();
+      buildQueueAndRender();
     } catch (err) {
       feedEl.innerHTML = `
         <div class="empty-state">
-          <p><strong>Kunde inte ladda inläggen.</strong></p>
+          <p><strong>Kunde inte ladda innehållet.</strong></p>
           <p>${escapeHtml(err.message)}</p>
         </div>
       `;
