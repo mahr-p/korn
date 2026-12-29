@@ -651,9 +651,9 @@
       "use strict";
 
       const SUBJECTS = {
-        ry:      { code: "Ry", label: "Ryska",     group: "lang", tts: "ru-RU" },
-        is:      { code: "Is", label: "Isländska", group: "lang", tts: "is-IS" },
-        ty:      { code: "Ty", label: "Tyska",     group: "lang", tts: "de-DE" },
+        ry:      { code: "Ry", flag: "🇷🇺", label: "Ryska",     group: "lang", tts: "ru-RU" },
+        is:      { code: "Is", flag: "🇮🇸", label: "Isländska", group: "lang", tts: "is-IS" },
+        ty:      { code: "Ty", flag: "🇩🇪", label: "Tyska",     group: "lang", tts: "de-DE" },
         ke:      { code: "Ke", label: "Kemi",      group: "sci" },
         fy:      { code: "Fy", label: "Fysik",     group: "sci" },
         bi:      { code: "Bi", label: "Biologi",   group: "sci" },
@@ -913,7 +913,7 @@
 
         picker.innerHTML = Object.entries(SUBJECTS).map(([key, meta]) => `
           <button type="button" class="sub-btn" data-key="${key}" data-group="${meta.group}" aria-pressed="false">
-            <span class="sym">${meta.isPubquiz ? BEER_SVG : meta.code}</span>
+            <span class="sym">${meta.isPubquiz ? BEER_SVG : (meta.flag ? `<span style="font-size:1.2rem;line-height:1;">${meta.flag}</span>` : meta.code)}</span>
             <span class="lbl">${meta.label}</span>
           </button>
         `).join("");
@@ -931,7 +931,7 @@
         Object.entries(SUBJECTS).forEach(([key, meta]) => {
           const opt = document.createElement("option");
           opt.value = key;
-          opt.textContent = meta.isPubquiz ? meta.label : `${meta.code} · ${meta.label}`;
+          opt.textContent = meta.isPubquiz ? meta.label : (meta.flag ? `${meta.flag} ${meta.label}` : `${meta.code} · ${meta.label}`);
           filterSel.appendChild(opt);
         });
       }
@@ -1415,7 +1415,7 @@
           const subs = (Array.isArray(post.subjects) ? post.subjects : [])
             .map((s) => {
               const m = SUBJECTS[String(s).toLowerCase()];
-              return `<span class="pill">${escapeHtml(m ? (m.isPubquiz ? "Pubquiz" : m.code) : s)}</span>`;
+              return `<span class="pill">${escapeHtml(m ? (m.isPubquiz ? "Pubquiz" : (m.flag || m.code)) : s)}</span>`;
             })
             .join("");
           const tags = (Array.isArray(post.tags) ? post.tags : [])

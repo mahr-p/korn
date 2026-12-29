@@ -135,17 +135,162 @@ body {
   background: rgba(255, 255, 255, 0.25);
 }
 
-/* Filterrad med små grundämnesrutor */
-.subject-bar {
+/* Filterrad med små grundämnesrutor + diskret filterknapp */
+.subject-bar-wrap {
   max-width: 560px;
   margin: 0 auto;
-  padding: 0.3rem 1rem 0.65rem;
+  padding: 0.3rem 0.85rem 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.subject-bar {
+  flex: 1;
+  min-width: 0;
   display: flex;
   gap: 0.42rem;
   overflow-x: auto;
   scrollbar-width: none;
+  padding: 2px 0;
 }
 .subject-bar::-webkit-scrollbar { display: none; }
+
+.filter-toggle-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 38px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-toggle-btn:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.filter-toggle-btn[aria-expanded="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.filter-toggle-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.filter-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.filter-toggle-btn[aria-expanded="true"] .filter-dot {
+  background: #d9e6d7;
+}
+
+/* Utfällbar filterpanel med kryssrutor */
+.filter-panel {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgba(31, 36, 33, 0.08);
+}
+
+.filter-panel-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0.9rem;
+}
+
+.filter-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.filter-panel-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.filter-panel-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.btn-xs {
+  font-size: 0.76rem;
+  padding: 0.2rem 0.45rem;
+}
+
+.filter-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 0.4rem;
+}
+
+.filter-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-check-item:hover {
+  background: #efeae0;
+}
+
+.filter-check-item input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.filter-check-sym {
+  min-width: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.filter-check-sym .el-svg {
+  width: 15px;
+  height: 15px;
+}
+
+.filter-check-sym.is-flag {
+  font-size: 1rem;
+  line-height: 1;
+}
 
 /* ==========================================
    Grundämnesrutor (filter + kort)
@@ -224,7 +369,19 @@ body {
 .el-tile.is-compact .el-svg { width: 17px; height: 17px; }
 .el-tile.is-hero .el-svg { width: 38px; height: 38px; }
 
+.el-flag {
+  font-size: 1.24rem;
+  line-height: 1;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.el-tile.is-compact .el-flag { font-size: 1.12rem; }
+.el-tile.is-hero .el-flag { font-size: 2.55rem; }
+
 /* Gruppteman */
+.el-tile[data-group="all"]  { background: var(--surface); border-color: var(--border); color: var(--text); }
 .el-tile[data-group="lang"] { background: var(--lang-bg); border-color: var(--lang-border); color: var(--lang-text); }
 .el-tile[data-group="sci"]  { background: var(--sci-bg);  border-color: var(--sci-border);  color: var(--sci-text); }
 .el-tile[data-group="hum"]  { background: var(--hum-bg);  border-color: var(--hum-border);  color: var(--hum-text); }
@@ -232,11 +389,19 @@ body {
 
 /* Aktivt filterval */
 .el-tile.is-selected { color: #fff; }
-.el-tile[data-group="lang"].is-selected  { background: var(--lang-solid); border-color: var(--lang-solid); }
-.el-tile[data-group="sci"].is-selected   { background: var(--sci-solid);  border-color: var(--sci-solid); }
-.el-tile[data-group="hum"].is-selected   { background: var(--hum-solid);  border-color: var(--hum-solid); }
-.el-tile[data-group="quiz"].is-selected  { background: var(--quiz-solid); border-color: var(--quiz-solid); }
+.el-tile[data-group="all"].is-selected   { background: var(--text);        border-color: var(--text); }
+.el-tile[data-group="lang"].is-selected  { background: var(--lang-solid);  border-color: var(--lang-solid); }
+.el-tile[data-group="sci"].is-selected   { background: var(--sci-solid);   border-color: var(--sci-solid); }
+.el-tile[data-group="hum"].is-selected   { background: var(--hum-solid);   border-color: var(--hum-solid); }
+.el-tile[data-group="quiz"].is-selected  { background: var(--quiz-solid);  border-color: var(--quiz-solid); }
 .el-tile[data-group="other"].is-selected { background: var(--other-solid); border-color: var(--other-solid); }
+
+/* Bortfiltrerat ämne (från kryssrutepanelen) */
+.el-tile.is-excluded {
+  opacity: 0.44;
+  border-style: dashed;
+  filter: grayscale(0.45);
+}
 
 /* ==========================================
    Container & filterremsa

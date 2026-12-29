@@ -2,13 +2,13 @@
   "use strict";
 
   /* ==========================================
-     Ämnesregister ("periodiska systemet")
+     Ämnesregister (flaggor för språk, rutor för övriga)
      Lägg enkelt till nya ämnen här vid behov.
      ========================================== */
   const SUBJECTS = {
-    ry:      { code: "Ry", label: "Ryska",     group: "lang", tts: "ru-RU" },
-    is:      { code: "Is", label: "Isländska", group: "lang", tts: "is-IS" },
-    ty:      { code: "Ty", label: "Tyska",     group: "lang", tts: "de-DE" },
+    ry:      { code: "Ry", flag: "🇷🇺", label: "Ryska",     group: "lang", tts: "ru-RU" },
+    is:      { code: "Is", flag: "🇮🇸", label: "Isländska", group: "lang", tts: "is-IS" },
+    ty:      { code: "Ty", flag: "🇩🇪", label: "Tyska",     group: "lang", tts: "de-DE" },
     ke:      { code: "Ke", label: "Kemi",      group: "sci" },
     fy:      { code: "Fy", label: "Fysik",     group: "sci" },
     bi:      { code: "Bi", label: "Biologi",   group: "sci" },
@@ -18,6 +18,8 @@
     mu:      { code: "Mu", label: "Musik",     group: "hum" },
     pubquiz: { code: "pq", label: "Pubquiz",   group: "quiz", isPubquiz: true }
   };
+
+  const SWEDISH_MONTHS = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
 
   const BEER_SVG = `
     <svg class="el-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -49,7 +51,9 @@
   const state = {
     allPosts: [],
     activePosts: [],
+    filterMode: "all",       // "all" | "include" | "exclude"
     selectedSubjects: new Set(),
+    excludedSubjects: new Set(),
     selectedTag: "",
     view: "feed",
     userState: loadUserState(),
@@ -64,7 +68,12 @@
 
   const $ = (id) => document.getElementById(id);
   const feedEl = $("feed");
+  const subjectBarWrapEl = $("subjectBarWrap");
   const subjectBarEl = $("subjectFilterBar");
+  const filterPanelToggleBtnEl = $("filterPanelToggleBtn");
+  const filterActiveDotEl = $("filterActiveDot");
+  const filterPanelEl = $("filterPanel");
+  const filterCheckboxListEl = $("filterCheckboxList");
   const activeFilterStripEl = $("activeFilterStrip");
   const feedNoticeEl = $("feedNotice");
   const pauseCardEl = $("pauseCard");
@@ -196,6 +205,30 @@
     return `${y}-${m}-${d}`;
   }
 
+  function formatPostDate(isoDate) {
+    if (!isoDate) return "";
+    const match = String(isoDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return String(isoDate);
+
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return String(isoDate);
+
+    const now = new Date();
+    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const postMidnight = new Date(year, month - 1, day).getTime();
+    const diffDays = Math.round((todayMidnight - postMidnight) / 86400000);
+
+    if (diffDays === 0) return "Idag";
+    if (diffDays === 1) return "Igår";
+    if (diffDays >= 2 && diffDays <= 7) return `${diffDays} d sedan`;
+
+    const monthLabel = SWEDISH_MONTHS[month - 1];
+    if (year === now.getFullYear()) return `${day} ${monthLabel}`;
+    return `${day} ${monthLabel} ${year}`;
+  }
+
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.remove("hidden");
@@ -221,6 +254,12 @@
       label: norm,
       group: "other"
     };
+  }
+
+  function renderSubjectSymbol(meta) {
+    if (meta.isPubquiz) return BEER_SVG;
+    if (meta.flag) return `<span class="el-flag" aria-hidden="true">${meta.flag}</span>`;
+    return escapeHtml(meta.code);
   }
 
   function getPostSubjects(post) {
@@ -306,7 +345,7 @@
   }
 
   /* ==========================================
-     Filterlogik (Ämnen = ELLER, Tagg = OCH)
+     Filterlogik (Alla + inkludera + dölja + tagg)
      ========================================== */
   function getAvailableSubjects() {
     const present = new Set();
@@ -318,42 +357,176 @@
     return [...ordered, ...extras];
   }
 
+  function isSubjectCheckedInPanel(key) {
+    if (state.filterMode === "all") return true;
+    if (state.filterMode === "include") return state.selectedSubjects.has(key);
+    return !state.excludedSubjects.has(key);
+  }
+
+  function renderFilterDot() {
+    filterActiveDotEl.classList.toggle("hidden", state.filterMode === "all");
+  }
+
+  function closeFilterPanel() {
+    filterPanelEl.classList.add("hidden");
+    filterPanelToggleBtnEl.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleFilterPanel() {
+    const willOpen = filterPanelEl.classList.contains("hidden");
+    filterPanelEl.classList.toggle("hidden", !willOpen);
+    filterPanelToggleBtnEl.setAttribute("aria-expanded", String(willOpen));
+    if (willOpen) renderFilterPanel();
+  }
+
+  function renderFilterPanel() {
+    const available = getAvailableSubjects();
+    filterCheckboxListEl.innerHTML = available.map((key) => {
+      const meta = getSubjectMeta(key);
+      const checked = isSubjectCheckedInPanel(key);
+      const symHtml = meta.isPubquiz
+        ? BEER_SVG
+        : meta.flag
+          ? meta.flag
+          : escapeHtml(meta.code);
+      return `
+        <label class="filter-check-item">
+          <input type="checkbox" data-panel-subject="${escapeHtml(key)}" ${checked ? "checked" : ""} />
+          <span class="filter-check-sym ${meta.flag ? "is-flag" : ""}">${symHtml}</span>
+          <span>${escapeHtml(meta.label)}</span>
+        </label>
+      `;
+    }).join("");
+
+    filterCheckboxListEl.querySelectorAll("[data-panel-subject]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        handlePanelCheckboxChange(cb.dataset.panelSubject, cb.checked, available);
+      });
+    });
+  }
+
+  function handlePanelCheckboxChange(key, isChecked, available) {
+    if (state.filterMode === "all") {
+      if (!isChecked) {
+        state.filterMode = "exclude";
+        state.excludedSubjects = new Set([key]);
+        state.selectedSubjects.clear();
+      }
+    } else if (state.filterMode === "exclude") {
+      if (isChecked) state.excludedSubjects.delete(key);
+      else state.excludedSubjects.add(key);
+      if (state.excludedSubjects.size === 0) {
+        state.filterMode = "all";
+      }
+    } else {
+      if (isChecked) state.selectedSubjects.add(key);
+      else state.selectedSubjects.delete(key);
+      if (available.length > 0 && available.every((k) => state.selectedSubjects.has(k))) {
+        state.filterMode = "all";
+        state.selectedSubjects.clear();
+      }
+    }
+
+    syncFilterUI();
+    buildQueueAndRender();
+  }
+
   function renderSubjectBar() {
     const available = getAvailableSubjects();
-    subjectBarEl.innerHTML = available.map((key) => {
+    const isAll = state.filterMode === "all";
+
+    const allTileHtml = `
+      <button
+        type="button"
+        class="el-tile is-compact ${isAll ? "is-selected" : ""}"
+        data-group="all"
+        data-filter-all="true"
+        aria-pressed="${isAll}"
+        title="Visa alla ämnen"
+      >
+        <span class="el-sym">◈</span>
+        <span class="el-label">Alla</span>
+      </button>
+    `;
+
+    const subjectTilesHtml = available.map((key) => {
       const meta = getSubjectMeta(key);
-      const selected = state.selectedSubjects.has(key);
+      const isSelected = state.filterMode === "include" && state.selectedSubjects.has(key);
+      const isExcluded = state.filterMode === "exclude" && state.excludedSubjects.has(key);
+      const stateClass = isSelected ? "is-selected" : isExcluded ? "is-excluded" : "";
+      const titleText = isExcluded
+        ? `${meta.label} (dold) – tryck för att visa bara ${meta.label}`
+        : `Filtrera på ${meta.label}`;
       return `
         <button
           type="button"
-          class="el-tile is-compact ${selected ? "is-selected" : ""}"
+          class="el-tile is-compact ${stateClass}"
           data-group="${escapeHtml(meta.group)}"
           data-filter-subject="${escapeHtml(key)}"
-          aria-pressed="${selected}"
-          title="Filtrera på ${escapeHtml(meta.label)}"
+          aria-pressed="${isSelected}"
+          title="${escapeHtml(titleText)}"
         >
-          <span class="el-sym">${meta.isPubquiz ? BEER_SVG : escapeHtml(meta.code)}</span>
+          <span class="el-sym">${renderSubjectSymbol(meta)}</span>
           <span class="el-label">${escapeHtml(meta.label)}</span>
         </button>
       `;
     }).join("");
+
+    subjectBarEl.innerHTML = allTileHtml + subjectTilesHtml;
+
+    const allBtn = subjectBarEl.querySelector("[data-filter-all]");
+    if (allBtn) {
+      allBtn.addEventListener("click", () => {
+        if (state.view !== "feed") switchView("feed");
+        state.filterMode = "all";
+        state.selectedSubjects.clear();
+        state.excludedSubjects.clear();
+        syncFilterUI();
+        buildQueueAndRender();
+      });
+    }
 
     subjectBarEl.querySelectorAll("[data-filter-subject]").forEach((btn) => {
       btn.addEventListener("click", () => toggleSubjectFilter(btn.dataset.filterSubject, false));
     });
   }
 
+  function syncFilterUI() {
+    renderSubjectBar();
+    renderFilterDot();
+    if (!filterPanelEl.classList.contains("hidden")) {
+      renderFilterPanel();
+    }
+    renderActiveFilterStrip();
+  }
+
   function toggleSubjectFilter(key, fromCard) {
     if (state.view !== "feed") switchView("feed");
-    if (state.selectedSubjects.has(key)) {
-      state.selectedSubjects.delete(key);
-      if (fromCard) showToast(`Tog bort filter: ${getSubjectMeta(key).label}`);
-    } else {
-      state.selectedSubjects.add(key);
+    const available = getAvailableSubjects();
+
+    if (state.filterMode === "all" || state.filterMode === "exclude") {
+      state.filterMode = "include";
+      state.excludedSubjects.clear();
+      state.selectedSubjects = new Set([key]);
       if (fromCard) showToast(`Filter: ${getSubjectMeta(key).label}`);
+    } else {
+      if (state.selectedSubjects.has(key)) {
+        state.selectedSubjects.delete(key);
+        if (state.selectedSubjects.size === 0) {
+          state.filterMode = "all";
+        }
+        if (fromCard) showToast(`Tog bort filter: ${getSubjectMeta(key).label}`);
+      } else {
+        state.selectedSubjects.add(key);
+        if (available.length > 0 && available.every((k) => state.selectedSubjects.has(k))) {
+          state.filterMode = "all";
+          state.selectedSubjects.clear();
+        }
+        if (fromCard) showToast(`Filter: ${getSubjectMeta(key).label}`);
+      }
     }
-    renderSubjectBar();
-    renderActiveFilterStrip();
+
+    syncFilterUI();
     buildQueueAndRender();
     if (fromCard) window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -374,27 +547,36 @@
   }
 
   function clearAllFilters() {
+    state.filterMode = "all";
     state.selectedSubjects.clear();
+    state.excludedSubjects.clear();
     state.selectedTag = "";
-    renderSubjectBar();
-    renderActiveFilterStrip();
+    syncFilterUI();
     buildQueueAndRender();
   }
 
   function renderActiveFilterStrip() {
-    const hasSubjects = state.selectedSubjects.size > 0;
+    const hasSubjectFilter = state.filterMode !== "all";
     const hasTag = Boolean(state.selectedTag);
-    if (!hasSubjects && !hasTag) {
+    if (!hasSubjectFilter && !hasTag) {
       activeFilterStripEl.classList.add("hidden");
       activeFilterStripEl.innerHTML = "";
       return;
     }
 
     const parts = [];
-    if (hasSubjects) {
-      const names = [...state.selectedSubjects].map((k) => getSubjectMeta(k).label).join(" · ");
-      parts.push(`<span><strong>Ämnen:</strong> ${escapeHtml(names)}</span>`);
+    if (state.filterMode === "include") {
+      if (state.selectedSubjects.size === 0) {
+        parts.push(`<span><strong>Ämnen:</strong> Inga valda</span>`);
+      } else {
+        const names = [...state.selectedSubjects].map((k) => getSubjectMeta(k).label).join(" · ");
+        parts.push(`<span><strong>Visar:</strong> ${escapeHtml(names)}</span>`);
+      }
+    } else if (state.filterMode === "exclude") {
+      const names = [...state.excludedSubjects].map((k) => getSubjectMeta(k).label).join(" · ");
+      parts.push(`<span><strong>Döljer:</strong> ${escapeHtml(names)}</span>`);
     }
+
     if (hasTag) {
       parts.push(
         `<button type="button" class="filter-tag-pill" id="removeTagFilterBtn">#${escapeHtml(state.selectedTag)} ×</button>`
@@ -412,10 +594,14 @@
 
   function getFilteredPosts() {
     return state.activePosts.filter((post) => {
-      if (state.selectedSubjects.size > 0) {
-        const postSubs = getPostSubjects(post);
+      const postSubs = getPostSubjects(post);
+      if (state.filterMode === "include") {
+        if (state.selectedSubjects.size === 0) return false;
         if (!postSubs.some((s) => state.selectedSubjects.has(s))) return false;
+      } else if (state.filterMode === "exclude") {
+        if (postSubs.length > 0 && postSubs.every((s) => state.excludedSubjects.has(s))) return false;
       }
+
       if (state.selectedTag) {
         const tags = Array.isArray(post.tags) ? post.tags.map((t) => String(t).toLowerCase()) : [];
         if (!tags.includes(state.selectedTag.toLowerCase())) return false;
@@ -459,7 +645,7 @@
   }
 
   /* ==========================================
-     Rendering av grundämnesrutor & metadata
+     Rendering av rutor & metadata
      ========================================== */
   function renderElementTile(key, size = "normal") {
     const meta = getSubjectMeta(key);
@@ -467,12 +653,12 @@
     if (size === "hero") {
       return `
         <div class="el-tile ${sizeClass}" data-group="${escapeHtml(meta.group)}">
-          <span class="el-sym">${meta.isPubquiz ? BEER_SVG : escapeHtml(meta.code)}</span>
+          <span class="el-sym">${renderSubjectSymbol(meta)}</span>
           <span class="el-label">${escapeHtml(meta.label)}</span>
         </div>
       `;
     }
-    const selected = state.selectedSubjects.has(meta.key);
+    const selected = state.filterMode === "include" && state.selectedSubjects.has(meta.key);
     return `
       <button
         type="button"
@@ -481,7 +667,7 @@
         data-card-subject="${escapeHtml(meta.key)}"
         title="Filtrera på ${escapeHtml(meta.label)}"
       >
-        <span class="el-sym">${meta.isPubquiz ? BEER_SVG : escapeHtml(meta.code)}</span>
+        <span class="el-sym">${renderSubjectSymbol(meta)}</span>
         <span class="el-label">${escapeHtml(meta.label)}</span>
       </button>
     `;
@@ -498,12 +684,22 @@
       .join("");
   }
 
+  function renderDateSpan(post) {
+    const readDone = isRead(post.id);
+    const displayDate = formatPostDate(post.createdAt);
+    return `
+      <span class="post-date" title="${escapeHtml(post.createdAt || "")}">
+        <span class="read-check ${readDone ? "" : "hidden"}" data-read-indicator="${escapeHtml(post.id)}" title="Läst">✓</span>
+        <span>${escapeHtml(displayDate)}</span>
+      </span>
+    `;
+  }
+
   function renderMetaHeader(post, showTags) {
     const tiles = getPostSubjects(post).map((k) => renderElementTile(k)).join("");
     const tagsHtml = showTags && Array.isArray(post.tags) && post.tags.length > 0
       ? `<div class="tag-list">${renderTagChips(post.tags)}</div>`
       : "";
-    const readDone = isRead(post.id);
 
     return `
       <div class="post-meta">
@@ -511,10 +707,7 @@
           <div class="tile-row">${tiles}</div>
           ${tagsHtml}
         </div>
-        <span class="post-date">
-          <span class="read-check ${readDone ? "" : "hidden"}" data-read-indicator="${escapeHtml(post.id)}" title="Läst">✓</span>
-          <span>${escapeHtml(post.createdAt || "")}</span>
-        </span>
+        ${renderDateSpan(post)}
       </div>
     `;
   }
@@ -683,11 +876,12 @@
 
     function showTeaser() {
       const readDone = isRead(post.id) || completedOnce;
+      const displayDate = formatPostDate(post.createdAt);
       article.innerHTML = `
         <div class="exercise-teaser-meta">
-          <span class="post-date">
+          <span class="post-date" title="${escapeHtml(post.createdAt || "")}">
             <span class="read-check ${readDone ? "" : "hidden"}" data-read-indicator="${escapeHtml(post.id)}" title="Läst">✓</span>
-            <span>${escapeHtml(post.createdAt || "")}</span>
+            <span>${escapeHtml(displayDate)}</span>
           </span>
         </div>
         <div class="exercise-teaser">
@@ -721,7 +915,7 @@
         <div class="exercise-stage" data-color="${escapeHtml(color)}">
           <div class="exercise-stage-top">
             <span class="exercise-corner">
-              <span>${escapeHtml(meta.label)}</span>
+              <span>${meta.flag ? `${meta.flag} ` : ""}${escapeHtml(meta.label)}</span>
               ${label ? `<span class="item-label-badge">${escapeHtml(label)}</span>` : ""}
             </span>
             <span class="exercise-progress">${index + 1} / ${items.length}</span>
@@ -780,7 +974,7 @@
       article.innerHTML = `
         <div class="exercise-summary">
           <div class="exercise-stage-top">
-            <span class="exercise-corner">${escapeHtml(meta.label)} · Översikt</span>
+            <span class="exercise-corner">${meta.flag ? `${meta.flag} ` : ""}${escapeHtml(meta.label)} · Översikt</span>
           </div>
           <h3>${escapeHtml(post.title || "Översikt")}</h3>
           <ul class="summary-list">
@@ -838,10 +1032,13 @@
 
     const pool = getFilteredPosts();
     if (pool.length === 0) {
+      const emptyMsg = state.filterMode === "include" && state.selectedSubjects.size === 0
+        ? "Inga ämnen valda just nu."
+        : "Inga inlägg matchar filtret just nu.";
       feedEl.innerHTML = `
         <div class="empty-state">
-          <p><strong>Inga inlägg matchar filtret just nu.</strong></p>
-          <p>Rensa eller ändra urvalet för att se fler korn.</p>
+          <p><strong>${emptyMsg}</strong></p>
+          <p>Tryck på <em>Alla</em> eller ändra ditt urval för att se fler korn.</p>
         </div>
       `;
       return;
@@ -980,6 +1177,7 @@
         const answer = item.answer || item.translation || "";
         const color = getItemColor(item);
         const label = getItemLabel(item);
+        const prefix = meta.flag ? meta.flag : meta.code;
 
         const card = document.createElement("div");
         card.className = "saved-item-card";
@@ -987,7 +1185,7 @@
         card.innerHTML = `
           <div class="exercise-stage-top" style="margin-bottom:0.4rem;">
             <span class="exercise-corner">
-              <span>${escapeHtml(meta.code)} · ${escapeHtml(meta.label)}</span>
+              <span>${escapeHtml(prefix)} · ${escapeHtml(meta.label)}</span>
               ${label ? `<span class="item-label-badge">${escapeHtml(label)}</span>` : ""}
             </span>
             <div class="summary-item-actions">
@@ -1028,9 +1226,10 @@
     const isSaved = viewName === "saved";
     feedViewEl.classList.toggle("hidden", isSaved);
     savedViewEl.classList.toggle("hidden", !isSaved);
-    subjectBarEl.classList.toggle("hidden", isSaved);
+    subjectBarWrapEl.classList.toggle("hidden", isSaved);
     $("savedToggleBtn").setAttribute("aria-pressed", String(isSaved));
     if (isSaved) {
+      closeFilterPanel();
       clearReadTimers();
       renderSavedView();
     }
@@ -1048,6 +1247,43 @@
     $("backToFeedBtn").addEventListener("click", () => switchView("feed"));
     continueBtnEl.addEventListener("click", handlePauseContinue);
     $("backToTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    filterPanelToggleBtnEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFilterPanel();
+    });
+
+    $("checkAllSubjectsBtn").addEventListener("click", () => {
+      state.filterMode = "all";
+      state.selectedSubjects.clear();
+      state.excludedSubjects.clear();
+      syncFilterUI();
+      buildQueueAndRender();
+    });
+
+    $("uncheckAllSubjectsBtn").addEventListener("click", () => {
+      state.filterMode = "include";
+      state.selectedSubjects.clear();
+      state.excludedSubjects.clear();
+      syncFilterUI();
+      buildQueueAndRender();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        !filterPanelEl.classList.contains("hidden") &&
+        !filterPanelEl.contains(e.target) &&
+        !filterPanelToggleBtnEl.contains(e.target)
+      ) {
+        closeFilterPanel();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !filterPanelEl.classList.contains("hidden")) {
+        closeFilterPanel();
+      }
+    });
   }
 
   async function init() {
@@ -1068,7 +1304,7 @@
       state.allPosts = Array.isArray(data) ? data : [];
       reconcileSavedIds();
       state.activePosts = state.allPosts.filter((p) => isPostActive(p));
-      renderSubjectBar();
+      syncFilterUI();
       buildQueueAndRender();
     } catch (err) {
       feedEl.innerHTML = `

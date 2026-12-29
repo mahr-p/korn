@@ -529,5 +529,1588 @@
     ],
     "correctIndex": 1,
     "explanation": "För omkring 66 miljoner år sedan träffades jorden av en enorm asteroid vid dagens Yucatánhalvö. Det markerade slutet för kritaperioden – men fåglarna är ättlingar till de dinosaurier som överlevde."
+  },
+  {
+    "id": "k_019",
+    "createdAt": "2026-12-29",
+    "type": "textcard",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "falska-vänner",
+      "etymologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "М",
+    "highlight": "магази́н ≠ tidning",
+    "title": "Tre ryska falska vänner att se upp med",
+    "body": "Ordet магази́н betyder butik eller affär – inte tidning (det heter журна́л). Båda kommer via franskan från arabiskans makhāzin ('förråd/lager'), men svenskan tog även upp betydelsen tidskrift. Två andra klassiker är фами́лия (efternamn, inte familj) och анги́на (halsfluss, inte kärlkramp)."
+  },
+  {
+    "id": "k_020",
+    "createdAt": "2026-12-27",
+    "type": "textcard",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "etymologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "В",
+    "highlight": "врач & врать",
+    "title": "När läkare och att ljuga delade samma rot",
+    "body": "Ryskans врач (läkare) och врать (att ljuga) ser kusligt lika ut – och är faktiskt släkt. Båda stammar från ett gammalt slaviskt ord med betydelsen 'att tala, mumla eller besvärja'. Från början syftade врач på en klok gumma eller healer som läste besvärjelser över den sjuke, medan verbet gled mot 'att babbla' och så småningom 'att ljuga'."
+  },
+  {
+    "id": "k_021",
+    "createdAt": "2026-12-19",
+    "type": "textcard",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "grammatik",
+      "språkhistoria"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "Л",
+    "highlight": "челове́к → лю́ди",
+    "title": "Varför ryskans 'person' byter stam i plural",
+    "body": "På ryska heter en person челове́к, men flera personer heter лю́ди – två helt olika ordstammar. Pluralformen лю́ди är dessutom släkt med tyskans Leute och fornsvenskans lyd ('folk'). Efter räkneord smyger dock den gamla stammen tillbaka: fem personer heter пять челове́к."
+  },
+  {
+    "id": "k_022",
+    "createdAt": "2026-12-28",
+    "type": "textcard",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "nybildningar",
+      "grekiska"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "R",
+    "highlight": "rafmagn = bärnstenskraft",
+    "title": "Hur isländskan översatte elektricitet",
+    "body": "I stället för att låna in 'elektricitet' byggde isländskan ordet rafmagn av raf (bärnsten) och magn (kraft). Det speglar faktiskt samma idé som det internationella ordet: grekiskans ḗlektron betyder just bärnsten, eftersom antikens greker upptäckte statisk elektricitet när de gnuggade bärnsten mot ylle."
+  },
+  {
+    "id": "k_023",
+    "createdAt": "2026-12-23",
+    "type": "textcard",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "nybildningar",
+      "språkhistoria"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "S",
+    "highlight": "sími",
+    "title": "Telefonen som väckte ett gammalt ord för tråd",
+    "body": "När telegrafen och telefonen kom till Island dammade man av det fornnordiska ordet sími, som betydde 'tråd', 'lina' eller 'rep'. Ordet fick alltså nytt liv för de långa kablarna – och lever kvar än idag även när telefonerna blivit trådlösa."
+  },
+  {
+    "id": "k_024",
+    "createdAt": "2026-12-14",
+    "type": "textcard",
+    "subjects": [
+      "is",
+      "ry",
+      "ty"
+    ],
+    "tags": [
+      "etymologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "V",
+    "highlight": "veður · Wetter · ве́тер",
+    "title": "Väder och vind från samma urord",
+    "body": "Isländskans veður, svenskans väder och tyskans Wetter kommer alla från samma urindoeuropeiska rot som betyder 'att blåsa'. Samma rot lever kvar i ryskans ве́тер (vind) – så när du pratar om vädret i Sverige, Tyskland, Island och Ryssland lånar du faktiskt fortfarande samma gamla vindpust."
+  },
+  {
+    "id": "k_025",
+    "createdAt": "2026-12-26",
+    "type": "textcard",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "etymologi",
+      "språkhistoria"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "F",
+    "highlight": "Frühstück & frukost",
+    "title": "Hansa-ordet som gömmer sig på frukostbordet",
+    "body": "Svenskans frukost har ingenting med frukt att göra – det lånades under medeltiden från lågtyskans vrōkost ('tidig mat'). På högtyska motsvaras det av das Frühstück ('tidig bit'). Under Hansatiden tog svenskan in mängder av vardagsord från lågtyskan, bland annat kök, byxa, arbete och fönster."
+  },
+  {
+    "id": "k_026",
+    "createdAt": "2026-12-21",
+    "type": "textcard",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "etymologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "K",
+    "highlight": "einen Kater haben",
+    "title": "Varför en tysk baksmälla heter hankatt",
+    "body": "På tyska heter såväl hankatt som baksmälla der Kater. Betydelsen 'baksmälla' spåras ofta till en 1800-talsvits bland studenter i Leipzig som skojade med medicinordet Katarrh (snuva/katarr) och uttalade det på sachsisk dialekt tills det lät som Kater. Än idag säger man 'Ich habe einen Kater'."
+  },
+  {
+    "id": "k_027",
+    "createdAt": "2026-12-11",
+    "type": "textcard",
+    "subjects": [
+      "ty",
+      "hi"
+    ],
+    "tags": [
+      "språkhistoria"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "N",
+    "highlight": "das Haus, die Zeit",
+    "title": "När även Danmark skrev substantiv med stor bokstav",
+    "body": "Tyskan är idag det enda större språk som skriver alla substantiv med stor bokstav – ett bruk som slog igenom på 1600- och 1700-talet för att göra tryckt text lättare att skumma. Faktum är att danskan hade exakt samma regel fram till stavningsreformen 1948, då även dubbel-a (aa) ersattes med å."
+  },
+  {
+    "id": "k_028",
+    "createdAt": "2026-12-25",
+    "type": "textcard",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "vatten"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "H₂O",
+    "highlight": "Is är lättare än vatten",
+    "title": "En kemisk udda fågel som räddar sjöarnas liv",
+    "body": "De flesta ämnen drar ihop sig och blir tyngre när de fryser, men vatten gör tvärtom. Vatten är som tätast vid omkring 4 °C; när det fryser låser vätebindningarna molekylerna i ett luftigt, sexkantigt kristallgitter som tar ungefär 9 procent större plats. Därför flyter isen och bildar ett isolerande lock över sjöar på vintern."
+  },
+  {
+    "id": "k_029",
+    "createdAt": "2026-12-17",
+    "type": "textcard",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "grundämnen",
+      "arabiska"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "K",
+    "highlight": "Kalium vs. Potassium",
+    "title": "Samma metall, två vägar ur askan",
+    "body": "Beteckningen K kommer från kalium – ytterst från arabiskans al-qaly ('växtaska', samma rot som alkali). Engelskans namn potassium berättar samma historia fast på engelska: man utvann pottaska genom att koka växtaska i en gryta ('pot ash'). Samma dubbelhet finns i Na (natrium) mot engelskans sodium."
+  },
+  {
+    "id": "k_030",
+    "createdAt": "2026-12-08",
+    "type": "textcard",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "grundämnen",
+      "latin"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "Pb",
+    "highlight": "plumbum → plumber",
+    "title": "Blyet som gav rörmokaren sitt engelska namn",
+    "body": "Bly har beteckningen Pb efter latinets plumbum. Eftersom romarna ofta tillverkade vattenledningar av bly fick hantverkaren som jobbade med rören heta plumbarius – som levde vidare i engelskans plumber och franskans plombier. I samma anda kommer Sn (tenn) från latinets stannum."
+  },
+  {
+    "id": "k_031",
+    "createdAt": "2026-12-22",
+    "type": "textcard",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "ljus"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "λ",
+    "highlight": "Varför himlen är blå",
+    "title": "Kortvågigt ljus studsar mest i atmosfären",
+    "body": "Solljus ser vitt ut men innehåller alla färger. När ljuset träffar luftens gasmolekyler sprids kortare våglängder (blått) mycket starkare än längre våglängder (rött) – ett fenomen som kallas Rayleighspridning. Vid solnedgången färdas ljuset en mycket längre väg genom atmosfären, så det blå hinner spridas bort innan det når dina ögon."
+  },
+  {
+    "id": "k_032",
+    "createdAt": "2026-12-13",
+    "type": "textcard",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "rymden"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "nordic-winter",
+    "decorativeChar": "0",
+    "highlight": "Tystnad i vakuum",
+    "title": "Varför explosioner i rymden inte hörs",
+    "body": "Ljud är mekaniska tryckvågor som måste ha ett medium – som luft, vatten eller en vägg – för att röra sig. I rymdens nästan perfekta vakuum finns inga täta partiklar som kan skicka vibrationerna vidare. Ljus och radiovågor är däremot elektromagnetiska vågor och klarar sig galant utan medium."
+  },
+  {
+    "id": "k_033",
+    "createdAt": "2026-12-24",
+    "type": "textcard",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "botanik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "✿",
+    "highlight": "Bananen är ett bär",
+    "title": "Varför jordgubben lurar botanikern",
+    "body": "I botanisk mening är ett bär en frukt som bildas ur en enda blommas fruktämne och har fröna inbäddade i fruktköttet – vilket gör banan, tomat, gurka och blåbär till äkta bär. Jordgubben är i stället en skenfrukt: det röda, saftiga är blombottnen, och de små prickarna utanpå är de egentliga frukterna."
+  },
+  {
+    "id": "k_034",
+    "createdAt": "2026-10-12",
+    "type": "textcard",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "höst",
+      "botanik"
+    ],
+    "startDate": "2026-09-15",
+    "endDate": "2026-11-15",
+    "yearly": true,
+    "theme": "pie",
+    "decorativeChar": "🍂",
+    "highlight": "Gula färgen fanns redan där",
+    "title": "Vad som händer när löven byter färg",
+    "body": "På sommaren dominerar det gröna klorofyllet i bladen. När dagarna blir kortare och kallare bryter trädet ner klorofyllet för att ta tillvara näringen – och då syns de gula och orange karotenoiderna som funnits gömda i bladet hela tiden. De knallröda tonerna (antocyaniner) bildas däremot ofta först på hösten."
+  },
+  {
+    "id": "k_035",
+    "createdAt": "2026-12-20",
+    "type": "textcard",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "talsystem",
+      "historia"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "60",
+    "highlight": "60 min · 360°",
+    "title": "Varför vi räknar tid i babyloniska sextiotal",
+    "body": "Att en timme har 60 minuter och en cirkel 360 grader är ett arv från antikens Babylon, som använde ett talsystem med bas 60 i stället för 10. Talet 60 är extremt smidigt i huvudet eftersom det går jämnt upp med 2, 3, 4, 5, 6, 10, 12, 15, 20 och 30 – mycket lättare att dela än 10."
+  },
+  {
+    "id": "k_036",
+    "createdAt": "2026-12-09",
+    "type": "textcard",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "arabiska",
+      "etymologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "0",
+    "highlight": "ṣifr → siffra & zero",
+    "title": "När ordet för 'tom' blev både siffra och nolla",
+    "body": "Arabiskans ṣifr ('tom', 'ingenting') var en översättning av sanskrits śūnya för nollan. När ordet vandrade via medeltidslatinet in i Europa delades det i två riktningar: i svenskan och tyskan blev det siffra/Ziffer (för alla taltecken), medan italienskans zefiro krympte till engelskans zero."
+  },
+  {
+    "id": "k_037",
+    "createdAt": "2026-12-16",
+    "type": "textcard",
+    "subjects": [
+      "te"
+    ],
+    "tags": [
+      "historia",
+      "design"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "▣",
+    "highlight": "QR = Quick Response",
+    "title": "Bildelarna och brädspelet bakom QR-koden",
+    "body": "QR-koden uppfanns 1994 av Masahiro Hara på företaget Denso Wave i Japan för att spåra bildelar snabbare än vanliga streckkoder. Den svarta och vita rutdesignen inspirerades bland annat av det klassiska brädspelet Go. Det mest ovanliga: företaget valde att inte ta betalt för patentet, vilket fick koden att slå igenom över hela världen."
+  },
+  {
+    "id": "k_038",
+    "createdAt": "2026-12-06",
+    "type": "textcard",
+    "subjects": [
+      "te"
+    ],
+    "tags": [
+      "datorhistoria"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "B",
+    "highlight": "Malen i reläet (1947)",
+    "title": "Hur en riktig insekt hamnade i datorns loggbok",
+    "body": "Ordet 'bug' om tekniska fel användes av ingenjörer redan på 1800-talet, men Grace Hoppers team gjorde uttrycket odödligt den 9 september 1947. När datorn Harvard Mark II krånglade hittade de en riktig nattfjäril (mal) fastklämd i ett relä – och tejpade in den i loggboken med anteckningen 'First actual case of bug being found'."
+  },
+  {
+    "id": "k_039",
+    "createdAt": "2026-12-18",
+    "type": "textcard",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [
+      "etymologi",
+      "mytologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "Þ",
+    "highlight": "Tis · Ons · Tors · Fre",
+    "title": "Planeter och gudar i våra veckodagar",
+    "body": "De europeiska veckodagsnamnen går tillbaka till romarnas planetdagar: månen, Mars, Merkurius, Jupiter, Venus, Saturnus och solen. När namnen spreds norrut byttes de romerska gudarna ut mot nordiska motsvarigheter: Tyr (tisdag), Oden (onsdag), Tor (torsdag) och Frigg/Freja (fredag). Lördag stack ut – det betyder helt enkelt 'baddag' (laugardagr)."
+  },
+  {
+    "id": "k_040",
+    "createdAt": "2026-12-27",
+    "type": "textcard",
+    "subjects": [
+      "mu"
+    ],
+    "tags": [
+      "latin",
+      "medeltiden"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "quiz",
+    "decorativeChar": "♪",
+    "highlight": "Do · Re · Mi · Fa · Sol · La",
+    "title": "En medeltida hymn gömd i tonnamnen",
+    "body": "På 1000-talet skapade munken Guido av Arezzo solmisationsnamnen utifrån första stavelsen i varje rad av den latinska hymnen 'Ut queant laxis' till Johannes Döparen: Ut, Re, Mi, Fa, Sol, La. Senare byttes det svårsjungna 'Ut' ut mot 'Do', och 'Si' lades till från initialerna i 'Sancte Iohannes'."
+  },
+  {
+    "id": "k_041",
+    "createdAt": "2026-12-10",
+    "type": "textcard",
+    "subjects": [
+      "mu",
+      "hi"
+    ],
+    "tags": [
+      "klimat",
+      "hantverk"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "𝄞",
+    "highlight": "Stradivarius & kölden",
+    "title": "En kall period som ofta nämns bakom fiolernas klang",
+    "body": "Antonio Stradivari byggde sina mest berömda fioler runt år 1700 – mitt under den kallaste delen av Lilla istiden (Maunderminimum). En ofta diskuterad teori är att granarna växte långsammare och fick tätare årsringar med jämnare densitet. Samtidigt spelar förstås både lack, torktid och rent hantverk stor roll för klangen."
+  },
+  {
+    "id": "k_042",
+    "createdAt": "2026-12-07",
+    "type": "textcard",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [
+      "persiska",
+      "etymologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "♔",
+    "highlight": "Shāh māt",
+    "title": "Schack matt – vad det persiska uttrycket betyder",
+    "body": "Orden schack, schack matt, sjal, pyjamas, tulpan och karavan har alla rest in i svenskan från persiskan. 'Schack matt' kommer från shāh māt, som brukar översättas 'kungen är hjälplös' eller 'kungen är besegrad'. När uttrycket spreds via arabiskan blandades māt ihop med arabiskans ord för 'död' – därav den vanliga tolkningen 'kungen är död'."
+  },
+  {
+    "id": "k_043",
+    "createdAt": "2026-12-04",
+    "type": "textcard",
+    "subjects": [
+      "hi",
+      "te"
+    ],
+    "tags": [
+      "boktryck"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "G",
+    "highlight": "Vinpressen som blev bokpress",
+    "title": "Vad Gutenberg uppfann – och vad som redan fanns",
+    "body": "Johannes Gutenberg revolutionerade Europa i Mainz på 1440- och 1450-talet genom att kombinera lösa metalltyper, oljebaserad trycksvärta och en ombyggd skruvpress av samma slag som användes för vin och oliver. Lösa typer hade dock uppfunnits tidigare i Östasien: Bi Sheng gjorde dem i keramik i Kina omkring 1040, och i Korea trycktes boken Jikji med metalltyper 1377."
+  },
+  {
+    "id": "k_044",
+    "createdAt": "2026-12-26",
+    "type": "exercise",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "släktord"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 ryska släktord du redan känner igen",
+    "teaserItems": [
+      "сестра́",
+      "брат",
+      "вода́"
+    ],
+    "items": [
+      {
+        "itemId": "e_ru_006",
+        "prompt": "сестра́",
+        "answer": "syster",
+        "label": "Femininum",
+        "color": "terracotta",
+        "note": "Plural: сёстры. Urindoeuropeiskt arv som känns igen direkt i både svenskan och engelskan."
+      },
+      {
+        "itemId": "e_ru_007",
+        "prompt": "брат",
+        "answer": "bror",
+        "label": "Maskulinum",
+        "color": "blue",
+        "note": "Plural: бра́тья (oregelbunden!). Jämför tyskans Bruder och latinets frāter."
+      },
+      {
+        "itemId": "e_ru_008",
+        "prompt": "мать",
+        "answer": "mor, mamma",
+        "label": "Femininum",
+        "color": "terracotta",
+        "note": "Till vardags används oftast ма́ма. Plural: ма́тери."
+      },
+      {
+        "itemId": "e_ru_009",
+        "prompt": "вода́",
+        "answer": "vatten",
+        "label": "Femininum",
+        "color": "terracotta",
+        "note": "Betoning på а – därför låter о:et som a ('vada'). Jämför eng. water och ty. Wasser."
+      },
+      {
+        "itemId": "e_ru_010",
+        "prompt": "нос",
+        "answer": "näsa",
+        "label": "Maskulinum",
+        "color": "blue",
+        "note": "Plural: носы́. Jämför eng. nose och ty. Nase."
+      }
+    ]
+  },
+  {
+    "id": "k_045",
+    "createdAt": "2026-12-15",
+    "type": "exercise",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "verb"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 vanliga ryska verb",
+    "teaserItems": [
+      "чита́ть",
+      "писа́ть",
+      "знать"
+    ],
+    "items": [
+      {
+        "itemId": "e_ru_011",
+        "prompt": "чита́ть",
+        "answer": "att läsa",
+        "label": "Verb",
+        "color": "ochre",
+        "note": "Imperfektivt verb. Jag läser: я чита́ю."
+      },
+      {
+        "itemId": "e_ru_012",
+        "prompt": "писа́ть",
+        "answer": "att skriva",
+        "label": "Verb",
+        "color": "ochre",
+        "note": "Jag skriver: я пишу́ (obs: s → š!)."
+      },
+      {
+        "itemId": "e_ru_013",
+        "prompt": "знать",
+        "answer": "att veta, känna till",
+        "label": "Verb",
+        "color": "ochre",
+        "note": "Jag vet: я зна́ю. Jämför engelskans know och grekiskans gnōsis."
+      },
+      {
+        "itemId": "e_ru_014",
+        "prompt": "ду́мать",
+        "answer": "att tänka, tro",
+        "label": "Verb",
+        "color": "ochre",
+        "note": "Jag tycker/tänker: я ду́маю."
+      },
+      {
+        "itemId": "e_ru_015",
+        "prompt": "жить",
+        "answer": "att bo, leva",
+        "label": "Verb",
+        "color": "ochre",
+        "note": "Jag bor: я живу́ (får ett v i presens!)."
+      }
+    ]
+  },
+  {
+    "id": "k_046",
+    "createdAt": "2026-12-25",
+    "type": "exercise",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "nybildningar"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 isländska nybildningar för teknik",
+    "teaserItems": [
+      "sími",
+      "þyrla",
+      "sjónvarp"
+    ],
+    "items": [
+      {
+        "itemId": "e_is_006",
+        "prompt": "sími",
+        "answer": "telefon",
+        "label": "Maskulinum",
+        "color": "blue",
+        "note": "Från ett gammalt ord för 'tråd' eller 'lina'. Plural: símar."
+      },
+      {
+        "itemId": "e_is_007",
+        "prompt": "þyrla",
+        "answer": "helikopter",
+        "label": "Femininum",
+        "color": "terracotta",
+        "note": "Av verbet þyrla ('att virvla'). Plural: þyrlur."
+      },
+      {
+        "itemId": "e_is_008",
+        "prompt": "ljósmynd",
+        "answer": "fotografi",
+        "label": "Femininum",
+        "color": "terracotta",
+        "note": "Bokstavligen 'ljusbild' (ljós + mynd) – samma betydelse som grekiskans photo-graphia!"
+      },
+      {
+        "itemId": "e_is_009",
+        "prompt": "rafmagn",
+        "answer": "elektricitet",
+        "label": "Neutrum",
+        "color": "sage",
+        "note": "Bokstavligen 'bärnstenskraft' (raf + magn)."
+      },
+      {
+        "itemId": "e_is_010",
+        "prompt": "sjónvarp",
+        "answer": "tv / television",
+        "label": "Neutrum",
+        "color": "sage",
+        "note": "Bokstavligen 'synkast' eller 'bildsändning' (sjón + varp)."
+      }
+    ]
+  },
+  {
+    "id": "k_047",
+    "createdAt": "2026-12-12",
+    "type": "exercise",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "natur"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 isländska ord om väder och natur",
+    "teaserItems": [
+      "snjór",
+      "fjall",
+      "jökull"
+    ],
+    "items": [
+      {
+        "itemId": "e_is_011",
+        "prompt": "snjór",
+        "answer": "snö",
+        "label": "Maskulinum",
+        "color": "blue",
+        "note": "Jämför svenskans snö och engelskans snow."
+      },
+      {
+        "itemId": "e_is_012",
+        "prompt": "vindur",
+        "answer": "vind",
+        "label": "Maskulinum",
+        "color": "blue",
+        "note": "Plural: vindar. Vanlig ändelse -ur i isländsk maskulinum nominativ."
+      },
+      {
+        "itemId": "e_is_013",
+        "prompt": "regn",
+        "answer": "regn",
+        "label": "Neutrum",
+        "color": "sage",
+        "note": "Samma stavning som på svenska!"
+      },
+      {
+        "itemId": "e_is_014",
+        "prompt": "fjall",
+        "answer": "berg, fjäll",
+        "label": "Neutrum",
+        "color": "sage",
+        "note": "Plural: fjöll (u-omljud ändrar a till ö!)."
+      },
+      {
+        "itemId": "e_is_015",
+        "prompt": "jökull",
+        "answer": "glaciär",
+        "label": "Maskulinum",
+        "color": "blue",
+        "note": "Plural: jöklar. Besläktat med engelskans icicle ('isjökul')."
+      }
+    ]
+  },
+  {
+    "id": "k_048",
+    "createdAt": "2026-12-22",
+    "type": "exercise",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "falska-vänner"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 tyska falska vänner för svenskar",
+    "teaserItems": [
+      "das Semester",
+      "die Fahrt",
+      "der Termin"
+    ],
+    "items": [
+      {
+        "itemId": "e_ty_006",
+        "prompt": "das Semester",
+        "answer": "termin (på universitet/högskola)",
+        "label": "Neutrum",
+        "color": "sage",
+        "note": "Ledig semester heter i stället der Urlaub."
+      },
+      {
+        "itemId": "e_ty_007",
+        "prompt": "die Fahrt",
+        "answer": "resa, färd, åktur",
+        "label": "Femininum",
+        "color": "terracotta",
+        "note": "Fart/hastighet heter die Geschwindigkeit (eller das Tempo)."
+      },
+      {
+        "itemId": "e_ty_008",
+        "prompt": "der Termin",
+        "answer": "bokad tid, möte, deadline",
+        "label": "Maskulinum",
+        "color": "blue",
+        "note": "Av latinets terminus ('gräns')."
+      },
+      {
+        "itemId": "e_ty_009",
+        "prompt": "die Dose",
+        "answer": "burk, konservburk",
+        "label": "Femininum",
+        "color": "terracotta",
+        "note": "En medicindos heter i stället die Dosis."
+      },
+      {
+        "itemId": "e_ty_010",
+        "prompt": "bekommen",
+        "answer": "att få",
+        "label": "Verb",
+        "color": "ochre",
+        "note": "Starkt verb (hat bekommen). Dubbelfälla mot både svenskans 'bekomma' och engelskans 'become'!"
+      }
+    ]
+  },
+  {
+    "id": "k_049",
+    "createdAt": "2026-12-05",
+    "type": "exercise",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "sammansättningar"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 bildliga tyska sammansättningar",
+    "teaserItems": [
+      "der Staubsauger",
+      "das Flugzeug",
+      "die Glühbirne"
+    ],
+    "items": [
+      {
+        "itemId": "e_ty_011",
+        "prompt": "der Kühlschrank",
+        "answer": "kylskåpet",
+        "label": "Maskulinum",
+        "color": "blue",
+        "note": "Bokstavligen 'kylskåp' (kühl + der Schrank). Plural: die Kühlschränke."
+      },
+      {
+        "itemId": "e_ty_012",
+        "prompt": "der Staubsauger",
+        "answer": "dammsugaren",
+        "label": "Maskulinum",
+        "color": "blue",
+        "note": "Bokstavligen 'dammsugare' (der Staub + saugen)."
+      },
+      {
+        "itemId": "e_ty_013",
+        "prompt": "das Flugzeug",
+        "answer": "flygplanet",
+        "label": "Neutrum",
+        "color": "sage",
+        "note": "Bokstavligen 'flygdon / flygtyg' (fliegen + das Zeug)."
+      },
+      {
+        "itemId": "e_ty_014",
+        "prompt": "das Feuerzeug",
+        "answer": "tändaren",
+        "label": "Neutrum",
+        "color": "sage",
+        "note": "Bokstavligen 'elddon' (das Feuer + das Zeug)."
+      },
+      {
+        "itemId": "e_ty_015",
+        "prompt": "die Glühbirne",
+        "answer": "glödlampan",
+        "label": "Femininum",
+        "color": "terracotta",
+        "note": "Bokstavligen 'glödpäron' (glühen + die Birne)."
+      }
+    ]
+  },
+  {
+    "id": "k_050",
+    "createdAt": "2026-12-20",
+    "type": "exercise",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "periodiska-systemet",
+      "latin"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 fler grundämnen med dolda rötter",
+    "ttsLang": "",
+    "teaserItems": [
+      "Hg",
+      "Pb",
+      "Sn"
+    ],
+    "items": [
+      {
+        "itemId": "e_ke_006",
+        "prompt": "Hg",
+        "answer": "Kvicksilver (atomnummer 80)",
+        "label": "Övergångsmetall",
+        "color": "stone",
+        "note": "Från grekiskans hydrárgyros ('vattensilver') via latiniseringen hydrargyrum."
+      },
+      {
+        "itemId": "e_ke_007",
+        "prompt": "Pb",
+        "answer": "Bly (atomnummer 82)",
+        "label": "Metall",
+        "color": "stone",
+        "note": "Från latinets plumbum – samma rot som engelskans plumber."
+      },
+      {
+        "itemId": "e_ke_008",
+        "prompt": "Sn",
+        "answer": "Tenn (atomnummer 50)",
+        "label": "Metall",
+        "color": "blue",
+        "note": "Från latinets stannum."
+      },
+      {
+        "itemId": "e_ke_009",
+        "prompt": "Cu",
+        "answer": "Koppar (atomnummer 29)",
+        "label": "Övergångsmetall",
+        "color": "terracotta",
+        "note": "Från latinets cuprum (ursprungligen aes Cyprium – 'metall från Cypern')."
+      },
+      {
+        "itemId": "e_ke_010",
+        "prompt": "K",
+        "answer": "Kalium (atomnummer 19)",
+        "label": "Alkalimetall",
+        "color": "purple",
+        "note": "Från arabiskans al-qaly ('växtaska'). På engelska: potassium."
+      }
+    ]
+  },
+  {
+    "id": "k_051",
+    "createdAt": "2026-12-03",
+    "type": "exercise",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "periodiska-systemet",
+      "grekiska"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 lätta grundämnen och vad namnen betyder",
+    "ttsLang": "",
+    "teaserItems": [
+      "H",
+      "He",
+      "C"
+    ],
+    "items": [
+      {
+        "itemId": "e_ke_011",
+        "prompt": "H",
+        "answer": "Väte (atomnummer 1)",
+        "label": "Icke-metall",
+        "color": "blue",
+        "note": "Hydrogenium betyder 'vattenbildare' på grekiska."
+      },
+      {
+        "itemId": "e_ke_012",
+        "prompt": "He",
+        "answer": "Helium (atomnummer 2)",
+        "label": "Ädelgas",
+        "color": "ochre",
+        "note": "Döpt efter solguden Helios – det upptäcktes i solens spektrum innan det hittades på jorden."
+      },
+      {
+        "itemId": "e_ke_013",
+        "prompt": "C",
+        "answer": "Kol (atomnummer 6)",
+        "label": "Icke-metall",
+        "color": "stone",
+        "note": "Från latinets carbo ('träkol')."
+      },
+      {
+        "itemId": "e_ke_014",
+        "prompt": "N",
+        "answer": "Kväve (atomnummer 7)",
+        "label": "Icke-metall",
+        "color": "sage",
+        "note": "Latinets nitrogenium betyder 'salpeterbildare'. Det svenska ordet hänger ihop med 'kväva'."
+      },
+      {
+        "itemId": "e_ke_015",
+        "prompt": "O",
+        "answer": "Syre (atomnummer 8)",
+        "label": "Icke-metall",
+        "color": "teal",
+        "note": "Oxygenium betyder 'syrabildare' – Lavoisier trodde felaktigt att alla syror krävde syre."
+      }
+    ]
+  },
+  {
+    "id": "k_052",
+    "createdAt": "2026-12-16",
+    "type": "exercise",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [
+      "årtal"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 historiska milstolpar och årtal",
+    "ttsLang": "",
+    "teaserItems": [
+      "1450-talet",
+      "1789",
+      "1969"
+    ],
+    "items": [
+      {
+        "itemId": "e_hi_001",
+        "prompt": "1450-talet",
+        "answer": "Boktryckarkonsten slår igenom i Europa",
+        "label": "Renässans",
+        "color": "ochre",
+        "note": "Johannes Gutenbergs 42-radiga bibel trycktes i Mainz omkring 1455."
+      },
+      {
+        "itemId": "e_hi_002",
+        "prompt": "1789",
+        "answer": "Franska revolutionen inleds",
+        "label": "1700-tal",
+        "color": "terracotta",
+        "note": "Bastiljen stormades den 14 juli 1789."
+      },
+      {
+        "itemId": "e_hi_003",
+        "prompt": "1903",
+        "answer": "Första kontrollerade motordrivna flygningen",
+        "label": "1900-tal",
+        "color": "blue",
+        "note": "Bröderna Orville och Wilbur Wright vid Kitty Hawk i North Carolina."
+      },
+      {
+        "itemId": "e_hi_004",
+        "prompt": "1928",
+        "answer": "Penicillinet upptäcks",
+        "label": "Medicin",
+        "color": "sage",
+        "note": "Alexander Fleming lade märke till mögelsvamp som stoppade bakterietillväxt i en petriskål."
+      },
+      {
+        "itemId": "e_hi_005",
+        "prompt": "1969",
+        "answer": "Första människan på månen",
+        "label": "Rymden",
+        "color": "stone",
+        "note": "Apollo 11 landade den 20 juli 1969 med Neil Armstrong och Buzz Aldrin."
+      }
+    ]
+  },
+  {
+    "id": "k_053",
+    "createdAt": "2026-12-21",
+    "type": "exercise",
+    "subjects": [
+      "mu"
+    ],
+    "tags": [
+      "italienska",
+      "termer"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 italienska musiktermer",
+    "ttsLang": "",
+    "teaserItems": [
+      "Allegro",
+      "Forte (f)",
+      "Crescendo"
+    ],
+    "items": [
+      {
+        "itemId": "e_mu_001",
+        "prompt": "Allegro",
+        "answer": "Livligt och snabbt",
+        "label": "Tempo",
+        "color": "ochre",
+        "note": "Betyder bokstavligen 'glad' eller 'munter' på italienska."
+      },
+      {
+        "itemId": "e_mu_002",
+        "prompt": "Adagio",
+        "answer": "Långsamt och lugnt",
+        "label": "Tempo",
+        "color": "blue",
+        "note": "Från uttrycket ad agio – 'med behag, i lugn och ro'."
+      },
+      {
+        "itemId": "e_mu_003",
+        "prompt": "Forte (f)",
+        "answer": "Starkt, kraftigt",
+        "label": "Dynamik",
+        "color": "terracotta",
+        "note": "ff (fortissimo) betyder mycket starkt."
+      },
+      {
+        "itemId": "e_mu_004",
+        "prompt": "Piano (p)",
+        "answer": "Svagt, mjukt",
+        "label": "Dynamik",
+        "color": "sage",
+        "note": "Instrumentet piano hette ursprungligen pianoforte – eftersom det kunde spela både svagt och starkt!"
+      },
+      {
+        "itemId": "e_mu_005",
+        "prompt": "Crescendo",
+        "answer": "Ökande i styrka",
+        "label": "Dynamik",
+        "color": "purple",
+        "note": "Bokstavligen 'växande'. Motsatsen är decrescendo eller diminuendo."
+      }
+    ]
+  },
+  {
+    "id": "k_054",
+    "createdAt": "2026-12-11",
+    "type": "exercise",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "botanik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 botaniska överraskningar i köket",
+    "ttsLang": "",
+    "teaserItems": [
+      "Jordgubbe",
+      "Tomat",
+      "Hallon"
+    ],
+    "items": [
+      {
+        "itemId": "e_bi_001",
+        "prompt": "Jordgubbe",
+        "answer": "Skenfrukt (inte ett bär)",
+        "label": "Frukt",
+        "color": "terracotta",
+        "note": "Det röda köttet är en svälld blombotten; de små prickarna utanpå är små nötter (egentliga frukter)."
+      },
+      {
+        "itemId": "e_bi_002",
+        "prompt": "Banan",
+        "answer": "Bär",
+        "label": "Bär",
+        "color": "ochre",
+        "note": "Bildas ur ett enda fruktämne med fröna inbäddade i köttet (odlade bananer har bara små sterila rester)."
+      },
+      {
+        "itemId": "e_bi_003",
+        "prompt": "Tomat",
+        "answer": "Bär",
+        "label": "Bär",
+        "color": "sage",
+        "note": "Precis som paprika, chili och aubergine – alla tillhör potatisväxterna."
+      },
+      {
+        "itemId": "e_bi_004",
+        "prompt": "Gurka",
+        "answer": "Bär (gurkbär)",
+        "label": "Bär",
+        "color": "teal",
+        "note": "Samma sak gäller pumpa, squash och vattenmelon."
+      },
+      {
+        "itemId": "e_bi_005",
+        "prompt": "Hallon",
+        "answer": "Sammansatt stenfrukt",
+        "label": "Stenfrukt",
+        "color": "purple",
+        "note": "Varje liten kula är en egen pytteliten stenfrukt med en kärna inuti – nära släkt med körsbär och plommon."
+      }
+    ]
+  },
+  {
+    "id": "k_055",
+    "createdAt": "2026-12-27",
+    "type": "quiz",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad betyder det ryska ordet спаси́бо (tack) ursprungligen?",
+    "options": [
+      "God dag",
+      "Gud rädda (dig)",
+      "Välkommen",
+      "Allt gott"
+    ],
+    "correctIndex": 1,
+    "explanation": "Спаси́бо drog ihop uttrycket спаси́ Бог ('må Gud rädda dig'). Precis som svenskans 'tack' speglar hur man tackade varandra i vardagen har ryskan bevarat en gammal välsignelse."
+  },
+  {
+    "id": "k_056",
+    "createdAt": "2026-12-19",
+    "type": "quiz",
+    "subjects": [
+      "is"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad betyder det isländska ordet 'eldgos'?",
+    "options": [
+      "Skogsbrand",
+      "Vulkanutbrott",
+      "Soluppgång",
+      "Blixtnedslag"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eldgos är sammansatt av eld (eld) och gos (utbrott, uppkastning). Samma rot syns i isländskans gjósa ('att spruta/välla fram'), som även gett namn åt ordet gejser."
+  },
+  {
+    "id": "k_057",
+    "createdAt": "2026-12-02",
+    "type": "quiz",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad menas på tyska med 'ein Ohrwurm' (bokstavligen: öronmask)?",
+    "options": [
+      "Ett envist rykte",
+      "En låt som fastnar på hjärnan",
+      "En tråkig föreläsning",
+      "En liten vit lögn"
+    ],
+    "correctIndex": 1,
+    "explanation": "Engelskans ord 'earworm' är faktiskt ett direkt översättningslån från tyskans Ohrwurm. På svenska kallar vi det oftast en låt på hjärnan – eller ibland öronmask."
+  },
+  {
+    "id": "k_058",
+    "createdAt": "2026-12-23",
+    "type": "quiz",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Ungefär hur lång tid tar det för solljuset att färdas från solen till jorden?",
+    "options": [
+      "Cirka 8 sekunder",
+      "Cirka 8 minuter",
+      "Cirka 18 minuter",
+      "Cirka 1 timme"
+    ],
+    "correctIndex": 1,
+    "explanation": "Avståndet till solen är omkring 150 miljoner kilometer och ljuset färdas i knappt 300 000 kilometer per sekund – det ger cirka 8 minuter och 20 sekunder. Det ljus du ser just nu lämnade alltså solen för drygt åtta minuter sedan."
+  },
+  {
+    "id": "k_059",
+    "createdAt": "2026-12-10",
+    "type": "quiz",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad blir summan av alla heltal från 1 till 100?",
+    "options": [
+      "4 950",
+      "5 000",
+      "5 050",
+      "5 100"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tricket (berömt genom en anekdot om den unge Carl Friedrich Gauss) är att para ihop ytterkanterna: 1+100 = 101, 2+99 = 101, och så vidare. Det blir 50 par gånger 101, alltså 5 050."
+  },
+  {
+    "id": "k_060",
+    "createdAt": "2026-12-01",
+    "type": "quiz",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad låg närmast i tid när den egyptiska drottningen Kleopatra VII levde?",
+    "options": [
+      "Bygget av Cheopspyramiden",
+      "Månlandningen (1969)",
+      "Exakt mitt emellan",
+      "Sista istidens slut i Norden"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cheopspyramiden byggdes omkring 2560 f.Kr. – drygt 2 500 år före Kleopatra VII (ca 69–30 f.Kr.). Mellan hennes tid och månlandningen 1969 gick det däremot bara omkring 2 000 år."
+  },
+  {
+    "id": "k_061",
+    "createdAt": "2026-12-28",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket djur gav ursprungligen namn åt Kanarieöarna?",
+    "options": [
+      "Kanariefåglar",
+      "Hundar",
+      "Hästar",
+      "Sälar"
+    ],
+    "correctIndex": 1,
+    "explanation": "Namnet kommer från latinets Insulae Canariae – 'Hundöarna' (av canis, hund), eftersom romerska resenärer berättade om stora hundar på öarna. Kanariefågeln döptes alltså efter öarna, inte tvärtom."
+  },
+  {
+    "id": "k_062",
+    "createdAt": "2026-12-24",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilka färger var vanligast på odlade morötter innan de orange sorterna slog igenom på 1600-talet?",
+    "options": [
+      "Vita och blå",
+      "Lila och gula",
+      "Gröna och röda",
+      "Enbart svarta"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tidiga odlade morötter i Centralasien och runt Medelhavet var oftast lila eller gula. De orange varianterna odlades fram och populariserades under 1600-talet, särskilt i Nederländerna."
+  },
+  {
+    "id": "k_063",
+    "createdAt": "2026-12-20",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket är det enda däggdjur som kan flyga aktivt med egna vingslag?",
+    "options": [
+      "Flygekorre",
+      "Fladdermus",
+      "Pälsfladdrare",
+      "Flygpungekorre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Flygekorrar och pälsfladdrare kan bara glidflyga mellan träd. Fladdermusen är ensam bland däggdjuren om äkta, aktiv flygförmåga med hudmembran spända mellan förlängda fingerben."
+  },
+  {
+    "id": "k_064",
+    "createdAt": "2026-12-17",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket grundämne utgör den största delen av jordens atmosfär?",
+    "options": [
+      "Syre",
+      "Koldioxid",
+      "Kväve",
+      "Argon"
+    ],
+    "correctIndex": 2,
+    "explanation": "Torr luft består till omkring 78 procent av kväve och bara drygt 21 procent av syre. Knappt en procent är argon, och koldioxiden utgör bara cirka 0,04 procent."
+  },
+  {
+    "id": "k_065",
+    "createdAt": "2026-12-13",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilken storstad är känd för att sträcka sig över två världsdelar – Europa och Asien?",
+    "options": [
+      "Aten",
+      "Istanbul",
+      "Rom",
+      "Kairo"
+    ],
+    "correctIndex": 1,
+    "explanation": "Istanbul delas av sundet Bosporen, som skiljer den europeiska och den asiatiska delen av staden åt. Flera hängbroar och tunnlar knyter ihop världsdelarna för pendlare varje dag."
+  },
+  {
+    "id": "k_066",
+    "createdAt": "2026-12-09",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Hur många hjärtan har en åttaarmad bläckfisk?",
+    "options": [
+      "Ett",
+      "Två",
+      "Tre",
+      "Åtta"
+    ],
+    "correctIndex": 2,
+    "explanation": "Två mindre hjärtan pumpar blod genom gälarna, och ett tredje större hjärta pumpar det syresatta blodet ut i resten av kroppen. Dessutom innehåller blodet koppar (hemocyanin) i stället för järn, vilket gör det blåaktigt."
+  },
+  {
+    "id": "k_067",
+    "createdAt": "2026-12-05",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilken av dessa bokstäver finns inte i någon officiell kemisk beteckning i periodiska systemet?",
+    "options": [
+      "W",
+      "Y",
+      "J",
+      "X"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bokstaven J (liksom Q) saknas helt bland alla 118 officiella kemiska beteckningar – även jod har beteckningen I och järn Fe. Däremot finns både W (volfram), Y (yttrium) och X i Xe (xenon)."
+  },
+  {
+    "id": "k_068",
+    "createdAt": "2026-11-29",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket år genomförde Sverige högertrafikomläggningen (Dagen H)?",
+    "options": [
+      "1963",
+      "1967",
+      "1971",
+      "1975"
+    ],
+    "correctIndex": 1,
+    "explanation": "Söndagen den 3 september 1967 klockan 05.00 bytte hela Sverige från vänster- till högertrafik. I folkomröstningen 1955 hade en stor majoritet faktiskt röstat nej, men riksdagen beslutade senare att genomföra bytet ändå."
+  },
+  {
+    "id": "k_069",
+    "createdAt": "2026-11-18",
+    "type": "textcard",
+    "subjects": [
+      "ry",
+      "is",
+      "ty"
+    ],
+    "tags": [
+      "urindoeuropeiska"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "*",
+    "highlight": "namn · nafn · Name · nombre · и́мя",
+    "title": "Ett enda ord för 'namn' som överlevt i tusentals år",
+    "body": "Urindoeuropeiskans rekonstruerade rot för 'namn' har visat sig ovanligt slitstark. Den lever fortfarande vidare i svenska namn, engelska name, tyska Name, isländska nafn, spanska nombre och ryska и́мя (ímja). Trots olika alfabet och årtusenden av ljudförändringar går släktskapet fortfarande att skönja."
+  },
+  {
+    "id": "k_070",
+    "createdAt": "2026-11-05",
+    "type": "textcard",
+    "subjects": [
+      "ry",
+      "ty"
+    ],
+    "tags": [
+      "urindoeuropeiska"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "С",
+    "highlight": "сто · hundert · hundred",
+    "title": "Gränsen mellan k och s tvärs genom Europa",
+    "body": "Språkhistoriker brukar dela in indoeuropeiska språk efter vad som hände med vissa äldre k-ljud i ord som 'hundra'. I väst (kentumspråk) bevarades ett k- eller h-ljud – som i latinets centum (klassiskt uttalat med k), tyskans hundert, engelskans hundred och svenskans hundra. I spanskans ciento mjuknade k-ljudet först långt senare. I öst (satemspråk) blev ljudet i stället ett s, vilket syns i ryskans сто (sto)."
+  },
+  {
+    "id": "k_071",
+    "createdAt": "2026-11-29",
+    "type": "quiz",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Den högtyska ljudskridningen förändrade p, t och k i många ord (t.ex. apple–Apfel, water–Wasser). Vad motsvarar engelskans 'book' i tyskan?",
+    "options": [
+      "Buch",
+      "Bock",
+      "Brot",
+      "Brücke"
+    ],
+    "correctIndex": 0,
+    "explanation": "Engelskans k i slutljud blev ofta ett ch-ljud i tyskan under ljudskridningen: book–Buch, make–machen och cook–kochen."
+  },
+  {
+    "id": "k_072",
+    "createdAt": "2026-11-15",
+    "type": "quiz",
+    "subjects": [
+      "is"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Isländskan skapar hellre egna ord än lånar in engelska termer. Vad betyder ordet sími egentligen från början?",
+    "options": [
+      "Blixt",
+      "Tråd",
+      "Röst",
+      "Vind"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sími betyder numera 'telefon', men är ett återupplivat fornnordiskt ord som ursprungligen betydde 'tråd' eller 'snöre' – med tanke på telegraf- och telefontrådarna."
+  },
+  {
+    "id": "k_073",
+    "createdAt": "2026-12-18",
+    "type": "quiz",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Hur uttrycker man normalt 'jag har en bok' på ryska?",
+    "options": [
+      "Bok är jag",
+      "Jag äger en bok",
+      "Hos mig finns en bok",
+      "Till mig hör en bok"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ryskan använder konstruktionen у меня́ есть кни́га ('hos mig finns bok') i stället för ett vanligt verb för 'att ha'. Även om verbet име́ть finns används det mest i formella eller abstrakta uttryck."
   }
 ]
