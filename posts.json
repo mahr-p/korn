@@ -2142,5 +2142,2342 @@
     ],
     "correctIndex": 2,
     "explanation": "Ryskan använder konstruktionen у меня́ есть кни́га ('hos mig finns bok') i stället för ett vanligt verb för 'att ha'. Även om verbet име́ть finns används det mest i formella eller abstrakta uttryck."
+  },
+  {
+    "id": "k_074",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "Я",
+    "highlight": "Я дома́",
+    "title": "När verbet ”är” försvinner",
+    "body": "På ryska utelämnas normalt verbet быть (att vara) i presens när det binder ihop subjekt och predikat. Я дома́ betyder ”jag är hemma”, och Он врач betyder ”han är läkare”. I dåtid och framtid syns verbet igen: Я был дома́ (jag var hemma, sagt av en man)."
+  },
+  {
+    "id": "k_075",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "verb",
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "→",
+    "highlight": "идти́ · ходи́ть",
+    "title": "Två sätt att gå på ryska",
+    "body": "Båda verben handlar om att förflytta sig till fots, men идти́ används om en rörelse i en riktning, ofta på väg någonstans just nu. Ходи́ть kan beskriva en vana eller rörelse åt olika håll. Я иду́ в шко́лу betyder att jag är på väg till skolan; Я хожу́ в шко́лу att jag går i skolan regelbundet."
+  },
+  {
+    "id": "k_076",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "språkhistoria",
+      "alfabet"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "Р",
+    "highlight": "Р = R",
+    "title": "Den ryska bokstaven som ser ut som ett P",
+    "body": "Kyrilliska Р står för r-ljudet, Н för n-ljudet och С för s-ljudet. Många kyrilliska bokstäver har sitt ursprung i grekisk skrift. Därför kan de se bekanta ut för den som läser latinska bokstäver men ändå beteckna helt andra ljud. Läs till exempel РОТ som rot, inte pot."
+  },
+  {
+    "id": "k_077",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "ð",
+    "highlight": "bók → bókin",
+    "title": "När den bestämda artikeln sitter fast i ordet",
+    "body": "Precis som svenskan sätter isländskan ofta den bestämda artikeln sist på substantivet. Bók betyder ”bok” och bókin betyder ”boken”. Hús blir húsið (huset). Ändelsen anpassas efter substantivets genus, numerus och kasus – en påminnelse om hur nära de nordiska språken en gång låg varandra."
+  },
+  {
+    "id": "k_078",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "namn",
+      "språkhistoria"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "J",
+    "highlight": "Jónsson · Jónsdóttir",
+    "title": "Ett efternamn som berättar vem föräldern är",
+    "body": "Många islänningar har ett patronymikon eller matronymikon i stället för ett ärvt släktnamn. En son till Jón kan heta Jónsson och en dotter Jónsdóttir. Namnet kan också bildas av moderns förnamn. Barnen i en familj kan alltså ha olika sista namn, trots samma föräldrar."
+  },
+  {
+    "id": "k_079",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "sammansättningar",
+      "natur"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "V",
+    "highlight": "vatn · vatnsflaska",
+    "title": "När ett ord böjs inne i en sammansättning",
+    "body": "Isländskans vatn betyder vatten. I genitiv blir det vatns, vilket syns i vatnsflaska (vattenflaska). Även svenskan har ett s i ord som vattensport. Sådana fogar visar hur äldre böjningsformer kan leva kvar i sammansättningar."
+  },
+  {
+    "id": "k_080",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "-chen",
+    "highlight": "das Mädchen",
+    "title": "Varför flickan har neutrum på tyska",
+    "body": "Tyskans Mädchen (flicka) är ett grammatiskt neutrum eftersom diminutivändelsen -chen alltid ger neutrum. Samma regel gäller das Häuschen (det lilla huset) och das Hündchen (den lilla hunden). Grammatisk genus handlar alltså inte nödvändigtvis om personens eller djurets kön."
+  },
+  {
+    "id": "k_081",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "sammansättningar",
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "lang",
+    "decorativeChar": "S",
+    "highlight": "die Haustür",
+    "title": "Sista ordet bestämmer genus",
+    "body": "På tyska är det normalt den sista delen i ett sammansatt substantiv som bestämmer dess genus. Das Haus (huset) + die Tür (dörren) blir die Haustür. Die Sonne + der Schirm blir der Sonnenschirm (parasollen). Ett litet knep som gör även jättelånga tyska ord mer hanterbara."
+  },
+  {
+    "id": "k_082",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "↩",
+    "highlight": "Ich stehe früh auf",
+    "title": "Verbet som delar på sig",
+    "body": "I en tysk huvudsats hamnar prefixet i många sammansatta verb längst bak: aufstehen (att stiga upp) blir Ich stehe früh auf. Men i en bisats bildar delarna ett ord igen: weil ich früh aufstehe (eftersom jag stiger upp tidigt). Ordets betydelse blir tydlig först när hela meningen är på plats."
+  },
+  {
+    "id": "k_083",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ke",
+      "hi"
+    ],
+    "tags": [
+      "grundämnen",
+      "sverige"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "Y",
+    "highlight": "Y · Tb · Er · Yb",
+    "title": "Fyra grundämnen med namn från samma svenska by",
+    "body": "Ytterby på Resarö har gett namn åt yttrium, terbium, erbium och ytterbium. Mineraler från gruvan visade sig innehålla flera tidigare okända ämnen som kemisterna med tiden lyckades skilja åt. Få ortnamn har lämnat ett lika tydligt avtryck i periodiska systemet."
+  },
+  {
+    "id": "k_084",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "vardagsvetenskap",
+      "kemi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "○",
+    "highlight": "Tvålens dubbelliv",
+    "title": "Varför vanligt vatten har svårt för fett",
+    "body": "Tvålmolekyler har en vattenälskande del och en del som trivs bättre med fett. De kan omsluta fett och smuts så att den vattenälskande sidan vänds ut mot vattnet. Smutsen kan då lättare följa med när man sköljer. Molekylerna fungerar som en länk mellan två ämnen som annars inte blandar sig väl."
+  },
+  {
+    "id": "k_085",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "grundämnen",
+      "material"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "C",
+    "highlight": "Diamant = grafit?",
+    "title": "Samma grundämne – olika byggnader",
+    "body": "Både diamant och grafit består av kol. I diamant bildar kolatomerna ett hårt tredimensionellt nätverk. I grafit sitter de i skikt som kan glida över varandra, vilket gör att grafit lämnar streck på papper. Atomernas sätt att bindas samman kan alltså förändra ett materials egenskaper drastiskt."
+  },
+  {
+    "id": "k_086",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "syror-baser",
+      "vardagsvetenskap"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "pH",
+    "highlight": "Rödkål som pH-mätare",
+    "title": "Varför rödkål byter färg",
+    "body": "Rödkål innehåller antocyaniner, färgämnen vars molekylstruktur påverkas av surhetsgraden. I sur miljö får de ofta en rödare färg och i mer basisk miljö kan de skifta åt blått eller grönt. Samma växtfärgämnen ligger bakom många av naturens röda och violetta nyanser."
+  },
+  {
+    "id": "k_087",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "grundämnen",
+      "periodiska-systemet"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "Ne",
+    "highlight": "Ädelgaser",
+    "title": "Gaser som sällan vill reagera",
+    "body": "Ädelgaser som helium, neon och argon har fyllda yttre elektronskal i sina grundtillstånd. Det gör dem ofta kemiskt obenägna att reagera. De är inte helt omöjliga att få att bilda föreningar – exempelvis xenon kan reagera med fluor under lämpliga förhållanden."
+  },
+  {
+    "id": "k_088",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "ljus",
+      "vardagsvetenskap"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "↔",
+    "highlight": "Spegelns gåta",
+    "title": "Spegeln byter inte höger mot vänster",
+    "body": "En plan spegel vänder riktningen vinkelrätt mot spegelytan – från framåt till bakåt. Upp och ner, liksom höger och vänster längs spegelns plan, förblir på samma plats. Vi tolkar spegelbilden som en person som vänt sig om för att stå framför oss, och då känns det som om höger och vänster har bytt plats."
+  },
+  {
+    "id": "k_089",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "ljud",
+      "vågor"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "≈",
+    "highlight": "Dopplereffekten",
+    "title": "Varför sirenen ändrar ton när den passerar",
+    "body": "En ljudkälla som närmar sig dig pressar samman vågfronterna framför sig, så att du hör en högre frekvens. När ljudkällan rör sig bort sträcks avståndet mellan vågfronterna ut och tonen blir lägre. Samma grundidé används när astronomer studerar stjärnors rörelse med hjälp av ljusets spektrum."
+  },
+  {
+    "id": "k_090",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "värme",
+      "vardagsvetenskap"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "°",
+    "highlight": "Metall eller trä?",
+    "title": "Varför ett dörrhandtag känns kallare än dörren",
+    "body": "Metall och trä i samma rum kan ha samma temperatur. Metallen känns ändå kallare eftersom den ofta leder värme från din hand mycket snabbare än trä. Det är alltså förändringen av handens temperatur, inte bara föremålets temperatur, som påverkar hur kallt något känns."
+  },
+  {
+    "id": "k_091",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "ljus",
+      "vatten"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "/",
+    "highlight": "Den böjda pennan",
+    "title": "Ljuset tar en ny riktning i vatten",
+    "body": "En penna som står i ett glas vatten ser bruten ut trots att den är rak. Ljusets fart förändras när det passerar mellan vatten och luft, vilket gör att ljusstrålarna bryts. Hjärnan antar att ljuset färdats rakt och placerar därför den nedsänkta delen av pennan på fel ställe."
+  },
+  {
+    "id": "k_092",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "ljus",
+      "väder"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "🌈",
+    "highlight": "Regnbågens cirkel",
+    "title": "Regnbågar är egentligen inte halvcirklar",
+    "body": "Regnbågen bildas när solljus bryts och reflekteras inuti vattendroppar. Droppar vid rätt vinkel till solens motsatta riktning bidrar till bågen. Marken skymmer oftast dess nedre del, men från exempelvis ett flygplan kan man under rätt förhållanden se en nästan hel regnbågscirkel."
+  },
+  {
+    "id": "k_093",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "evolution",
+      "svampar"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "🍄",
+    "highlight": "När svamparna fick ett eget rike",
+    "title": "Svampar är närmare släkt med djur än med växter",
+    "body": "Svampar kan stå stilla och växa som plantor, men de saknar växternas sätt att göra socker med fotosyntes. Evolutionärt har djur och svampar en yngre gemensam förfader än vad svampar och växter har. Jästsvampen delar alltså en gren av livets träd med oss."
+  },
+  {
+    "id": "k_094",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "symbios",
+      "natur"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "L",
+    "highlight": "Lav = samarbete",
+    "title": "En liten värld på en sten",
+    "body": "En lav består av en svamp i nära samarbete med en alg och/eller cyanobakterier. Fotosyntesen bidrar med energirika ämnen, medan svampen skapar en skyddande struktur. Laven är därför ett fascinerande exempel på tätt samspel mellan organismer."
+  },
+  {
+    "id": "k_095",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "cellbiologi",
+      "evolution"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "M",
+    "highlight": "Mitokondriens eget DNA",
+    "title": "Spåret efter en gammal bakterie",
+    "body": "Mitokondrierna i våra celler har ett eget, litet genom. Det passar med teorin att de härstammar från bakterier som för länge sedan blev en del av andra celler. Under evolutionen flyttades många av deras gener till cellkärnan. I dag är samarbetet i regel nödvändigt för cellens effektiva energiförsörjning."
+  },
+  {
+    "id": "k_096",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "bi",
+      "ke"
+    ],
+    "tags": [
+      "botanik",
+      "kemi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "●",
+    "highlight": "Äpplets bruna yta",
+    "title": "Varför ett skuret äpple mörknar",
+    "body": "När man skär i ett äpple skadas cellerna och enzymer får kontakt med syre och ämnen som tidigare varit åtskilda. Oxidation sätter i gång och bruna färgämnen bildas. Citronsaft kan sakta ned brunfärgningen, bland annat genom sin surhet och förekomsten av askorbinsyra."
+  },
+  {
+    "id": "k_097",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "fåglar",
+      "anatomi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "F",
+    "highlight": "Fjädrar före flygning",
+    "title": "Dinosauriernas fjädrar hade fler än ett syfte",
+    "body": "Fjädrar fanns hos flera dinosaurier som inte kunde flyga aktivt. De kan ha hjälpt djuren att hålla värmen, visa upp sig eller skydda kroppen. Flygförmågan utvecklades senare i den utvecklingslinje som ledde till fåglarna. En egenskap kan alltså få en helt ny funktion under evolutionen."
+  },
+  {
+    "id": "k_098",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "sannolikhet"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "23",
+    "highlight": "Födelsedagsparadoxen",
+    "title": "23 personer räcker för en chans på drygt 50 procent",
+    "body": "I ett rum med 23 personer är sannolikheten att minst två delar födelsedag omkring 50,7 procent, om årets 365 dagar antas lika sannolika. Tricket är att inte bara jämföra alla med din födelsedag. Det finns 253 olika par i gruppen – många fler chanser än intuitionen först föreslår."
+  },
+  {
+    "id": "k_099",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "aritmetik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "÷",
+    "highlight": "1 ÷ 0",
+    "title": "Varför man inte kan dividera med noll",
+    "body": "Om 1 delat med 0 vore ett tal x skulle 0 gånger x vara 1. Men noll multiplicerat med vilket vanligt tal som helst blir noll. Därför saknar divisionen ett svar i de reella talen. Även 0 delat med 0 är odefinierat, fast av motsatt skäl: alla tal uppfyller då motsvarande multiplikation."
+  },
+  {
+    "id": "k_100",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "geometri",
+      "geografi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "🌐",
+    "highlight": "Mercatorprojektionen",
+    "title": "Varför världskartan förstorar polartrakterna",
+    "body": "Det går inte att platta ut en jordglob utan att förvränga något. Mercatorprojektionen bevarar lokala vinklar, vilket gjorde den användbar för navigation, men den förstorar ytor allt mer när man närmar sig polerna. Därför ser Grönland oproportionerligt stort ut jämfört med exempelvis Afrika."
+  },
+  {
+    "id": "k_101",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "exponenter"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "2ⁿ",
+    "highlight": "En vikning som fördubblar",
+    "title": "Varför exponentiell tillväxt överraskar",
+    "body": "Ett 0,1 millimeter tjockt papper som hypotetiskt kunde vikas på mitten tio gånger skulle bli drygt 10 centimeter tjockt. Vid varje idealiserad vikning fördubblas antalet lager. Att faktiskt vika ett vanligt papper så många gånger är svårt, men räkneexemplet visar hur snabbt upprepade fördubblingar växer."
+  },
+  {
+    "id": "k_102",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "talteori"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "∞",
+    "highlight": "Primtalen tar aldrig slut",
+    "title": "Ett matematiskt bevis med en extra etta",
+    "body": "Anta att det bara finns ändligt många primtal. Multiplicera dem alla och lägg till 1. Det nya talet är inte delbart med något av primtalen i listan, eftersom resten alltid blir 1. Det är antingen ett nytt primtal eller har en ny primtalsfaktor. Alltså kan listan aldrig vara komplett."
+  },
+  {
+    "id": "k_103",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "te",
+      "fy"
+    ],
+    "tags": [
+      "gps",
+      "relativitet"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "⌚",
+    "highlight": "GPS & relativitet",
+    "title": "Din navigator är beroende av Einsteins fysik",
+    "body": "GPS bygger på noggranna tidssignaler från satelliter. Deras klockor påverkas både av hög hastighet och av att gravitationen är svagare i deras banor än på jordytan. Netto skulle de utan korrigering gå ungefär 38 mikrosekunder snabbare per dygn. Små fel i tiden ger stora fel i beräknade avstånd."
+  },
+  {
+    "id": "k_104",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "te"
+    ],
+    "tags": [
+      "datorer",
+      "data"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "ZIP",
+    "highlight": "ZIP ≠ JPEG",
+    "title": "Två sätt att göra en fil mindre",
+    "body": "Förlustfri komprimering minskar datamängden så att originalet kan återskapas exakt – som i en ZIP-fil. Förlustkomprimering kan i stället kasta bort detaljer som är svåra att uppfatta, exempelvis i vanliga JPEG-bilder. Det är ett byte mellan filstorlek och möjligheten att bevara information."
+  },
+  {
+    "id": "k_105",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "te",
+      "fy"
+    ],
+    "tags": [
+      "färg",
+      "ljus"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "RGB",
+    "highlight": "Rött + grönt = gult",
+    "title": "Skärmen blandar ljus, inte målarfärg",
+    "body": "En bildskärm bygger ofta upp färger med rött, grönt och blått ljus. När rött och grönt ljus blandas i rätt styrka uppfattar vi gult. Det kallas additiv färgblandning. Målarfärg fungerar annorlunda: pigment absorberar delar av ljuset i stället för att lägga till nya ljusstrålar."
+  },
+  {
+    "id": "k_106",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "te",
+      "ma"
+    ],
+    "tags": [
+      "streckkod",
+      "aritmetik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "sci",
+    "decorativeChar": "▥",
+    "highlight": "Sista siffran kontrollerar resten",
+    "title": "En inbyggd kontroll i butikens streckkod",
+    "body": "I en vanlig EAN-13-kod är sista siffran en kontrollsiffra som beräknas från de tolv första. Den växelvisa viktningen med 1 och 3 gör att många inmatnings- och läsfel kan upptäckas. Kontrollsiffran berättar inte vad varan kostar – den hjälper systemet att se att koden är rimlig."
+  },
+  {
+    "id": "k_107",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [
+      "kalender",
+      "latin"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "IX",
+    "highlight": "September = sju?",
+    "title": "Fyra månader med fel siffror i sina namn",
+    "body": "Namnen september, oktober, november och december innehåller latinets talord för sju, åtta, nio och tio. De speglar en tidig romersk kalenderordning där mars räknades som första månaden. När januari blev årets första månad hamnade de gamla namnen två steg förskjutna."
+  },
+  {
+    "id": "k_108",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [
+      "språkhistoria",
+      "skrift"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "𓂀",
+    "highlight": "Rosettastenen",
+    "title": "Tre skriftsystem blev nyckeln till hieroglyferna",
+    "body": "Rosettastenen innehåller ett dekret återgivet i egyptiska hieroglyfer, demotisk skrift och grekiska. Eftersom forskare redan kunde läsa grekiskan fick de en viktig ledtråd till de andra skrifterna. Stenen hittades 1799 och bidrog till det genombrott i tolkningen av hieroglyfer som Champollion gjorde på 1820-talet."
+  },
+  {
+    "id": "k_109",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [
+      "kalender",
+      "matematik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "15",
+    "highlight": "När tio dagar försvann",
+    "title": "Det gregorianska kalenderbytet 1582",
+    "body": "I flera katolska länder följdes den 4 oktober 1582 direkt av den 15 oktober. Syftet var att rätta den gamla julianska kalenderns växande avvikelse från solåret. Alla länder bytte inte samtidigt. Sverige gick över till den gregorianska kalendern först 1753."
+  },
+  {
+    "id": "k_110",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "hi",
+      "te"
+    ],
+    "tags": [
+      "skrift",
+      "material"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "P",
+    "highlight": "Papyrus · Pergament · Papper",
+    "title": "Tre sätt att bära en text",
+    "body": "Papyrus framställdes av en växt, pergament av bearbetat djurskinn och papper av sammanfogade växtfibrer. De skiljer sig i tillverkning, pris och hållbarhet. Vilket skrivmaterial som var tillgängligt påverkade vilka texter man kunde producera, kopiera och bevara."
+  },
+  {
+    "id": "k_111",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "mu",
+      "fy"
+    ],
+    "tags": [
+      "akustik",
+      "matematik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "hum",
+    "decorativeChar": "2:1",
+    "highlight": "Oktavens dubbla frekvens",
+    "title": "Varför en ton kan heta samma sak på två olika höjder",
+    "body": "En ton med grundfrekvensen 440 Hz och en ton med 880 Hz ligger en oktav från varandra. Den högre frekvensen är dubbelt så stor som den lägre. Trots skillnaden i tonhöjd uppfattar många dem som två versioner av samma tonklass – i det här fallet A."
+  },
+  {
+    "id": "k_112",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "mu",
+      "ma"
+    ],
+    "tags": [
+      "takt",
+      "rytm"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "6/8",
+    "highlight": "3/4 ≠ 6/8",
+    "title": "Sex åttondelar kan kännas på två olika sätt",
+    "body": "Både en 3/4-takt och en 6/8-takt rymmer sex åttondelar. I 3/4 grupperas de normalt i tre tvådelade slag, medan 6/8 vanligtvis känns som två tredelade slag. Därför är inte taktarten bara ett matematiskt bråk – den beskriver också hur pulsen är organiserad."
+  },
+  {
+    "id": "k_113",
+    "createdAt": "2026-12-30",
+    "type": "textcard",
+    "subjects": [
+      "mu",
+      "ma"
+    ],
+    "tags": [
+      "tonsystem",
+      "matematik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "pie",
+    "decorativeChar": "12",
+    "highlight": "12 lika stora steg",
+    "title": "Hur liksvävande temperatur delar oktaven",
+    "body": "I tolvtonig liksvävande temperatur delas en oktav i tolv lika stora logaritmiska steg. Varje halvton multiplicerar frekvensen med tolfte roten ur två. Efter tolv halvtoner har frekvensen fördubblats. Därmed kan musiker byta tonart utan att de relativa intervallen ändras."
+  },
+  {
+    "id": "k_114",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket av dessa ord är normalt feminint i ryska?",
+    "options": [
+      "тра́ктор (traktor)",
+      "маши́на (bil)",
+      "окно́ (fönster)",
+      "мо́ре (hav)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Маши́на slutar på -а och är femininum. Тра́ктор är maskulinum, medan окно́ och мо́ре är neutrum."
+  },
+  {
+    "id": "k_115",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "fraser"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad betyder ryskans «До свида́ния!»?",
+    "options": [
+      "God morgon!",
+      "Tack så mycket!",
+      "Välkommen!",
+      "På återseende!"
+    ],
+    "correctIndex": 3,
+    "explanation": "Frasen används som ett artigt hej då. До betyder ”till” och свида́ние betyder bland annat ett möte."
+  },
+  {
+    "id": "k_116",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "sammansättningar"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad betyder isländskans bókasafn?",
+    "options": [
+      "Bibliotek",
+      "Bokhandel",
+      "Bokhylla",
+      "Bokmärke"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bóka- är en form av bók (bok), och safn betyder samling. Ett bókasafn är bokstavligen en boksamling, det vill säga ett bibliotek."
+  },
+  {
+    "id": "k_117",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket pronomen betyder ”vi” på isländska?",
+    "options": [
+      "ég",
+      "þú",
+      "við",
+      "þeir"
+    ],
+    "correctIndex": 2,
+    "explanation": "Við betyder vi. Ég är jag, þú är du och þeir används bland annat för de om en grupp med maskulint genus."
+  },
+  {
+    "id": "k_118",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "falska-vänner"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad betyder det tyska substantivet der Rock i modernt vardagsspråk?",
+    "options": [
+      "En rock eller kappa",
+      "En kjol",
+      "En halsduk",
+      "Ett par byxor"
+    ],
+    "correctIndex": 1,
+    "explanation": "Der Rock betyder oftast en kjol. En rock eller kappa heter vanligen der Mantel. Ordet kan också förekomma i äldre och särskilda betydelser."
+  },
+  {
+    "id": "k_119",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilken bestämd artikel används i nominativ plural på tyska, oavsett genus?",
+    "options": [
+      "der",
+      "das",
+      "den",
+      "die"
+    ],
+    "correctIndex": 3,
+    "explanation": "Die används för alla substantiv i nominativ plural: die Männer, die Frauen och die Kinder. I andra kasus kan artikeln se annorlunda ut."
+  },
+  {
+    "id": "k_120",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "periodiska-systemet"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad har alla isotoper av samma grundämne gemensamt?",
+    "options": [
+      "Antalet protoner",
+      "Antalet neutroner",
+      "Exakt samma massa",
+      "Antalet protoner plus neutroner"
+    ],
+    "correctIndex": 0,
+    "explanation": "Protonantalet är grundämnets atomnummer. Isotoper av samma ämne har olika antal neutroner och därmed olika masstal."
+  },
+  {
+    "id": "k_121",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "vardagsvetenskap",
+      "kemi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad är det huvudsakligen som bildas när ättika reagerar med bikarbonat och blandningen bubblar?",
+    "options": [
+      "Syrgas",
+      "Kvävgas",
+      "Koldioxid",
+      "Vätgas"
+    ],
+    "correctIndex": 2,
+    "explanation": "Syran i ättikan reagerar med vätekarbonatet, och koldioxid bildas. Gasen är det som syns som bubblor."
+  },
+  {
+    "id": "k_122",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "mekanik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket föremål når marken först i ett vakuum, om en fjäder och ett mynt släpps samtidigt från samma höjd?",
+    "options": [
+      "Myntet",
+      "De når marken samtidigt",
+      "Fjädern",
+      "Det beror på deras massa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Utan luftmotstånd faller båda med samma acceleration i samma gravitationsfält. Det är luftmotståndet som brukar göra att fjädern hamnar efter."
+  },
+  {
+    "id": "k_123",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "tryck",
+      "vatten"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Varför är det svårare att koka mat i kokande vatten på mycket hög höjd?",
+    "options": [
+      "Vattnet blir mer salt",
+      "Tyngdkraften upphör",
+      "Vattnet kokar vid högre temperatur",
+      "Vattnet kokar vid lägre temperatur"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lufttrycket är lägre på hög höjd. Då behöver vattnet inte bli lika varmt innan det kokar, vilket gör att maten ofta tillagas långsammare."
+  },
+  {
+    "id": "k_124",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "cellbiologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Var i en växtcell sker huvuddelen av fotosyntesen?",
+    "options": [
+      "I kloroplasterna",
+      "I cellväggen",
+      "I ribosomerna",
+      "I vakuolen"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kloroplasterna innehåller bland annat klorofyll och maskineriet som omvandlar ljusenergi till kemisk energi."
+  },
+  {
+    "id": "k_125",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "evolution",
+      "djur"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilken grupp tillhör en spindel?",
+    "options": [
+      "Insekter",
+      "Mångfotingar",
+      "Spindeldjur",
+      "Kräftdjur"
+    ],
+    "correctIndex": 2,
+    "explanation": "Spindlar är spindeldjur. De har normalt åtta gångben, medan insekter har sex. Båda tillhör leddjuren."
+  },
+  {
+    "id": "k_126",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "aritmetik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Om ett pris först ökar med 20 procent och sedan minskar med 20 procent, vad blir slutpriset jämfört med det ursprungliga?",
+    "options": [
+      "Oförändrat",
+      "4 procent lägre",
+      "4 procent högre",
+      "20 procent lägre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Anta att priset är 100 kronor. Först blir det 120 kronor, sedan 96 kronor. Procentförändringarna räknas på olika belopp."
+  },
+  {
+    "id": "k_127",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "geometri"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Hur många grader är summan av de inre vinklarna i en fyrhörning på ett plant papper?",
+    "options": [
+      "180°",
+      "270°",
+      "540°",
+      "360°"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dra en diagonal mellan två motsatta hörn. Fyrhörningen kan delas i två trianglar, vars vinkelsummor är 180 grader vardera."
+  },
+  {
+    "id": "k_128",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "te"
+    ],
+    "tags": [
+      "datorer",
+      "data"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad motsvarar talet 1010 i det binära talsystemet, skrivet i vårt vanliga decimalsystem?",
+    "options": [
+      "10",
+      "8",
+      "12",
+      "14"
+    ],
+    "correctIndex": 0,
+    "explanation": "Positionerna motsvarar 8, 4, 2 och 1. Talet blir 8 + 0 + 2 + 0 = 10."
+  },
+  {
+    "id": "k_129",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "te"
+    ],
+    "tags": [
+      "datorer",
+      "internet"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilken huvudsaklig uppgift har DNS på internet?",
+    "options": [
+      "Att ladda batterier",
+      "Att skala bilder",
+      "Att slå upp vilka adresser domännamn pekar på",
+      "Att komprimera videofiler"
+    ],
+    "correctIndex": 2,
+    "explanation": "DNS (Domain Name System) hjälper bland annat datorer att hitta IP-adresser som hör ihop med människovänliga domännamn."
+  },
+  {
+    "id": "k_130",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [
+      "kalender"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket av dessa år är ett skottår enligt den gregorianska kalendern?",
+    "options": [
+      "1900",
+      "2000",
+      "2100",
+      "2200"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sekelskiftesår är skottår endast om de är delbara med 400. År 2000 uppfyller regeln; de övriga alternativen gör det inte."
+  },
+  {
+    "id": "k_131",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [
+      "norden",
+      "historia"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket år upplöstes unionen mellan Sverige och Norge?",
+    "options": [
+      "1814",
+      "1848",
+      "1914",
+      "1905"
+    ],
+    "correctIndex": 3,
+    "explanation": "Norge och Sverige ingick en union 1814. Den upplöstes 1905 efter förhandlingar mellan länderna."
+  },
+  {
+    "id": "k_132",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "mu"
+    ],
+    "tags": [
+      "notvärden"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad betyder en punkt direkt efter en not i vanlig västerländsk notation?",
+    "options": [
+      "Notens längd ökar med hälften av sitt värde",
+      "Noten ska spelas dubbelt så starkt",
+      "Noten ska spelas som en paus",
+      "Noten blir en helton högre"
+    ],
+    "correctIndex": 0,
+    "explanation": "En punkterad fjärdedelsnot varar lika länge som en fjärdedel plus en åttondel. Punkten förlänger alltså notvärdet."
+  },
+  {
+    "id": "k_133",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "mu"
+    ],
+    "tags": [
+      "instrument",
+      "akustik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket av dessa instrument har normalt ingen greppbräda med fasta band?",
+    "options": [
+      "Klassisk gitarr",
+      "Mandolin",
+      "Vanlig violin",
+      "Ukulele"
+    ],
+    "correctIndex": 2,
+    "explanation": "På fiolen placeras fingrarna direkt på greppbrädan. På de andra instrumenten hjälper banden spelaren att hitta diskreta tonhöjder."
+  },
+  {
+    "id": "k_134",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilken världsdel ligger i alla fyra geografiska halvklot?",
+    "options": [
+      "Asien",
+      "Afrika",
+      "Europa",
+      "Sydamerika"
+    ],
+    "correctIndex": 1,
+    "explanation": "Både ekvatorn och nollmeridianen går genom Afrika. Därför sträcker sig världsdelen både norr och söder samt öster och väster om dem."
+  },
+  {
+    "id": "k_135",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket havsdjur tillhör samma djurgrupp som sjöborrar och sjögurkor?",
+    "options": [
+      "Manet",
+      "Blåmussla",
+      "Krabba",
+      "Sjöstjärna"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sjöstjärnor, sjöborrar och sjögurkor tillhör tagghudingarna. Gruppen kännetecknas bland annat av ett vattenkärlsystem."
+  },
+  {
+    "id": "k_136",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilken gas finns det mest av i Mars atmosfär?",
+    "options": [
+      "Koldioxid",
+      "Syrgas",
+      "Helium",
+      "Kvävgas"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mars har en mycket tunn atmosfär som till omkring 95 procent består av koldioxid, till skillnad från jordens kväverika atmosfär."
+  },
+  {
+    "id": "k_137",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad kallas det som studeras inom numismatik?",
+    "options": [
+      "Fåglar",
+      "Stjärnbilder",
+      "Mynt och medaljer",
+      "Gamla kartor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Numismatik handlar om bland annat mynt, medaljer och andra betalningsmedel som historiska föremål."
+  },
+  {
+    "id": "k_138",
+    "createdAt": "2026-12-30",
+    "type": "quiz",
+    "subjects": [
+      "pubquiz"
+    ],
+    "tags": [],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilket av följande djur är en fisk?",
+    "options": [
+      "Delfin",
+      "Valhaj",
+      "Säl",
+      "Späckhuggare"
+    ],
+    "correctIndex": 1,
+    "explanation": "Valhajen är en broskfisk och världens största nu levande fiskart. De övriga alternativen är däggdjur."
+  },
+  {
+    "id": "k_139",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "ry"
+    ],
+    "tags": [
+      "fraser",
+      "grammatik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 ryska frågeord",
+    "teaserItems": [
+      "кто?",
+      "что?",
+      "где?"
+    ],
+    "items": [
+      {
+        "itemId": "e_ru_016",
+        "prompt": "кто?",
+        "answer": "vem?",
+        "label": "Frågeord",
+        "color": "stone",
+        "note": "Кто э́то? = Vem är det?",
+        "pronunciation": "[kto]"
+      },
+      {
+        "itemId": "e_ru_017",
+        "prompt": "что?",
+        "answer": "vad?",
+        "label": "Frågeord",
+        "color": "stone",
+        "note": "Что э́то? = Vad är det?",
+        "pronunciation": "[ʂto]"
+      },
+      {
+        "itemId": "e_ru_018",
+        "prompt": "где?",
+        "answer": "var?",
+        "label": "Frågeord",
+        "color": "stone",
+        "note": "Где метро́? = Var ligger tunnelbanan?",
+        "pronunciation": "[ɡdʲe]"
+      },
+      {
+        "itemId": "e_ru_019",
+        "prompt": "когда́?",
+        "answer": "när?",
+        "label": "Frågeord",
+        "color": "stone",
+        "note": "Когда́ уро́к? = När är lektionen?",
+        "pronunciation": "[kɐɡˈda]"
+      },
+      {
+        "itemId": "e_ru_020",
+        "prompt": "почему́?",
+        "answer": "varför?",
+        "label": "Frågeord",
+        "color": "stone",
+        "note": "Används för att fråga efter en orsak.",
+        "pronunciation": "[pətɕɪˈmu]"
+      }
+    ]
+  },
+  {
+    "id": "k_140",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "is"
+    ],
+    "tags": [
+      "basord",
+      "färger"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 isländska färger",
+    "teaserItems": [
+      "rauður",
+      "blár",
+      "hvítur"
+    ],
+    "items": [
+      {
+        "itemId": "e_is_016",
+        "prompt": "rauður",
+        "answer": "röd",
+        "label": "Adjektiv",
+        "color": "terracotta",
+        "note": "Maskulinum rauður, femininum rauð, neutrum rautt. Jämför svenskans röd.",
+        "pronunciation": "[ˈrœiːðʏr]"
+      },
+      {
+        "itemId": "e_is_017",
+        "prompt": "blár",
+        "answer": "blå",
+        "label": "Adjektiv",
+        "color": "blue",
+        "note": "Maskulinum blár, femininum blá, neutrum blátt.",
+        "pronunciation": "[ˈb̥lauːr]"
+      },
+      {
+        "itemId": "e_is_018",
+        "prompt": "hvítur",
+        "answer": "vit",
+        "label": "Adjektiv",
+        "color": "stone",
+        "note": "Maskulinum hvítur, femininum hvít, neutrum hvítt.",
+        "pronunciation": "[ˈkʰviːtʏr]"
+      },
+      {
+        "itemId": "e_is_019",
+        "prompt": "svartur",
+        "answer": "svart",
+        "label": "Adjektiv",
+        "color": "stone",
+        "note": "Maskulinum svartur, femininum svört, neutrum svart.",
+        "pronunciation": "[ˈsvar̥tʏr]"
+      },
+      {
+        "itemId": "e_is_020",
+        "prompt": "grænn",
+        "answer": "grön",
+        "label": "Adjektiv",
+        "color": "sage",
+        "note": "Maskulinum grænn, femininum græn, neutrum grænt.",
+        "pronunciation": "[ˈkraitn̥]"
+      }
+    ]
+  },
+  {
+    "id": "k_141",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "ty"
+    ],
+    "tags": [
+      "fraser",
+      "basord"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "title": "5 tyska ord för riktningar",
+    "teaserItems": [
+      "links",
+      "rechts",
+      "geradeaus"
+    ],
+    "items": [
+      {
+        "itemId": "e_ty_016",
+        "prompt": "links",
+        "answer": "till vänster",
+        "label": "Adverb",
+        "color": "teal",
+        "note": "Nach links = åt vänster."
+      },
+      {
+        "itemId": "e_ty_017",
+        "prompt": "rechts",
+        "answer": "till höger",
+        "label": "Adverb",
+        "color": "teal",
+        "note": "Das Haus ist rechts. = Huset ligger till höger."
+      },
+      {
+        "itemId": "e_ty_018",
+        "prompt": "geradeaus",
+        "answer": "rakt fram",
+        "label": "Adverb",
+        "color": "ochre",
+        "note": "Immer geradeaus. = Fortsätt rakt fram."
+      },
+      {
+        "itemId": "e_ty_019",
+        "prompt": "gegenüber",
+        "answer": "mitt emot",
+        "label": "Riktningsord",
+        "color": "purple",
+        "note": "Gegenüber dem Bahnhof = mitt emot järnvägsstationen."
+      },
+      {
+        "itemId": "e_ty_020",
+        "prompt": "zurück",
+        "answer": "tillbaka",
+        "label": "Adverb",
+        "color": "blue",
+        "note": "Ich gehe zurück. = Jag går tillbaka."
+      }
+    ]
+  },
+  {
+    "id": "k_142",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "ke"
+    ],
+    "tags": [
+      "formler",
+      "kemi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 vanliga kemiska formler",
+    "teaserItems": [
+      "H₂O",
+      "CO₂",
+      "NaCl"
+    ],
+    "items": [
+      {
+        "itemId": "e_ke_016",
+        "prompt": "H₂O",
+        "answer": "Vatten",
+        "label": "Kemisk formel",
+        "color": "blue",
+        "note": "Två väteatomer och en syreatom per molekyl."
+      },
+      {
+        "itemId": "e_ke_017",
+        "prompt": "CO₂",
+        "answer": "Koldioxid",
+        "label": "Kemisk formel",
+        "color": "stone",
+        "note": "En kolatom och två syreatomer per molekyl."
+      },
+      {
+        "itemId": "e_ke_018",
+        "prompt": "NaCl",
+        "answer": "Natriumklorid (koksalt)",
+        "label": "Kemisk formel",
+        "color": "sage",
+        "note": "I fast salt sitter natriumjoner och kloridjoner i ett kristallgitter."
+      },
+      {
+        "itemId": "e_ke_019",
+        "prompt": "C₆H₁₂O₆",
+        "answer": "Glukos (druvsocker)",
+        "label": "Kemisk formel",
+        "color": "ochre",
+        "note": "Glukos delar molekylformel med flera andra sockerarter, bland annat fruktos."
+      },
+      {
+        "itemId": "e_ke_020",
+        "prompt": "NH₃",
+        "answer": "Ammoniak",
+        "label": "Kemisk formel",
+        "color": "purple",
+        "note": "En kväveatom och tre väteatomer per molekyl."
+      }
+    ]
+  },
+  {
+    "id": "k_143",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "måttenheter",
+      "matematik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 fysikenheter uppkallade efter personer",
+    "teaserItems": [
+      "N",
+      "Pa",
+      "J"
+    ],
+    "items": [
+      {
+        "itemId": "e_fy_001",
+        "prompt": "N",
+        "answer": "Newton – kraft",
+        "label": "SI-enhet",
+        "color": "blue",
+        "note": "En newton är kraften som ger massan 1 kg accelerationen 1 m/s²."
+      },
+      {
+        "itemId": "e_fy_002",
+        "prompt": "Pa",
+        "answer": "Pascal – tryck",
+        "label": "SI-enhet",
+        "color": "teal",
+        "note": "En pascal är en newton per kvadratmeter."
+      },
+      {
+        "itemId": "e_fy_003",
+        "prompt": "J",
+        "answer": "Joule – energi och arbete",
+        "label": "SI-enhet",
+        "color": "ochre",
+        "note": "En joule motsvarar bland annat en newtonmeter arbete."
+      },
+      {
+        "itemId": "e_fy_004",
+        "prompt": "W",
+        "answer": "Watt – effekt",
+        "label": "SI-enhet",
+        "color": "terracotta",
+        "note": "En watt är en joule per sekund."
+      },
+      {
+        "itemId": "e_fy_005",
+        "prompt": "Hz",
+        "answer": "Hertz – frekvens",
+        "label": "SI-enhet",
+        "color": "purple",
+        "note": "En hertz innebär en svängning eller cykel per sekund."
+      }
+    ]
+  },
+  {
+    "id": "k_144",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "cellbiologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 delar av en eukaryot cell",
+    "teaserItems": [
+      "Cellkärnan",
+      "Ribosom",
+      "Mitokondrie"
+    ],
+    "items": [
+      {
+        "itemId": "e_bi_006",
+        "prompt": "Cellkärnan",
+        "answer": "Innehåller huvuddelen av cellens DNA",
+        "label": "Cellstruktur",
+        "color": "purple",
+        "note": "Kärnhöljet skiljer kärnan från resten av cellen."
+      },
+      {
+        "itemId": "e_bi_007",
+        "prompt": "Ribosom",
+        "answer": "Tillverkar proteiner",
+        "label": "Cellstruktur",
+        "color": "ochre",
+        "note": "Ribosomer läser av information i mRNA och kopplar samman aminosyror."
+      },
+      {
+        "itemId": "e_bi_008",
+        "prompt": "Mitokondrie",
+        "answer": "Bidrar till cellens ATP-produktion",
+        "label": "Cellstruktur",
+        "color": "terracotta",
+        "note": "ATP är en molekyl som förmedlar energi i många av cellens reaktioner."
+      },
+      {
+        "itemId": "e_bi_009",
+        "prompt": "Golgiapparaten",
+        "answer": "Bearbetar och sorterar proteiner och lipider",
+        "label": "Cellstruktur",
+        "color": "teal",
+        "note": "Material skickas ofta vidare med små membranblåsor."
+      },
+      {
+        "itemId": "e_bi_010",
+        "prompt": "Cellmembranet",
+        "answer": "Avgränsar cellen och reglerar transport",
+        "label": "Cellstruktur",
+        "color": "sage",
+        "note": "Består huvudsakligen av ett dubbelt lipidskikt med olika proteiner."
+      }
+    ]
+  },
+  {
+    "id": "k_145",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "geometri"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 areor och formler",
+    "teaserItems": [
+      "Rektangel",
+      "Triangel",
+      "Cirkel"
+    ],
+    "items": [
+      {
+        "itemId": "e_ma_001",
+        "prompt": "Rektangel",
+        "answer": "A = b · h",
+        "label": "Areaformel",
+        "color": "blue",
+        "note": "Basen gånger höjden. En kvadrat är ett specialfall."
+      },
+      {
+        "itemId": "e_ma_002",
+        "prompt": "Triangel",
+        "answer": "A = b · h / 2",
+        "label": "Areaformel",
+        "color": "terracotta",
+        "note": "Höjden mäts vinkelrätt mot den valda basen."
+      },
+      {
+        "itemId": "e_ma_003",
+        "prompt": "Cirkel",
+        "answer": "A = πr²",
+        "label": "Areaformel",
+        "color": "ochre",
+        "note": "Radien r är halva diametern."
+      },
+      {
+        "itemId": "e_ma_004",
+        "prompt": "Parallellogram",
+        "answer": "A = b · h",
+        "label": "Areaformel",
+        "color": "sage",
+        "note": "Den vinkelräta höjden mot basen är inte nödvändigtvis samma som sidans längd."
+      },
+      {
+        "itemId": "e_ma_005",
+        "prompt": "Trapets",
+        "answer": "A = (a + b) · h / 2",
+        "label": "Areaformel",
+        "color": "purple",
+        "note": "a och b är längderna på de parallella sidorna."
+      }
+    ]
+  },
+  {
+    "id": "k_146",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "te"
+    ],
+    "tags": [
+      "datorer",
+      "data"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 delar i en dator och vad de gör",
+    "teaserItems": [
+      "CPU",
+      "RAM",
+      "SSD"
+    ],
+    "items": [
+      {
+        "itemId": "e_te_001",
+        "prompt": "CPU",
+        "answer": "Processor",
+        "label": "Datorkomponent",
+        "color": "blue",
+        "note": "Utför programmets instruktioner och många av datorns beräkningar."
+      },
+      {
+        "itemId": "e_te_002",
+        "prompt": "RAM",
+        "answer": "Arbetsminne",
+        "label": "Datorkomponent",
+        "color": "teal",
+        "note": "Lagrar aktivt använda data tillfälligt. Vanligt RAM förlorar sitt innehåll utan ström."
+      },
+      {
+        "itemId": "e_te_003",
+        "prompt": "SSD",
+        "answer": "Beständig lagring",
+        "label": "Datorkomponent",
+        "color": "stone",
+        "note": "Sparar filer i elektroniskt minne utan rörliga mekaniska delar."
+      },
+      {
+        "itemId": "e_te_004",
+        "prompt": "GPU",
+        "answer": "Grafikprocessor",
+        "label": "Datorkomponent",
+        "color": "purple",
+        "note": "Bra på många parallella beräkningar, till exempel för att rita bilder."
+      },
+      {
+        "itemId": "e_te_005",
+        "prompt": "Nätverkskort",
+        "answer": "Ansluter till ett nätverk",
+        "label": "Datorkomponent",
+        "color": "sage",
+        "note": "Kan kommunicera via bland annat nätverkskabel eller trådlöst nätverk."
+      }
+    ]
+  },
+  {
+    "id": "k_147",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "hi"
+    ],
+    "tags": [
+      "sverige",
+      "årtal"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 årtal i Sveriges historia",
+    "teaserItems": [
+      "Gustav Vasa blir kung",
+      "Ny regeringsform",
+      "Tvåkammarriksdagen beslutas"
+    ],
+    "items": [
+      {
+        "itemId": "e_hi_006",
+        "prompt": "Gustav Vasa blir kung",
+        "answer": "1523",
+        "label": "Årtal",
+        "color": "ochre",
+        "note": "Han valdes till kung den 6 juni. Det är en av händelserna bakom Sveriges nationaldag."
+      },
+      {
+        "itemId": "e_hi_007",
+        "prompt": "Ny regeringsform",
+        "answer": "1809",
+        "label": "Årtal",
+        "color": "stone",
+        "note": "Den nya grundlagen innebar bland annat en omfördelning av makt mellan kung och riksdag."
+      },
+      {
+        "itemId": "e_hi_008",
+        "prompt": "Tvåkammarriksdagen beslutas",
+        "answer": "1866",
+        "label": "Årtal",
+        "color": "blue",
+        "note": "Representationsreformen ersatte ståndsriksdagen med en riksdag i två kamrar."
+      },
+      {
+        "itemId": "e_hi_009",
+        "prompt": "Första riksdagsvalet med allmän och lika rösträtt för kvinnor och män",
+        "answer": "1921",
+        "label": "Årtal",
+        "color": "terracotta",
+        "note": "Det första valet till andra kammaren där kvinnor kunde både rösta och väljas på samma principiella grund som män. Vissa rösträttshinder återstod."
+      },
+      {
+        "itemId": "e_hi_010",
+        "prompt": "Sverige blir medlem i EU",
+        "answer": "1995",
+        "label": "Årtal",
+        "color": "sage",
+        "note": "Sverige, Finland och Österrike gick med den 1 januari 1995."
+      }
+    ]
+  },
+  {
+    "id": "k_148",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "mu"
+    ],
+    "tags": [
+      "intervall",
+      "tonteori"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 intervall i musik – hur många halvtoner?",
+    "teaserItems": [
+      "Liten ters",
+      "Stor ters",
+      "Ren kvart"
+    ],
+    "items": [
+      {
+        "itemId": "e_mu_006",
+        "prompt": "Liten ters",
+        "answer": "3 halvtoner",
+        "label": "Intervall",
+        "color": "blue",
+        "note": "Exempel: C till Ess."
+      },
+      {
+        "itemId": "e_mu_007",
+        "prompt": "Stor ters",
+        "answer": "4 halvtoner",
+        "label": "Intervall",
+        "color": "ochre",
+        "note": "Exempel: C till E."
+      },
+      {
+        "itemId": "e_mu_008",
+        "prompt": "Ren kvart",
+        "answer": "5 halvtoner",
+        "label": "Intervall",
+        "color": "sage",
+        "note": "Exempel: C till F."
+      },
+      {
+        "itemId": "e_mu_009",
+        "prompt": "Ren kvint",
+        "answer": "7 halvtoner",
+        "label": "Intervall",
+        "color": "purple",
+        "note": "Exempel: C till G."
+      },
+      {
+        "itemId": "e_mu_010",
+        "prompt": "Ren oktav",
+        "answer": "12 halvtoner",
+        "label": "Intervall",
+        "color": "terracotta",
+        "note": "Exempel: C till nästa C."
+      }
+    ]
+  },
+  {
+    "id": "k_149",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "fy"
+    ],
+    "tags": [
+      "ljus",
+      "vågor"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 delar av det elektromagnetiska spektrumet",
+    "teaserItems": [
+      "Radiovågor",
+      "Infrarött",
+      "Synligt ljus"
+    ],
+    "items": [
+      {
+        "itemId": "e_fy_006",
+        "prompt": "Radiovågor",
+        "answer": "Långa elektromagnetiska vågor",
+        "label": "Strålning",
+        "color": "blue",
+        "note": "Används bland annat för trådlös kommunikation."
+      },
+      {
+        "itemId": "e_fy_007",
+        "prompt": "Infrarött",
+        "answer": "Strålning bortom det röda synliga ljuset",
+        "label": "Strålning",
+        "color": "terracotta",
+        "note": "Varmare föremål avger ofta mycket av sin strålning inom infraröda våglängder."
+      },
+      {
+        "itemId": "e_fy_008",
+        "prompt": "Synligt ljus",
+        "answer": "Strålning som människans öga kan registrera",
+        "label": "Strålning",
+        "color": "sage",
+        "note": "Ungefär 380–780 nm, med gradvisa gränser."
+      },
+      {
+        "itemId": "e_fy_009",
+        "prompt": "Ultraviolett",
+        "answer": "Kortare våglängder än det violetta ljuset",
+        "label": "Strålning",
+        "color": "purple",
+        "note": "En del av solens strålning ligger inom UV-området."
+      },
+      {
+        "itemId": "e_fy_010",
+        "prompt": "Röntgenstrålning",
+        "answer": "Mycket kortvågig elektromagnetisk strålning",
+        "label": "Strålning",
+        "color": "stone",
+        "note": "Har högre fotonenergi än synligt ljus och används bland annat för avbildning."
+      }
+    ]
+  },
+  {
+    "id": "k_150",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "bi"
+    ],
+    "tags": [
+      "ekologi"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 ekologiska begrepp",
+    "teaserItems": [
+      "Producent",
+      "Konsument",
+      "Nedbrytare"
+    ],
+    "items": [
+      {
+        "itemId": "e_bi_011",
+        "prompt": "Producent",
+        "answer": "Organism som bygger organiska ämnen ur oorganiska ämnen",
+        "label": "Ekologi",
+        "color": "sage",
+        "note": "Gröna växter använder ljusenergi vid fotosyntes."
+      },
+      {
+        "itemId": "e_bi_012",
+        "prompt": "Konsument",
+        "answer": "Organism som får organiska ämnen genom att äta andra organismer eller deras produkter",
+        "label": "Ekologi",
+        "color": "ochre",
+        "note": "En hare äter växter, och en räv kan äta haren."
+      },
+      {
+        "itemId": "e_bi_013",
+        "prompt": "Nedbrytare",
+        "answer": "Organism som bryter ned dött organiskt material",
+        "label": "Ekologi",
+        "color": "terracotta",
+        "note": "Många bakterier och svampar återför näringsämnen till kretsloppet."
+      },
+      {
+        "itemId": "e_bi_014",
+        "prompt": "Population",
+        "answer": "Individer av samma art inom ett område",
+        "label": "Ekologi",
+        "color": "blue",
+        "note": "Exempelvis alla abborrar i en sjö."
+      },
+      {
+        "itemId": "e_bi_015",
+        "prompt": "Ekosystem",
+        "answer": "Organismerna och deras fysiska miljö i samspel",
+        "label": "Ekologi",
+        "color": "teal",
+        "note": "En sjö kan vara ett ekosystem med vatten, näring, växter, djur och mikroorganismer."
+      }
+    ]
+  },
+  {
+    "id": "k_151",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "ma"
+    ],
+    "tags": [
+      "talsystem",
+      "prefix"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 tiopotenser och prefix",
+    "teaserItems": [
+      "kilo (k)",
+      "mega (M)",
+      "giga (G)"
+    ],
+    "items": [
+      {
+        "itemId": "e_ma_006",
+        "prompt": "kilo (k)",
+        "answer": "10³ = 1 000",
+        "label": "Prefix",
+        "color": "blue",
+        "note": "En kilometer är 1 000 meter."
+      },
+      {
+        "itemId": "e_ma_007",
+        "prompt": "mega (M)",
+        "answer": "10⁶ = 1 000 000",
+        "label": "Prefix",
+        "color": "ochre",
+        "note": "En megawatt motsvarar en miljon watt."
+      },
+      {
+        "itemId": "e_ma_008",
+        "prompt": "giga (G)",
+        "answer": "10⁹ = 1 000 000 000",
+        "label": "Prefix",
+        "color": "purple",
+        "note": "En gigahertz motsvarar en miljard hertz."
+      },
+      {
+        "itemId": "e_ma_009",
+        "prompt": "milli (m)",
+        "answer": "10⁻³ = 0,001",
+        "label": "Prefix",
+        "color": "sage",
+        "note": "En millimeter är en tusendels meter."
+      },
+      {
+        "itemId": "e_ma_010",
+        "prompt": "mikro (µ)",
+        "answer": "10⁻⁶ = 0,000001",
+        "label": "Prefix",
+        "color": "teal",
+        "note": "En mikrometer är en miljondels meter."
+      }
+    ]
+  },
+  {
+    "id": "k_152",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "te"
+    ],
+    "tags": [
+      "data",
+      "filformat"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 vanliga filformat – vad används de till?",
+    "teaserItems": [
+      "PNG",
+      "SVG",
+      "CSV"
+    ],
+    "items": [
+      {
+        "itemId": "e_te_006",
+        "prompt": "PNG",
+        "answer": "Rasterbilder, ofta med transparens",
+        "label": "Filformat",
+        "color": "sage",
+        "note": "PNG använder förlustfri komprimering."
+      },
+      {
+        "itemId": "e_te_007",
+        "prompt": "SVG",
+        "answer": "Vektorgrafik",
+        "label": "Filformat",
+        "color": "purple",
+        "note": "Formerna beskrivs matematiskt och kan vanligen skalas utan att bli pixliga."
+      },
+      {
+        "itemId": "e_te_008",
+        "prompt": "CSV",
+        "answer": "Tabellvärden i textform",
+        "label": "Filformat",
+        "color": "ochre",
+        "note": "Fälten skiljs åt med avgränsare, ofta kommatecken eller semikolon."
+      },
+      {
+        "itemId": "e_te_009",
+        "prompt": "PDF",
+        "answer": "Dokument med bevarad sidlayout",
+        "label": "Filformat",
+        "color": "terracotta",
+        "note": "Används när ett dokuments layout ska kunna återges likartat på olika enheter."
+      },
+      {
+        "itemId": "e_te_010",
+        "prompt": "FLAC",
+        "answer": "Förlustfritt komprimerat ljud",
+        "label": "Filformat",
+        "color": "blue",
+        "note": "De ursprungliga digitala ljudproverna kan återställas exakt."
+      }
+    ]
+  },
+  {
+    "id": "k_153",
+    "createdAt": "2026-12-30",
+    "type": "exercise",
+    "subjects": [
+      "mu"
+    ],
+    "tags": [
+      "notvärden",
+      "rytm"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 notvärden – hur långa är de?",
+    "teaserItems": [
+      "Helnot",
+      "Halvnot",
+      "Fjärdedelsnot"
+    ],
+    "items": [
+      {
+        "itemId": "e_mu_011",
+        "prompt": "Helnot",
+        "answer": "4 fjärdedelar",
+        "label": "Notvärde",
+        "color": "stone",
+        "note": "Fyller en hel 4/4-takt."
+      },
+      {
+        "itemId": "e_mu_012",
+        "prompt": "Halvnot",
+        "answer": "2 fjärdedelar",
+        "label": "Notvärde",
+        "color": "blue",
+        "note": "Två halvnoter motsvarar en helnot."
+      },
+      {
+        "itemId": "e_mu_013",
+        "prompt": "Fjärdedelsnot",
+        "answer": "1 fjärdedel",
+        "label": "Notvärde",
+        "color": "sage",
+        "note": "Motsvarar ofta ett pulsslag i 4/4."
+      },
+      {
+        "itemId": "e_mu_014",
+        "prompt": "Åttondelsnot",
+        "answer": "½ fjärdedel",
+        "label": "Notvärde",
+        "color": "ochre",
+        "note": "Två åttondelar motsvarar en fjärdedel."
+      },
+      {
+        "itemId": "e_mu_015",
+        "prompt": "Sextondelsnot",
+        "answer": "¼ fjärdedel",
+        "label": "Notvärde",
+        "color": "purple",
+        "note": "Fyra sextondelar motsvarar en fjärdedel."
+      }
+    ]
   }
 ]
