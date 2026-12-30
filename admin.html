@@ -1105,7 +1105,7 @@
           <div class="grid-2">
             <div>
               <label>Liten etikett (valfritt)</label>
-              <input class="v-label" placeholder="t.ex. Neutrum, Verb, Ädelgas" value="${escapeHtml(data.label || "")}" />
+              <input class="v-label" placeholder="t.ex. Neutrum, Verb, Grundämne, Frukttyp" value="${escapeHtml(data.label || "")}" />
             </div>
             <div>
               <label>Kantfärg</label>
@@ -1121,8 +1121,16 @@
               </select>
             </div>
           </div>
-          <label>Kommentar / kuriosa (valfritt)</label>
-          <input class="v-note" placeholder="t.ex. Från latinets aurum…" value="${escapeHtml(data.note || "")}" />
+          <div class="grid-2">
+            <div>
+              <label>Uttal / fonetik (valfritt)</label>
+              <input class="v-pronunciation" placeholder="t.ex. [ɐkˈno] · ak-NÅ" value="${escapeHtml(data.pronunciation || "")}" />
+            </div>
+            <div>
+              <label>Kommentar / kuriosa (valfritt)</label>
+              <input class="v-note" placeholder="t.ex. Från latinets aurum…" value="${escapeHtml(data.note || "")}" />
+            </div>
+          </div>
         `;
 
         const colorSel = row.querySelector(".v-color");
@@ -1273,14 +1281,19 @@
             typeFields.title = title;
             typeFields.body = $("tcBody").value.trim();
           } else if (type === "exercise") {
-            const rawItems = [...$("exItemsContainer").children].map((row) => ({
-              itemId: row.dataset.itemId,
-              prompt: row.querySelector(".v-prompt").value.trim(),
-              answer: row.querySelector(".v-answer").value.trim(),
-              label: row.querySelector(".v-label").value.trim(),
-              color: row.querySelector(".v-color").value,
-              note: row.querySelector(".v-note").value.trim()
-            }));
+            const rawItems = [...$("exItemsContainer").children].map((row) => {
+              const pron = row.querySelector(".v-pronunciation").value.trim();
+              const obj = {
+                itemId: row.dataset.itemId,
+                prompt: row.querySelector(".v-prompt").value.trim(),
+                answer: row.querySelector(".v-answer").value.trim(),
+                label: row.querySelector(".v-label").value.trim(),
+                color: row.querySelector(".v-color").value,
+                note: row.querySelector(".v-note").value.trim()
+              };
+              if (pron) obj.pronunciation = pron;
+              return obj;
+            });
             const filled = rawItems.filter((it) => it.prompt || it.answer);
             if (filled.length === 0) throw new Error("Lägg till minst ett kort.");
             if (filled.some((it) => !it.prompt || !it.answer)) {
@@ -1376,7 +1389,7 @@
           post.id, post.title, post.highlight, post.body, post.question, post.explanation,
           ...(post.subjects || []),
           ...(post.tags || []),
-          ...((post.items || []).flatMap((i) => [i.prompt, i.word, i.answer, i.translation, i.note]))
+          ...((post.items || []).flatMap((i) => [i.prompt, i.word, i.answer, i.translation, i.pronunciation, i.note]))
         ];
         return parts.filter(Boolean).join(" ").toLowerCase();
       }

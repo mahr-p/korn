@@ -19,43 +19,56 @@
         <span class="brand-mark" aria-hidden="true">◈</span>
         <span>Korn</span>
       </button>
-      <button id="savedToggleBtn" class="icon-pill" type="button" aria-pressed="false">
-        <span aria-hidden="true">☆</span>
-        <span>Guldkorn</span>
-        <span id="savedCount" class="count-badge">0</span>
-      </button>
+
+      <div class="topbar-actions">
+        <button
+          id="filterPanelToggleBtn"
+          class="icon-pill filter-pill"
+          type="button"
+          aria-expanded="false"
+          aria-controls="filterPanel"
+          aria-label="Filtrera inlägg"
+        >
+          <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="7" y1="12" x2="17" y2="12"/>
+            <line x1="10" y1="18" x2="14" y2="18"/>
+          </svg>
+          <span>Filter</span>
+          <span id="filterRatioBadge" class="count-badge hidden"></span>
+          <span id="filterActiveDot" class="filter-dot hidden" aria-hidden="true"></span>
+        </button>
+
+        <button id="savedToggleBtn" class="icon-pill" type="button" aria-pressed="false">
+          <span aria-hidden="true">☆</span>
+          <span>Guldkorn</span>
+          <span id="savedCount" class="count-badge">0</span>
+        </button>
+      </div>
     </div>
 
-    <div id="subjectBarWrap" class="subject-bar-wrap">
-      <div id="subjectFilterBar" class="subject-bar" aria-label="Filtrera på ämne"></div>
-      <button
-        id="filterPanelToggleBtn"
-        class="filter-toggle-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="filterPanel"
-        aria-label="Visa eller dölj ämnen"
-        title="Visa eller dölj ämnen"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="4" y1="6" x2="20" y2="6"/>
-          <line x1="7" y1="12" x2="17" y2="12"/>
-          <line x1="10" y1="18" x2="14" y2="18"/>
-        </svg>
-        <span id="filterActiveDot" class="filter-dot hidden" aria-hidden="true"></span>
-      </button>
-    </div>
-
-    <section id="filterPanel" class="filter-panel hidden" aria-label="Välj vilka ämnen som ska visas">
+    <section id="filterPanel" class="filter-panel hidden" aria-label="Filtrera flödet">
       <div class="filter-panel-inner">
-        <div class="filter-panel-head">
-          <span class="filter-panel-title">Visa ämnen i flödet</span>
-          <div class="filter-panel-actions">
-            <button id="checkAllSubjectsBtn" class="ghost-btn btn-xs" type="button">Markera alla</button>
-            <button id="uncheckAllSubjectsBtn" class="ghost-btn btn-xs" type="button">Rensa alla</button>
+        <div class="filter-group">
+          <div class="filter-panel-head">
+            <span class="filter-panel-title">Inläggstyp</span>
+            <button id="clearTypesBtn" class="ghost-btn btn-xs hidden" type="button">Alla typer</button>
           </div>
+          <div id="filterTypeList" class="filter-type-row" role="group" aria-label="Filtrera på inläggstyp"></div>
         </div>
-        <div id="filterCheckboxList" class="filter-checkbox-grid"></div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-group">
+          <div class="filter-panel-head">
+            <span class="filter-panel-title">Ämnen <span id="filterPanelSubjectCount" class="filter-count-hint"></span></span>
+            <div class="filter-panel-actions">
+              <button id="checkAllSubjectsBtn" class="ghost-btn btn-xs" type="button">Markera alla</button>
+              <button id="uncheckAllSubjectsBtn" class="ghost-btn btn-xs" type="button">Avmarkera alla</button>
+            </div>
+          </div>
+          <div id="filterCheckboxList" class="filter-checkbox-grid"></div>
+        </div>
       </div>
     </section>
   </header>

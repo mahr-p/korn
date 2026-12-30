@@ -222,7 +222,8 @@
         "answer": "fönster",
         "label": "Neutrum",
         "color": "sage",
-        "note": "Betoningen ligger på sista o:et, så det första uttalas ungefär som a (akanje). Plural: о́кна."
+        "note": "Betoningen ligger på sista o:et, så det första uttalas ungefär som a (akanje). Plural: о́кна.",
+        "pronunciation": "[ɐkˈno] · ak-NÅ"
       },
       {
         "itemId": "e_ru_002",
@@ -230,7 +231,8 @@
         "answer": "bok",
         "label": "Femininum",
         "color": "terracotta",
-        "note": "Plural: кни́ги."
+        "note": "Plural: кни́ги.",
+        "pronunciation": "[ˈknʲiɡə] · KNI-ga"
       },
       {
         "itemId": "e_ru_003",
@@ -238,7 +240,8 @@
         "answer": "bord",
         "label": "Maskulinum",
         "color": "blue",
-        "note": "Ingår i t.ex. пи́сьменный стол (skrivbord). Plural: столы́."
+        "note": "Ingår i t.ex. пи́сьменный стол (skrivbord). Plural: столы́.",
+        "pronunciation": "[stol] · STÅL"
       },
       {
         "itemId": "e_ru_004",
@@ -246,7 +249,8 @@
         "answer": "att tala, prata",
         "label": "Verb",
         "color": "ochre",
-        "note": "Imperfektivt verb. Exempel: Я говорю́ по-ру́сски."
+        "note": "Imperfektivt verb. Exempel: Я говорю́ по-ру́сски.",
+        "pronunciation": "[ɡəvɐˈrʲitʲ] · ga-va-RITJ"
       },
       {
         "itemId": "e_ru_005",
@@ -254,7 +258,8 @@
         "answer": "röd",
         "label": "Adjektiv",
         "color": "purple",
-        "note": "Betydde ursprungligen 'vacker' – därav Röda torget (Кра́сная пло́щадь)."
+        "note": "Betydde ursprungligen 'vacker' – därav Röda torget (Кра́сная пло́щадь).",
+        "pronunciation": "[ˈkrasnɨj] · KRAS-nyj"
       }
     ]
   },
@@ -284,7 +289,8 @@
         "answer": "dator",
         "label": "Femininum",
         "color": "terracotta",
-        "note": "Nybildning av tala (tal) och völva (sierska) – en 'talsierska'. Plural: tölvur."
+        "note": "Nybildning av tala (tal) och völva (sierska) – en 'talsierska'. Plural: tölvur.",
+        "pronunciation": "[ˈtʰœlva] · TÖL-va"
       },
       {
         "itemId": "e_is_002",
@@ -292,7 +298,8 @@
         "answer": "fönster",
         "label": "Maskulinum",
         "color": "blue",
-        "note": "Besläktat med svenskans glugg. Plural: gluggar."
+        "note": "Besläktat med svenskans glugg. Plural: gluggar.",
+        "pronunciation": "[ˈklʏcːɪ] · KLY-kji"
       },
       {
         "itemId": "e_is_003",
@@ -300,7 +307,8 @@
         "answer": "djur",
         "label": "Neutrum",
         "color": "sage",
-        "note": "Samma ord som svenskans djur, tyskans Tier och engelskans deer. Plural: dýr."
+        "note": "Samma ord som svenskans djur, tyskans Tier och engelskans deer. Plural: dýr. Isländskans ý uttalas som långt i.",
+        "pronunciation": "[ˈtiːr] · TIR"
       },
       {
         "itemId": "e_is_004",
@@ -308,7 +316,8 @@
         "answer": "att läsa",
         "label": "Verb",
         "color": "ochre",
-        "note": "Starkt verb. Exempel: Ég les bók (Jag läser en bok)."
+        "note": "Starkt verb. Exempel: Ég les bók (Jag läser en bok).",
+        "pronunciation": "[ˈlɛːsa] · LÄ-sa"
       },
       {
         "itemId": "e_is_005",
@@ -316,7 +325,8 @@
         "answer": "god dag",
         "label": "Fras",
         "color": "stone",
-        "note": "Står i ackusativ – som en underförstådd önskan om 'en god dag'."
+        "note": "Står i ackusativ – som en underförstådd önskan om 'en god dag'.",
+        "pronunciation": "[ˈkouːðan ˈtaːɣ] · KÅO-dhan TA-g"
       }
     ]
   },
@@ -408,7 +418,7 @@
         "itemId": "e_ke_001",
         "prompt": "Au",
         "answer": "Guld (atomnummer 79)",
-        "label": "Övergångsmetall",
+        "label": "Grundämne",
         "color": "ochre",
         "note": "Från latinets aurum ('morgonrodnad' / 'lysa')."
       },
@@ -416,7 +426,7 @@
         "itemId": "e_ke_002",
         "prompt": "Ag",
         "answer": "Silver (atomnummer 47)",
-        "label": "Övergångsmetall",
+        "label": "Grundämne",
         "color": "stone",
         "note": "Från latinets argentum – samma rot som gav namn åt landet Argentina."
       },
@@ -424,7 +434,7 @@
         "itemId": "e_ke_003",
         "prompt": "Fe",
         "answer": "Järn (atomnummer 26)",
-        "label": "Övergångsmetall",
+        "label": "Grundämne",
         "color": "terracotta",
         "note": "Från latinets ferrum."
       },
@@ -432,7 +442,7 @@
         "itemId": "e_ke_004",
         "prompt": "Na",
         "answer": "Natrium (atomnummer 11)",
-        "label": "Alkalimetall",
+        "label": "Grundämne",
         "color": "blue",
         "note": "Från latiniseringen natrium (av natron, ett sodamineral). På engelska heter det sodium."
       },
@@ -440,7 +450,7 @@
         "itemId": "e_ke_005",
         "prompt": "W",
         "answer": "Volfram (atomnummer 74)",
-        "label": "Övergångsmetall",
+        "label": "Grundämne",
         "color": "sage",
         "note": "Från tyskans Wolfram. På engelska: tungsten ('tung sten')."
       }
@@ -1051,7 +1061,8 @@
         "answer": "syster",
         "label": "Femininum",
         "color": "terracotta",
-        "note": "Plural: сёстры. Urindoeuropeiskt arv som känns igen direkt i både svenskan och engelskan."
+        "note": "Plural: сёстры. Urindoeuropeiskt arv som känns igen direkt i både svenskan och engelskan.",
+        "pronunciation": "[sʲɪˈstra] · sji-STRA"
       },
       {
         "itemId": "e_ru_007",
@@ -1059,7 +1070,8 @@
         "answer": "bror",
         "label": "Maskulinum",
         "color": "blue",
-        "note": "Plural: бра́тья (oregelbunden!). Jämför tyskans Bruder och latinets frāter."
+        "note": "Plural: бра́тья (oregelbunden!). Jämför tyskans Bruder och latinets frāter.",
+        "pronunciation": "[brat] · BRAT"
       },
       {
         "itemId": "e_ru_008",
@@ -1067,7 +1079,8 @@
         "answer": "mor, mamma",
         "label": "Femininum",
         "color": "terracotta",
-        "note": "Till vardags används oftast ма́ма. Plural: ма́тери."
+        "note": "Till vardags används oftast ма́ма. Plural: ма́тери.",
+        "pronunciation": "[matʲ] · MATJ"
       },
       {
         "itemId": "e_ru_009",
@@ -1075,7 +1088,8 @@
         "answer": "vatten",
         "label": "Femininum",
         "color": "terracotta",
-        "note": "Betoning på а – därför låter о:et som a ('vada'). Jämför eng. water och ty. Wasser."
+        "note": "Betoning på а – därför låter о:et som a ('vada'). Jämför eng. water och ty. Wasser.",
+        "pronunciation": "[vɐˈda] · va-DA"
       },
       {
         "itemId": "e_ru_010",
@@ -1083,7 +1097,8 @@
         "answer": "näsa",
         "label": "Maskulinum",
         "color": "blue",
-        "note": "Plural: носы́. Jämför eng. nose och ty. Nase."
+        "note": "Plural: носы́. Jämför eng. nose och ty. Nase.",
+        "pronunciation": "[nos] · NÅS"
       }
     ]
   },
@@ -1113,7 +1128,8 @@
         "answer": "att läsa",
         "label": "Verb",
         "color": "ochre",
-        "note": "Imperfektivt verb. Jag läser: я чита́ю."
+        "note": "Imperfektivt verb. Jag läser: я чита́ю.",
+        "pronunciation": "[tɕɪˈtatʲ] · tji-TATJ"
       },
       {
         "itemId": "e_ru_012",
@@ -1121,7 +1137,8 @@
         "answer": "att skriva",
         "label": "Verb",
         "color": "ochre",
-        "note": "Jag skriver: я пишу́ (obs: s → š!)."
+        "note": "Jag skriver: я пишу́ (obs: s → š!).",
+        "pronunciation": "[pʲɪˈsatʲ] · pi-SATJ"
       },
       {
         "itemId": "e_ru_013",
@@ -1129,7 +1146,8 @@
         "answer": "att veta, känna till",
         "label": "Verb",
         "color": "ochre",
-        "note": "Jag vet: я зна́ю. Jämför engelskans know och grekiskans gnōsis."
+        "note": "Jag vet: я зна́ю. Jämför engelskans know och grekiskans gnōsis.",
+        "pronunciation": "[znatʲ] · ZNATJ"
       },
       {
         "itemId": "e_ru_014",
@@ -1137,7 +1155,8 @@
         "answer": "att tänka, tro",
         "label": "Verb",
         "color": "ochre",
-        "note": "Jag tycker/tänker: я ду́маю."
+        "note": "Jag tycker/tänker: я ду́маю.",
+        "pronunciation": "[ˈdumətʲ] · DO-matj (o som i sol)"
       },
       {
         "itemId": "e_ru_015",
@@ -1145,7 +1164,8 @@
         "answer": "att bo, leva",
         "label": "Verb",
         "color": "ochre",
-        "note": "Jag bor: я живу́ (får ett v i presens!)."
+        "note": "Jag bor: я живу́ (får ett v i presens!).",
+        "pronunciation": "[ʐɨtʲ] · ZJYTJ"
       }
     ]
   },
@@ -1175,7 +1195,8 @@
         "answer": "telefon",
         "label": "Maskulinum",
         "color": "blue",
-        "note": "Från ett gammalt ord för 'tråd' eller 'lina'. Plural: símar."
+        "note": "Från ett gammalt ord för 'tråd' eller 'lina'. Plural: símar.",
+        "pronunciation": "[ˈsiːmɪ] · SI-mi"
       },
       {
         "itemId": "e_is_007",
@@ -1183,7 +1204,8 @@
         "answer": "helikopter",
         "label": "Femininum",
         "color": "terracotta",
-        "note": "Av verbet þyrla ('att virvla'). Plural: þyrlur."
+        "note": "Av verbet þyrla ('att virvla'). Plural: þyrlur.",
+        "pronunciation": "[ˈθɪrtla] · THIR-tla"
       },
       {
         "itemId": "e_is_008",
@@ -1191,7 +1213,8 @@
         "answer": "fotografi",
         "label": "Femininum",
         "color": "terracotta",
-        "note": "Bokstavligen 'ljusbild' (ljós + mynd) – samma betydelse som grekiskans photo-graphia!"
+        "note": "Bokstavligen 'ljusbild' (ljós + mynd) – samma betydelse som grekiskans photo-graphia!",
+        "pronunciation": "[ˈljousmɪnt] · LJÅOS-mint"
       },
       {
         "itemId": "e_is_009",
@@ -1199,7 +1222,8 @@
         "answer": "elektricitet",
         "label": "Neutrum",
         "color": "sage",
-        "note": "Bokstavligen 'bärnstenskraft' (raf + magn)."
+        "note": "Bokstavligen 'bärnstenskraft' (raf + magn).",
+        "pronunciation": "[ˈravmakn] · RAV-makn"
       },
       {
         "itemId": "e_is_010",
@@ -1207,7 +1231,8 @@
         "answer": "tv / television",
         "label": "Neutrum",
         "color": "sage",
-        "note": "Bokstavligen 'synkast' eller 'bildsändning' (sjón + varp)."
+        "note": "Bokstavligen 'synkast' eller 'bildsändning' (sjón + varp).",
+        "pronunciation": "[ˈsjouːnvarp] · SJÅON-varp"
       }
     ]
   },
@@ -1237,7 +1262,8 @@
         "answer": "snö",
         "label": "Maskulinum",
         "color": "blue",
-        "note": "Jämför svenskans snö och engelskans snow."
+        "note": "Jämför svenskans snö och engelskans snow.",
+        "pronunciation": "[ˈsnjouːr] · SNJÅOR"
       },
       {
         "itemId": "e_is_012",
@@ -1245,15 +1271,17 @@
         "answer": "vind",
         "label": "Maskulinum",
         "color": "blue",
-        "note": "Plural: vindar. Vanlig ändelse -ur i isländsk maskulinum nominativ."
+        "note": "Plural: vindar. Vanlig ändelse -ur i isländsk maskulinum nominativ.",
+        "pronunciation": "[ˈvɪntʏr] · VIN-tyr"
       },
       {
         "itemId": "e_is_013",
-        "prompt": "regn",
+        "prompt": "rigning",
         "answer": "regn",
-        "label": "Neutrum",
-        "color": "sage",
-        "note": "Samma stavning som på svenska!"
+        "label": "Femininum",
+        "color": "terracotta",
+        "note": "Vanligaste vardagsordet för regn på isländska (regn finns också, främst i sammansättningar eller poetiskt). Plural: rigningar.",
+        "pronunciation": "[ˈrɪknɪŋk] · RIK-ningk"
       },
       {
         "itemId": "e_is_014",
@@ -1261,7 +1289,8 @@
         "answer": "berg, fjäll",
         "label": "Neutrum",
         "color": "sage",
-        "note": "Plural: fjöll (u-omljud ändrar a till ö!)."
+        "note": "Plural: fjöll (u-omljud ändrar a till ö!).",
+        "pronunciation": "[ˈfjatl̥] · FJATL"
       },
       {
         "itemId": "e_is_015",
@@ -1269,7 +1298,8 @@
         "answer": "glaciär",
         "label": "Maskulinum",
         "color": "blue",
-        "note": "Plural: jöklar. Besläktat med engelskans icicle ('isjökul')."
+        "note": "Plural: jöklar. Besläktat med engelskans icicle ('isjökul'). Dubbel-l uttalas som tl.",
+        "pronunciation": "[ˈjœːkʏtl̥] · JÖ-kytl"
       }
     ]
   },
@@ -1423,7 +1453,7 @@
         "itemId": "e_ke_006",
         "prompt": "Hg",
         "answer": "Kvicksilver (atomnummer 80)",
-        "label": "Övergångsmetall",
+        "label": "Grundämne",
         "color": "stone",
         "note": "Från grekiskans hydrárgyros ('vattensilver') via latiniseringen hydrargyrum."
       },
@@ -1431,7 +1461,7 @@
         "itemId": "e_ke_007",
         "prompt": "Pb",
         "answer": "Bly (atomnummer 82)",
-        "label": "Metall",
+        "label": "Grundämne",
         "color": "stone",
         "note": "Från latinets plumbum – samma rot som engelskans plumber."
       },
@@ -1439,7 +1469,7 @@
         "itemId": "e_ke_008",
         "prompt": "Sn",
         "answer": "Tenn (atomnummer 50)",
-        "label": "Metall",
+        "label": "Grundämne",
         "color": "blue",
         "note": "Från latinets stannum."
       },
@@ -1447,7 +1477,7 @@
         "itemId": "e_ke_009",
         "prompt": "Cu",
         "answer": "Koppar (atomnummer 29)",
-        "label": "Övergångsmetall",
+        "label": "Grundämne",
         "color": "terracotta",
         "note": "Från latinets cuprum (ursprungligen aes Cyprium – 'metall från Cypern')."
       },
@@ -1455,7 +1485,7 @@
         "itemId": "e_ke_010",
         "prompt": "K",
         "answer": "Kalium (atomnummer 19)",
-        "label": "Alkalimetall",
+        "label": "Grundämne",
         "color": "purple",
         "note": "Från arabiskans al-qaly ('växtaska'). På engelska: potassium."
       }
@@ -1487,7 +1517,7 @@
         "itemId": "e_ke_011",
         "prompt": "H",
         "answer": "Väte (atomnummer 1)",
-        "label": "Icke-metall",
+        "label": "Grundämne",
         "color": "blue",
         "note": "Hydrogenium betyder 'vattenbildare' på grekiska."
       },
@@ -1495,7 +1525,7 @@
         "itemId": "e_ke_012",
         "prompt": "He",
         "answer": "Helium (atomnummer 2)",
-        "label": "Ädelgas",
+        "label": "Grundämne",
         "color": "ochre",
         "note": "Döpt efter solguden Helios – det upptäcktes i solens spektrum innan det hittades på jorden."
       },
@@ -1503,7 +1533,7 @@
         "itemId": "e_ke_013",
         "prompt": "C",
         "answer": "Kol (atomnummer 6)",
-        "label": "Icke-metall",
+        "label": "Grundämne",
         "color": "stone",
         "note": "Från latinets carbo ('träkol')."
       },
@@ -1511,7 +1541,7 @@
         "itemId": "e_ke_014",
         "prompt": "N",
         "answer": "Kväve (atomnummer 7)",
-        "label": "Icke-metall",
+        "label": "Grundämne",
         "color": "sage",
         "note": "Latinets nitrogenium betyder 'salpeterbildare'. Det svenska ordet hänger ihop med 'kväva'."
       },
@@ -1519,7 +1549,7 @@
         "itemId": "e_ke_015",
         "prompt": "O",
         "answer": "Syre (atomnummer 8)",
-        "label": "Icke-metall",
+        "label": "Grundämne",
         "color": "teal",
         "note": "Oxygenium betyder 'syrabildare' – Lavoisier trodde felaktigt att alla syror krävde syre."
       }
@@ -1538,51 +1568,51 @@
     "startDate": "",
     "endDate": "",
     "yearly": false,
-    "title": "5 historiska milstolpar och årtal",
+    "title": "5 historiska milstolpar – vilket år?",
     "ttsLang": "",
     "teaserItems": [
-      "1450-talet",
-      "1789",
-      "1969"
+      "Boktryckarkonsten",
+      "Franska revolutionen",
+      "Månlandningen"
     ],
     "items": [
       {
         "itemId": "e_hi_001",
-        "prompt": "1450-talet",
-        "answer": "Boktryckarkonsten slår igenom i Europa",
-        "label": "Renässans",
+        "prompt": "Boktryckarkonsten slår igenom i Europa",
+        "answer": "1450-talet",
+        "label": "Årtal",
         "color": "ochre",
         "note": "Johannes Gutenbergs 42-radiga bibel trycktes i Mainz omkring 1455."
       },
       {
         "itemId": "e_hi_002",
-        "prompt": "1789",
-        "answer": "Franska revolutionen inleds",
-        "label": "1700-tal",
+        "prompt": "Franska revolutionen inleds",
+        "answer": "1789",
+        "label": "Årtal",
         "color": "terracotta",
         "note": "Bastiljen stormades den 14 juli 1789."
       },
       {
         "itemId": "e_hi_003",
-        "prompt": "1903",
-        "answer": "Första kontrollerade motordrivna flygningen",
-        "label": "1900-tal",
+        "prompt": "Första kontrollerade motordrivna flygningen",
+        "answer": "1903",
+        "label": "Årtal",
         "color": "blue",
         "note": "Bröderna Orville och Wilbur Wright vid Kitty Hawk i North Carolina."
       },
       {
         "itemId": "e_hi_004",
-        "prompt": "1928",
-        "answer": "Penicillinet upptäcks",
-        "label": "Medicin",
+        "prompt": "Penicillinet upptäcks",
+        "answer": "1928",
+        "label": "Årtal",
         "color": "sage",
         "note": "Alexander Fleming lade märke till mögelsvamp som stoppade bakterietillväxt i en petriskål."
       },
       {
         "itemId": "e_hi_005",
-        "prompt": "1969",
-        "answer": "Första människan på månen",
-        "label": "Rymden",
+        "prompt": "Första människan på månen",
+        "answer": "1969",
+        "label": "Årtal",
         "color": "stone",
         "note": "Apollo 11 landade den 20 juli 1969 med Neil Armstrong och Buzz Aldrin."
       }
@@ -1602,7 +1632,7 @@
     "startDate": "",
     "endDate": "",
     "yearly": false,
-    "title": "5 italienska musiktermer",
+    "title": "5 italienska musiktermer – vad betyder de?",
     "ttsLang": "",
     "teaserItems": [
       "Allegro",
@@ -1614,7 +1644,7 @@
         "itemId": "e_mu_001",
         "prompt": "Allegro",
         "answer": "Livligt och snabbt",
-        "label": "Tempo",
+        "label": "Musikterm",
         "color": "ochre",
         "note": "Betyder bokstavligen 'glad' eller 'munter' på italienska."
       },
@@ -1622,7 +1652,7 @@
         "itemId": "e_mu_002",
         "prompt": "Adagio",
         "answer": "Långsamt och lugnt",
-        "label": "Tempo",
+        "label": "Musikterm",
         "color": "blue",
         "note": "Från uttrycket ad agio – 'med behag, i lugn och ro'."
       },
@@ -1630,7 +1660,7 @@
         "itemId": "e_mu_003",
         "prompt": "Forte (f)",
         "answer": "Starkt, kraftigt",
-        "label": "Dynamik",
+        "label": "Musikterm",
         "color": "terracotta",
         "note": "ff (fortissimo) betyder mycket starkt."
       },
@@ -1638,7 +1668,7 @@
         "itemId": "e_mu_004",
         "prompt": "Piano (p)",
         "answer": "Svagt, mjukt",
-        "label": "Dynamik",
+        "label": "Musikterm",
         "color": "sage",
         "note": "Instrumentet piano hette ursprungligen pianoforte – eftersom det kunde spela både svagt och starkt!"
       },
@@ -1646,7 +1676,7 @@
         "itemId": "e_mu_005",
         "prompt": "Crescendo",
         "answer": "Ökande i styrka",
-        "label": "Dynamik",
+        "label": "Musikterm",
         "color": "purple",
         "note": "Bokstavligen 'växande'. Motsatsen är decrescendo eller diminuendo."
       }
@@ -1665,7 +1695,7 @@
     "startDate": "",
     "endDate": "",
     "yearly": false,
-    "title": "5 botaniska överraskningar i köket",
+    "title": "5 köksfrukter: bär, stenfrukt eller skenfrukt?",
     "ttsLang": "",
     "teaserItems": [
       "Jordgubbe",
@@ -1677,7 +1707,7 @@
         "itemId": "e_bi_001",
         "prompt": "Jordgubbe",
         "answer": "Skenfrukt (inte ett bär)",
-        "label": "Frukt",
+        "label": "Frukttyp",
         "color": "terracotta",
         "note": "Det röda köttet är en svälld blombotten; de små prickarna utanpå är små nötter (egentliga frukter)."
       },
@@ -1685,7 +1715,7 @@
         "itemId": "e_bi_002",
         "prompt": "Banan",
         "answer": "Bär",
-        "label": "Bär",
+        "label": "Frukttyp",
         "color": "ochre",
         "note": "Bildas ur ett enda fruktämne med fröna inbäddade i köttet (odlade bananer har bara små sterila rester)."
       },
@@ -1693,7 +1723,7 @@
         "itemId": "e_bi_003",
         "prompt": "Tomat",
         "answer": "Bär",
-        "label": "Bär",
+        "label": "Frukttyp",
         "color": "sage",
         "note": "Precis som paprika, chili och aubergine – alla tillhör potatisväxterna."
       },
@@ -1701,7 +1731,7 @@
         "itemId": "e_bi_004",
         "prompt": "Gurka",
         "answer": "Bär (gurkbär)",
-        "label": "Bär",
+        "label": "Frukttyp",
         "color": "teal",
         "note": "Samma sak gäller pumpa, squash och vattenmelon."
       },
@@ -1709,7 +1739,7 @@
         "itemId": "e_bi_005",
         "prompt": "Hallon",
         "answer": "Sammansatt stenfrukt",
-        "label": "Stenfrukt",
+        "label": "Frukttyp",
         "color": "purple",
         "note": "Varje liten kula är en egen pytteliten stenfrukt med en kärna inuti – nära släkt med körsbär och plommon."
       }

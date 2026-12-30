@@ -19,6 +19,13 @@
     pubquiz: { code: "pq", label: "Pubquiz",   group: "quiz", isPubquiz: true }
   };
 
+  const TYPE_DEFS = [
+    { key: "textcard", label: "Textkort" },
+    { key: "exercise", label: "Övningar" },
+    { key: "quiz",     label: "Quiz" },
+    { key: "post",     label: "Bildinlägg" }
+  ];
+
   const SWEDISH_MONTHS = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
 
   const BEER_SVG = `
@@ -51,10 +58,10 @@
   const state = {
     allPosts: [],
     activePosts: [],
-    filterMode: "all",       // "all" | "include" | "exclude"
-    selectedSubjects: new Set(),
-    excludedSubjects: new Set(),
-    selectedTag: "",
+    selectedTypes: new Set(),       // Tomt = alla typer (ELLER inom typer)
+    subjectFilterMode: "all",       // "all" | "subset"
+    subjectSelection: new Set(),    // Används när subjectFilterMode === "subset" (ELLER inom ämnen)
+    selectedTag: "",                // Klickbar #tagg från kort (OCH)
     view: "feed",
     userState: loadUserState(),
     sessionQueue: [],
@@ -68,11 +75,13 @@
 
   const $ = (id) => document.getElementById(id);
   const feedEl = $("feed");
-  const subjectBarWrapEl = $("subjectBarWrap");
-  const subjectBarEl = $("subjectFilterBar");
   const filterPanelToggleBtnEl = $("filterPanelToggleBtn");
+  const filterRatioBadgeEl = $("filterRatioBadge");
   const filterActiveDotEl = $("filterActiveDot");
   const filterPanelEl = $("filterPanel");
+  const filterTypeListEl = $("filterTypeList");
+  const clearTypesBtnEl = $("clearTypesBtn");
+  const filterPanelSubjectCountEl = $("filterPanelSubjectCount");
   const filterCheckboxListEl = $("filterCheckboxList");
   const activeFilterStripEl = $("activeFilterStrip");
   const feedNoticeEl = $("feedNotice");
@@ -256,6 +265,11 @@
     };
   }
 
+  function getTypeLabel(key) {
+    const found = TYPE_DEFS.find((t) => t.key === key);
+    return found ? found.label : key;
+  }
+
   function renderSubjectSymbol(meta) {
     if (meta.isPubquiz) return BEER_SVG;
     if (meta.flag) return `<span class="el-flag" aria-hidden="true">${meta.flag}</span>`;
@@ -345,7 +359,7 @@
   }
 
   /* ==========================================
-     Filterlogik (Alla + inkludera + dölja + tagg)
+     Filterlogik (Två nivåer: Typer OCH Ämnen OCH #tagg)
      ========================================== */
   function getAvailableSubjects() {
     const present = new Set();
@@ -357,14 +371,23 @@
     return [...ordered, ...extras];
   }
 
-  function isSubjectCheckedInPanel(key) {
-    if (state.filterMode === "all") return true;
-    if (state.filterMode === "include") return state.selectedSubjects.has(key);
-    return !state.excludedSubjects.has(key);
+  function getAvailableTypes() {
+    const present = new Set(state.activePosts.map((p) => getPostType(p)));
+    return TYPE_DEFS.filter((t) => present.has(t.key));
   }
 
-  function renderFilterDot() {
-    filterActiveDotEl.classList.toggle("hidden", state.filterMode === "all");
+  function isSubjectActive(key) {
+    if (state.subjectFilterMode === "all") return true;
+    return state.subjectSelection.has(key);
+  }
+
+  function getSubjectCounts() {
+    const available = getAvailableSubjects();
+    const total = available.length;
+    const selectedCount = state.subjectFilterMode === "all"
+      ? total
+      : available.filter((k) => state.subjectSelection.has(k)).length;
+    return { available, selectedCount, total };
   }
 
   function closeFilterPanel() {
@@ -379,11 +402,59 @@
     if (willOpen) renderFilterPanel();
   }
 
+  function renderFilterButtonState() {
+    const { selectedCount, total } = getSubjectCounts();
+    const isSubSubset = state.subjectFilterMode === "subset" && selectedCount < total;
+    const hasTypeOrTag = state.selectedTypes.size > 0 || Boolean(state.selectedTag);
+    const hasAny = isSubSubset || hasTypeOrTag;
+
+    filterPanelToggleBtnEl.classList.toggle("has-filter", hasAny);
+
+    if (isSubSubset) {
+      filterRatioBadgeEl.textContent = `${selectedCount}/${total}`;
+      filterRatioBadgeEl.classList.remove("hidden");
+    } else {
+      filterRatioBadgeEl.textContent = "";
+      filterRatioBadgeEl.classList.add("hidden");
+    }
+
+    filterActiveDotEl.classList.toggle("hidden", !hasTypeOrTag);
+  }
+
   function renderFilterPanel() {
-    const available = getAvailableSubjects();
+    // Nivå 1: Inläggstyper (visas som taggknappar)
+    const availableTypes = getAvailableTypes();
+    filterTypeListEl.innerHTML = availableTypes.map((t) => {
+      const active = state.selectedTypes.has(t.key);
+      return `
+        <button
+          type="button"
+          class="type-chip ${active ? "is-active" : ""}"
+          data-filter-type="${escapeHtml(t.key)}"
+          aria-pressed="${active}"
+        >${escapeHtml(t.label)}</button>
+      `;
+    }).join("");
+
+    clearTypesBtnEl.classList.toggle("hidden", state.selectedTypes.size === 0);
+
+    filterTypeListEl.querySelectorAll("[data-filter-type]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.filterType;
+        if (state.selectedTypes.has(key)) state.selectedTypes.delete(key);
+        else state.selectedTypes.add(key);
+        syncFilterUI();
+        buildQueueAndRender();
+      });
+    });
+
+    // Nivå 2: Ämnen inkl. Pubquiz (kryssrutor)
+    const { available, selectedCount, total } = getSubjectCounts();
+    filterPanelSubjectCountEl.textContent = `(${selectedCount}/${total})`;
+
     filterCheckboxListEl.innerHTML = available.map((key) => {
       const meta = getSubjectMeta(key);
-      const checked = isSubjectCheckedInPanel(key);
+      const checked = isSubjectActive(key);
       const symHtml = meta.isPubquiz
         ? BEER_SVG
         : meta.flag
@@ -400,30 +471,26 @@
 
     filterCheckboxListEl.querySelectorAll("[data-panel-subject]").forEach((cb) => {
       cb.addEventListener("change", () => {
-        handlePanelCheckboxChange(cb.dataset.panelSubject, cb.checked, available);
+        handlePanelCheckboxChange(cb.dataset.panelSubject, cb.checked);
       });
     });
   }
 
-  function handlePanelCheckboxChange(key, isChecked, available) {
-    if (state.filterMode === "all") {
+  function handlePanelCheckboxChange(key, isChecked) {
+    const available = getAvailableSubjects();
+
+    if (state.subjectFilterMode === "all") {
       if (!isChecked) {
-        state.filterMode = "exclude";
-        state.excludedSubjects = new Set([key]);
-        state.selectedSubjects.clear();
-      }
-    } else if (state.filterMode === "exclude") {
-      if (isChecked) state.excludedSubjects.delete(key);
-      else state.excludedSubjects.add(key);
-      if (state.excludedSubjects.size === 0) {
-        state.filterMode = "all";
+        state.subjectFilterMode = "subset";
+        state.subjectSelection = new Set(available.filter((k) => k !== key));
       }
     } else {
-      if (isChecked) state.selectedSubjects.add(key);
-      else state.selectedSubjects.delete(key);
-      if (available.length > 0 && available.every((k) => state.selectedSubjects.has(k))) {
-        state.filterMode = "all";
-        state.selectedSubjects.clear();
+      if (isChecked) state.subjectSelection.add(key);
+      else state.subjectSelection.delete(key);
+
+      if (available.length > 0 && available.every((k) => state.subjectSelection.has(k))) {
+        state.subjectFilterMode = "all";
+        state.subjectSelection.clear();
       }
     }
 
@@ -431,104 +498,46 @@
     buildQueueAndRender();
   }
 
-  function renderSubjectBar() {
-    const available = getAvailableSubjects();
-    const isAll = state.filterMode === "all";
-
-    const allTileHtml = `
-      <button
-        type="button"
-        class="el-tile is-compact ${isAll ? "is-selected" : ""}"
-        data-group="all"
-        data-filter-all="true"
-        aria-pressed="${isAll}"
-        title="Visa alla ämnen"
-      >
-        <span class="el-sym">◈</span>
-        <span class="el-label">Alla</span>
-      </button>
-    `;
-
-    const subjectTilesHtml = available.map((key) => {
-      const meta = getSubjectMeta(key);
-      const isSelected = state.filterMode === "include" && state.selectedSubjects.has(key);
-      const isExcluded = state.filterMode === "exclude" && state.excludedSubjects.has(key);
-      const stateClass = isSelected ? "is-selected" : isExcluded ? "is-excluded" : "";
-      const titleText = isExcluded
-        ? `${meta.label} (dold) – tryck för att visa bara ${meta.label}`
-        : `Filtrera på ${meta.label}`;
-      return `
-        <button
-          type="button"
-          class="el-tile is-compact ${stateClass}"
-          data-group="${escapeHtml(meta.group)}"
-          data-filter-subject="${escapeHtml(key)}"
-          aria-pressed="${isSelected}"
-          title="${escapeHtml(titleText)}"
-        >
-          <span class="el-sym">${renderSubjectSymbol(meta)}</span>
-          <span class="el-label">${escapeHtml(meta.label)}</span>
-        </button>
-      `;
-    }).join("");
-
-    subjectBarEl.innerHTML = allTileHtml + subjectTilesHtml;
-
-    const allBtn = subjectBarEl.querySelector("[data-filter-all]");
-    if (allBtn) {
-      allBtn.addEventListener("click", () => {
-        if (state.view !== "feed") switchView("feed");
-        state.filterMode = "all";
-        state.selectedSubjects.clear();
-        state.excludedSubjects.clear();
-        syncFilterUI();
-        buildQueueAndRender();
-      });
-    }
-
-    subjectBarEl.querySelectorAll("[data-filter-subject]").forEach((btn) => {
-      btn.addEventListener("click", () => toggleSubjectFilter(btn.dataset.filterSubject, false));
-    });
-  }
-
-  function syncFilterUI() {
-    renderSubjectBar();
-    renderFilterDot();
-    if (!filterPanelEl.classList.contains("hidden")) {
-      renderFilterPanel();
-    }
-    renderActiveFilterStrip();
-  }
-
-  function toggleSubjectFilter(key, fromCard) {
+  function toggleSubjectFromCard(key) {
     if (state.view !== "feed") switchView("feed");
     const available = getAvailableSubjects();
 
-    if (state.filterMode === "all" || state.filterMode === "exclude") {
-      state.filterMode = "include";
-      state.excludedSubjects.clear();
-      state.selectedSubjects = new Set([key]);
-      if (fromCard) showToast(`Filter: ${getSubjectMeta(key).label}`);
+    if (state.subjectFilterMode === "all") {
+      state.subjectFilterMode = "subset";
+      state.subjectSelection = new Set([key]);
+      showToast(`Visar bara ${getSubjectMeta(key).label}`);
+    } else if (state.subjectSelection.size === 1 && state.subjectSelection.has(key)) {
+      state.subjectFilterMode = "all";
+      state.subjectSelection.clear();
+      showToast("Visar alla ämnen");
+    } else if (state.subjectSelection.has(key)) {
+      state.subjectSelection.delete(key);
+      showToast(`Tog bort ${getSubjectMeta(key).label}`);
     } else {
-      if (state.selectedSubjects.has(key)) {
-        state.selectedSubjects.delete(key);
-        if (state.selectedSubjects.size === 0) {
-          state.filterMode = "all";
-        }
-        if (fromCard) showToast(`Tog bort filter: ${getSubjectMeta(key).label}`);
-      } else {
-        state.selectedSubjects.add(key);
-        if (available.length > 0 && available.every((k) => state.selectedSubjects.has(k))) {
-          state.filterMode = "all";
-          state.selectedSubjects.clear();
-        }
-        if (fromCard) showToast(`Filter: ${getSubjectMeta(key).label}`);
+      state.subjectSelection.add(key);
+      if (available.length > 0 && available.every((k) => state.subjectSelection.has(k))) {
+        state.subjectFilterMode = "all";
+        state.subjectSelection.clear();
       }
+      showToast(`Lade till ${getSubjectMeta(key).label}`);
     }
 
     syncFilterUI();
     buildQueueAndRender();
-    if (fromCard) window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function removeSubjectFromStrip(key) {
+    const available = getAvailableSubjects();
+    if (state.subjectFilterMode === "all") {
+      state.subjectFilterMode = "subset";
+      state.subjectSelection = new Set(available.filter((k) => k !== key));
+    } else {
+      state.subjectSelection.delete(key);
+    }
+    showToast(`Tog bort ${getSubjectMeta(key).label}`);
+    syncFilterUI();
+    buildQueueAndRender();
   }
 
   function toggleTagFilter(tag) {
@@ -541,65 +550,113 @@
       state.selectedTag = norm;
       showToast(`Filtrerar på #${norm}`);
     }
-    renderActiveFilterStrip();
+    syncFilterUI();
     buildQueueAndRender();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function clearAllFilters() {
-    state.filterMode = "all";
-    state.selectedSubjects.clear();
-    state.excludedSubjects.clear();
+    state.selectedTypes.clear();
+    state.subjectFilterMode = "all";
+    state.subjectSelection.clear();
     state.selectedTag = "";
     syncFilterUI();
     buildQueueAndRender();
   }
 
   function renderActiveFilterStrip() {
-    const hasSubjectFilter = state.filterMode !== "all";
+    const { available, selectedCount, total } = getSubjectCounts();
+    const isSubSubset = state.subjectFilterMode === "subset" && selectedCount < total;
+    const hasTypes = state.selectedTypes.size > 0;
     const hasTag = Boolean(state.selectedTag);
-    if (!hasSubjectFilter && !hasTag) {
+
+    if (!isSubSubset && !hasTypes && !hasTag) {
       activeFilterStripEl.classList.add("hidden");
       activeFilterStripEl.innerHTML = "";
       return;
     }
 
-    const parts = [];
-    if (state.filterMode === "include") {
-      if (state.selectedSubjects.size === 0) {
-        parts.push(`<span><strong>Ämnen:</strong> Inga valda</span>`);
+    const items = [];
+
+    if (hasTypes) {
+      state.selectedTypes.forEach((tKey) => {
+        items.push(
+          `<button type="button" class="filter-type-pill" data-remove-type="${escapeHtml(tKey)}" title="Ta bort ${escapeHtml(getTypeLabel(tKey))}">${escapeHtml(getTypeLabel(tKey))} ×</button>`
+        );
+      });
+    }
+
+    if (isSubSubset) {
+      if (selectedCount === 0) {
+        items.push(`<span class="muted" style="font-size:0.8rem;">Inga ämnen valda</span>`);
       } else {
-        const names = [...state.selectedSubjects].map((k) => getSubjectMeta(k).label).join(" · ");
-        parts.push(`<span><strong>Visar:</strong> ${escapeHtml(names)}</span>`);
+        available
+          .filter((k) => state.subjectSelection.has(k))
+          .forEach((k) => {
+            const meta = getSubjectMeta(k);
+            items.push(`
+              <button
+                type="button"
+                class="el-tile is-mini"
+                data-group="${escapeHtml(meta.group)}"
+                data-remove-subject="${escapeHtml(k)}"
+                title="Ta bort ${escapeHtml(meta.label)} från filtret"
+              >
+                <span class="el-sym">${renderSubjectSymbol(meta)}</span>
+                <span class="el-label">${escapeHtml(meta.label)}</span>
+              </button>
+            `);
+          });
       }
-    } else if (state.filterMode === "exclude") {
-      const names = [...state.excludedSubjects].map((k) => getSubjectMeta(k).label).join(" · ");
-      parts.push(`<span><strong>Döljer:</strong> ${escapeHtml(names)}</span>`);
     }
 
     if (hasTag) {
-      parts.push(
+      items.push(
         `<button type="button" class="filter-tag-pill" id="removeTagFilterBtn">#${escapeHtml(state.selectedTag)} ×</button>`
       );
     }
-    parts.push(`<button type="button" class="clear-filters-btn" id="clearAllFiltersBtn">Rensa</button>`);
 
-    activeFilterStripEl.innerHTML = parts.join("");
+    activeFilterStripEl.innerHTML = `
+      <div class="active-strip-items">${items.join("")}</div>
+      <button type="button" class="clear-filters-btn" id="clearAllFiltersBtn">Rensa</button>
+    `;
     activeFilterStripEl.classList.remove("hidden");
+
+    activeFilterStripEl.querySelectorAll("[data-remove-type]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedTypes.delete(btn.dataset.removeType);
+        syncFilterUI();
+        buildQueueAndRender();
+      });
+    });
+
+    activeFilterStripEl.querySelectorAll("[data-remove-subject]").forEach((btn) => {
+      btn.addEventListener("click", () => removeSubjectFromStrip(btn.dataset.removeSubject));
+    });
 
     const rmTag = $("removeTagFilterBtn");
     if (rmTag) rmTag.addEventListener("click", () => toggleTagFilter(state.selectedTag));
     $("clearAllFiltersBtn").addEventListener("click", clearAllFilters);
   }
 
+  function syncFilterUI() {
+    renderFilterButtonState();
+    if (!filterPanelEl.classList.contains("hidden")) {
+      renderFilterPanel();
+    }
+    renderActiveFilterStrip();
+  }
+
   function getFilteredPosts() {
     return state.activePosts.filter((post) => {
-      const postSubs = getPostSubjects(post);
-      if (state.filterMode === "include") {
-        if (state.selectedSubjects.size === 0) return false;
-        if (!postSubs.some((s) => state.selectedSubjects.has(s))) return false;
-      } else if (state.filterMode === "exclude") {
-        if (postSubs.length > 0 && postSubs.every((s) => state.excludedSubjects.has(s))) return false;
+      if (state.selectedTypes.size > 0) {
+        if (!state.selectedTypes.has(getPostType(post))) return false;
+      }
+
+      if (state.subjectFilterMode === "subset") {
+        if (state.subjectSelection.size === 0) return false;
+        const postSubs = getPostSubjects(post);
+        if (!postSubs.some((s) => state.subjectSelection.has(s))) return false;
       }
 
       if (state.selectedTag) {
@@ -658,7 +715,7 @@
         </div>
       `;
     }
-    const selected = state.filterMode === "include" && state.selectedSubjects.has(meta.key);
+    const selected = state.subjectFilterMode === "subset" && state.subjectSelection.has(meta.key);
     return `
       <button
         type="button"
@@ -727,7 +784,7 @@
     root.querySelectorAll("[data-card-subject]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        toggleSubjectFilter(btn.dataset.cardSubject, true);
+        toggleSubjectFromCard(btn.dataset.cardSubject);
       });
     });
     root.querySelectorAll("[data-card-tag]").forEach((btn) => {
@@ -858,7 +915,7 @@
   }
 
   /* ==========================================
-     5-stegs-övning (spoilerfri före sammanställning)
+     5-stegs-övning (spoilerfri före sammanställning + uttal)
      ========================================== */
   function renderExerciseCard(article, post, options) {
     const items = (Array.isArray(post.items) ? post.items : []).slice(0, 5);
@@ -905,10 +962,12 @@
       const item = items[index];
       const prompt = item.prompt || item.word || "";
       const answer = item.answer || item.translation || "";
+      const pronunciation = item.pronunciation || "";
       const color = getItemColor(item);
       const label = getItemLabel(item);
       const saved = isSaved(item.itemId);
       const isLast = index === items.length - 1;
+      const isLongPrompt = prompt.length > 18;
       let revealed = false;
 
       article.innerHTML = `
@@ -922,7 +981,7 @@
           </div>
 
           <div class="exercise-prompt-row">
-            <h3 class="exercise-prompt">${escapeHtml(prompt)}</h3>
+            <h3 class="exercise-prompt ${isLongPrompt ? "is-long" : ""}">${escapeHtml(prompt)}</h3>
             ${ttsCode ? `<button class="audio-btn" type="button" aria-label="Lyssna">🔊</button>` : ""}
           </div>
 
@@ -930,6 +989,7 @@
             <div class="answer-inner">
               <div class="answer-box">
                 <p class="answer-text">${escapeHtml(answer)}</p>
+                ${pronunciation ? `<p class="answer-pron">${escapeHtml(pronunciation)}</p>` : ""}
                 ${item.note ? `<p class="answer-note">${escapeHtml(item.note)}</p>` : ""}
               </div>
             </div>
@@ -981,6 +1041,7 @@
             ${items.map((item) => {
               const prompt = item.prompt || item.word || "";
               const answer = item.answer || item.translation || "";
+              const pronunciation = item.pronunciation || "";
               const color = getItemColor(item);
               const saved = isSaved(item.itemId);
               return `
@@ -988,6 +1049,7 @@
                   <div>
                     <div class="summary-prompt">${escapeHtml(prompt)}</div>
                     <div class="summary-answer">${escapeHtml(answer)}</div>
+                    ${pronunciation ? `<div class="summary-pron">${escapeHtml(pronunciation)}</div>` : ""}
                   </div>
                   <div class="summary-item-actions">
                     ${ttsCode ? `<button class="audio-btn small" type="button" data-speak="${escapeHtml(prompt)}" aria-label="Lyssna">🔊</button>` : ""}
@@ -1032,15 +1094,19 @@
 
     const pool = getFilteredPosts();
     if (pool.length === 0) {
-      const emptyMsg = state.filterMode === "include" && state.selectedSubjects.size === 0
+      const noSubjects = state.subjectFilterMode === "subset" && state.subjectSelection.size === 0;
+      const emptyMsg = noSubjects
         ? "Inga ämnen valda just nu."
-        : "Inga inlägg matchar filtret just nu.";
+        : "Inga inlägg matchar din filterkombination just nu.";
       feedEl.innerHTML = `
         <div class="empty-state">
           <p><strong>${emptyMsg}</strong></p>
-          <p>Tryck på <em>Alla</em> eller ändra ditt urval för att se fler korn.</p>
+          <p>Ändra urvalet i <em>Filter</em> eller nollställ för att se fler korn.</p>
+          <button type="button" class="secondary-btn" id="emptyResetBtn" style="margin-top:0.5rem;">Rensa alla filter</button>
         </div>
       `;
+      const rb = $("emptyResetBtn");
+      if (rb) rb.addEventListener("click", clearAllFilters);
       return;
     }
 
@@ -1175,6 +1241,7 @@
         const { item, meta, ttsCode } = entry;
         const prompt = item.prompt || item.word || "";
         const answer = item.answer || item.translation || "";
+        const pronunciation = item.pronunciation || "";
         const color = getItemColor(item);
         const label = getItemLabel(item);
         const prefix = meta.flag ? meta.flag : meta.code;
@@ -1195,7 +1262,8 @@
           </div>
           <div style="font-size:1.15rem;font-weight:700;">${escapeHtml(prompt)}</div>
           <div style="font-size:0.95rem;color:#2f3532;">${escapeHtml(answer)}</div>
-          ${item.note ? `<div class="muted" style="margin-top:0.25rem;font-size:0.84rem;">${escapeHtml(item.note)}</div>` : ""}
+          ${pronunciation ? `<div class="summary-pron" style="margin-top:0.2rem;">${escapeHtml(pronunciation)}</div>` : ""}
+          ${item.note ? `<div class="muted" style="margin-top:0.28rem;font-size:0.84rem;">${escapeHtml(item.note)}</div>` : ""}
         `;
 
         const audioBtn = card.querySelector(".audio-btn");
@@ -1226,7 +1294,7 @@
     const isSaved = viewName === "saved";
     feedViewEl.classList.toggle("hidden", isSaved);
     savedViewEl.classList.toggle("hidden", !isSaved);
-    subjectBarWrapEl.classList.toggle("hidden", isSaved);
+    filterPanelToggleBtnEl.classList.toggle("hidden", isSaved);
     $("savedToggleBtn").setAttribute("aria-pressed", String(isSaved));
     if (isSaved) {
       closeFilterPanel();
@@ -1253,18 +1321,22 @@
       toggleFilterPanel();
     });
 
+    clearTypesBtnEl.addEventListener("click", () => {
+      state.selectedTypes.clear();
+      syncFilterUI();
+      buildQueueAndRender();
+    });
+
     $("checkAllSubjectsBtn").addEventListener("click", () => {
-      state.filterMode = "all";
-      state.selectedSubjects.clear();
-      state.excludedSubjects.clear();
+      state.subjectFilterMode = "all";
+      state.subjectSelection.clear();
       syncFilterUI();
       buildQueueAndRender();
     });
 
     $("uncheckAllSubjectsBtn").addEventListener("click", () => {
-      state.filterMode = "include";
-      state.selectedSubjects.clear();
-      state.excludedSubjects.clear();
+      state.subjectFilterMode = "subset";
+      state.subjectSelection.clear();
       syncFilterUI();
       buildQueueAndRender();
     });
