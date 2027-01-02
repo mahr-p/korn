@@ -1,0 +1,14 @@
+[
+  {"id":"ry","code":"Ry","flag":"🇷🇺","label":"Ryska","group":"lang","tts":"ru-RU"},
+  {"id":"is","code":"Is","flag":"🇮🇸","label":"Isländska","group":"lang","tts":"is-IS"},
+  {"id":"ty","code":"Ty","flag":"🇩🇪","label":"Tyska","group":"lang","tts":"de-DE"},
+  {"id":"ke","code":"Ke","label":"Kemi","group":"sci"},
+  {"id":"fy","code":"Fy","label":"Fysik","group":"sci"},
+  {"id":"bi","code":"Bi","label":"Biologi","group":"sci"},
+  {"id":"ma","code":"Ma","label":"Matematik","group":"sci"},
+  {"id":"te","code":"Te","label":"Teknik","group":"sci"},
+  {"id":"hi","code":"Hi","label":"Historia","group":"hum"},
+  {"id":"mu","code":"Mu","label":"Musik","group":"hum"},
+  {"id":"yr","code":"Yr","label":"Yrkeskunskap","group":"trade"},
+  {"id":"pubquiz","code":"pq","label":"Pubquiz","group":"quiz","isPubquiz":true}
+]

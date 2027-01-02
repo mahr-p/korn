@@ -10,7 +10,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23526b50'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23f9f7f2'%3E%E2%97%88%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -61,6 +61,8 @@
     </section>
   </header>
 
+  <div id="offlineNotice" class="offline-notice hidden" role="status"></div>
+
   <!-- Huvudflöde -->
   <main id="feedView" class="container">
     <div id="activeFilterStrip" class="active-filter-strip hidden" aria-live="polite"></div>
@@ -89,11 +91,13 @@
       <h2>Guldkorn</h2>
       <button id="backToFeedBtn" class="ghost-btn" type="button">← Till flödet</button>
     </div>
+    <div id="savedFilterStrip" class="active-filter-strip hidden" aria-live="polite"></div>
     <div id="savedList" class="feed"></div>
   </main>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=4" defer></script>
+  <script src="korn-data.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>

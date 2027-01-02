@@ -291,6 +291,7 @@
     .textcard-preview.theme-hum           { background: linear-gradient(140deg, #355269, #1f3344); }
     .textcard-preview.theme-sci           { background: linear-gradient(140deg, #526b50, #314230); }
     .textcard-preview.theme-quiz          { background: linear-gradient(140deg, #8c6227, #593b14); }
+    .textcard-preview.theme-trade { background:linear-gradient(140deg,#895b3e,#563a29); }
     .textcard-preview.theme-pie           { background: linear-gradient(140deg, #6b5b45, #3f3426); }
 
     .textcard-preview-deco {
@@ -386,6 +387,17 @@
 
     .post-row-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
     .empty-list { text-align: center; padding: 1.4rem; color: var(--muted); font-size: 0.9rem; }
+    .sub-btn[data-group="trade"] { background:#f3e5d7; border-color:#c9a98c; color:#744b31; }
+    .sub-btn[data-group="trade"].is-selected { background:#895b3e; border-color:#895b3e; color:white; }
+    .sub-btn[data-group="other"].is-selected { background:#626b62; border-color:#626b62; color:white; }
+    details > summary { cursor:pointer; font-weight:700; font-size:0.93rem; }
+    .subject-row { padding:0.75rem; border:1px solid var(--border); border-radius:9px; margin-top:0.65rem; background:var(--surface-soft); }
+    .subject-row-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; }
+    .subject-row-head .btn-row { margin:0; }
+    .subject-row input[readonly] { opacity:0.7; }
+    .validation-issues { max-height:15rem; overflow:auto; margin:0.5rem 0; border:1px solid var(--border); padding:0.65rem; border-radius:8px; font-size:0.82rem; }
+    .validation-issues ul { padding-left:1.2rem; margin:0.3rem 0; }
+    #subjectStatus { white-space:pre-wrap; margin-top:0.6rem; }
   </style>
 </head>
 <body>
@@ -413,13 +425,28 @@
         </div>
         <div>
           <label for="ghToken">Fine-grained PAT</label>
-          <input id="ghToken" type="password" placeholder="github_pat_..." />
+          <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." />
         </div>
       </div>
       <div class="btn-row" style="margin-top:0.7rem;">
-        <button id="loadPostsBtn" class="btn-secondary btn-small" type="button">↻ Hämta posts.json</button>
-        <span id="connInfo" class="hint" style="margin:0;">Sparas lokalt i din webbläsare (localStorage).</span>
+        <button id="loadPostsBtn" class="btn-secondary btn-small" type="button">↻ Hämta ämnen och inlägg</button>
+        <button id="clearTokenBtn" class="btn-secondary btn-small" type="button">Rensa token</button>
+        <span id="connInfo" class="hint" style="margin:0;" role="status">Ägare, repository och branch sparas lokalt. Token sparas inte.</span>
       </div>
+    </section>
+
+    <section class="card">
+      <details id="subjectManager">
+        <summary>Ämneskategorier <span id="subjectManagerCount" class="hint"></span></summary>
+        <p class="hint">Ordningen i listan styr ämnesfiltret. ID:n är permanenta efter publicering. Ämnen utan inlägg syns endast här.</p>
+        <div id="subjectRows"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="addSubjectBtn">+ Nytt ämne</button>
+          <button type="button" class="btn-primary" id="saveSubjectsBtn">Spara ämnen till GitHub</button>
+          <button type="button" class="btn-secondary" id="resetSubjectsBtn">Återställ ämnesändringar</button>
+        </div>
+        <div id="subjectStatus" class="hint" role="status"></div>
+      </details>
     </section>
 
     <!-- 2. Editor (Formulär eller JSON-kod) -->
@@ -519,6 +546,7 @@
                   <option value="nordic-winter">Nordisk vinter (mörkblå)</option>
                   <option value="quiz">Varm ockra / pubton</option>
                   <option value="pie">Varm jordton (urindoeuropeiska)</option>
+                  <option value="trade">Koppar (praktisk yrkeskunskap)</option>
                 </select>
               </div>
               <div>
@@ -552,13 +580,9 @@
               </div>
               <div>
                 <label for="exTts">Uppläsningsspråk (valfritt)</label>
-                <select id="exTts">
-                  <option value="">Inget ljud</option>
-                  <option value="ru-RU">Ryska (ru-RU)</option>
-                  <option value="is-IS">Isländska (is-IS)</option>
-                  <option value="de-DE">Tyska (de-DE)</option>
-                </select>
-                <div class="hint">Sätts automatiskt om du väljer Ry, Is eller Ty.</div>
+                <input id="exTts" list="ttsLanguages" placeholder="Inget ljud" />
+                <datalist id="ttsLanguages"></datalist>
+                <div class="hint">Föreslås från valt ämne. Tomt = inget ljud.</div>
               </div>
             </div>
 
@@ -574,17 +598,27 @@
 
           <!-- Quiz / Pubquiz -->
           <div id="fieldsQuiz" class="hidden">
+            <label for="quizVariant">Quizvariant</label>
+            <select id="quizVariant">
+              <option value="multipleChoice">Flerval</option>
+              <option value="ranking">Rangordning</option>
+            </select>
             <label for="quizQuestion">Fråga</label>
             <input id="quizQuestion" placeholder="t.ex. Vilket är världens minsta land till ytan?" />
 
-            <label for="quizOptions">Svarsalternativ (ett per rad)</label>
+            <label for="quizOptions" id="quizOptionsLabel">Svarsalternativ (ett per rad)</label>
             <textarea id="quizOptions" placeholder="Monaco&#10;Vatikanstaten&#10;San Marino&#10;Nauru"></textarea>
 
             <div class="grid-2">
-              <div>
+              <div id="quizCorrectFields">
                 <label for="quizCorrect">Rätt svarsindex (0 = rad 1, 1 = rad 2…)</label>
                 <input id="quizCorrect" type="number" min="0" value="0" />
                 <div id="quizCorrectPreview" class="hint"></div>
+              </div>
+              <div id="rankingDetailsFields" class="hidden">
+                <label for="rankingDetails">Facitdetaljer (valfritt)</label>
+                <textarea id="rankingDetails" style="min-height:72px;" placeholder="Ett värde eller årtal per rad, i samma ordning"></textarea>
+                <div class="hint">Visas först efter svar. Lämna tom rad om ett alternativ saknar detalj.</div>
               </div>
               <div>
                 <label for="quizExplanation">Förklaring som visas efter svar</label>
@@ -593,6 +627,16 @@
             </div>
           </div>
 
+          <hr class="sep" />
+          <details id="sourcesEditor">
+            <summary>Källhänvisningar (valfritt)</summary>
+            <div class="grid-2">
+              <div><label for="sourceUrl1">Länk 1</label><input id="sourceUrl1" type="url" placeholder="https://…" /></div>
+              <div><label for="sourceLabel1">Länktitel 1 (valfritt)</label><input id="sourceLabel1" placeholder="t.ex. Skolverket" /></div>
+              <div><label for="sourceUrl2">Länk 2</label><input id="sourceUrl2" type="url" placeholder="https://…" /></div>
+              <div><label for="sourceLabel2">Länktitel 2 (valfritt)</label><input id="sourceLabel2" /></div>
+            </div>
+          </details>
           <div class="btn-row">
             <button type="submit" id="submitBtn" class="btn-primary">Publicera till GitHub</button>
             <button type="button" id="resetFormBtn" class="btn-secondary">Rensa formulär</button>
@@ -607,8 +651,9 @@
           <h2 style="margin:0;">Redigera hela posts.json</h2>
           <span id="jsonValidBadge" class="hint" style="margin:0;font-weight:600;"></span>
         </div>
-        <p class="hint" style="margin-top:0;">Här kan du ändra, massjustera eller klistra in inlägg direkt. JSON-syntaxen kontrolleras innan något sparas till GitHub.</p>
+        <p class="hint" style="margin-top:0;">Här kan du ändra, massjustera eller klistra in inlägg direkt. Syntax, ID:n, ämnen och innehåll kontrolleras innan något sparas till GitHub.</p>
 
+        <div id="jsonIssues" class="validation-issues hidden" aria-live="polite"></div>
         <textarea id="jsonEditor" class="json-textarea" spellcheck="false" placeholder="Hämta posts.json först för att redigera här…"></textarea>
 
         <div class="btn-row">
@@ -649,28 +694,22 @@
       </div>
 
       <div id="postList" class="post-list">
-        <div class="empty-list">Fyll i GitHub-kopplingen ovan och klicka på <em>Hämta posts.json</em>.</div>
+        <div class="empty-list">Fyll i GitHub-kopplingen ovan och klicka på <em>Hämta ämnen och inlägg</em>.</div>
       </div>
     </section>
   </div>
 
+  <script src="korn-data.js?v=5"></script>
   <script>
     (() => {
       "use strict";
 
-      const SUBJECTS = {
-        ry:      { code: "Ry", flag: "🇷🇺", label: "Ryska",     group: "lang", tts: "ru-RU" },
-        is:      { code: "Is", flag: "🇮🇸", label: "Isländska", group: "lang", tts: "is-IS" },
-        ty:      { code: "Ty", flag: "🇩🇪", label: "Tyska",     group: "lang", tts: "de-DE" },
-        ke:      { code: "Ke", label: "Kemi",      group: "sci" },
-        fy:      { code: "Fy", label: "Fysik",     group: "sci" },
-        bi:      { code: "Bi", label: "Biologi",   group: "sci" },
-        ma:      { code: "Ma", label: "Matematik", group: "sci" },
-        te:      { code: "Te", label: "Teknik",    group: "sci" },
-        hi:      { code: "Hi", label: "Historia",  group: "hum" },
-        mu:      { code: "Mu", label: "Musik",     group: "hum" },
-        pubquiz: { code: "pq", label: "Pubquiz",   group: "quiz", isPubquiz: true }
-      };
+      let SUBJECTS = Object.create(null);
+      let subjectRecords = [];
+      let subjectDraft = [];
+      let subjectSha;
+      let loadedKey = "";
+      let busy = false;
 
       const BEER_SVG = `
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -749,31 +788,69 @@
       /* ==========================================
          GitHub-uppgifter & API
          ========================================== */
-      ["ghOwner", "ghRepo", "ghBranch", "ghToken"].forEach((id) => {
-        const saved = localStorage.getItem("korn_admin_" + id);
-        if (saved) $(id).value = saved;
+      try { localStorage.removeItem("korn_admin_ghToken"); } catch {}
+      $("ghToken").value = "";
+      ["ghOwner", "ghRepo", "ghBranch"].forEach(id => {
+        try {
+          const saved = localStorage.getItem("korn_admin_" + id);
+          if (saved) $(id).value = saved;
+        } catch {}
         $(id).addEventListener("input", () => {
-          localStorage.setItem("korn_admin_" + id, $(id).value.trim());
+          try { localStorage.setItem("korn_admin_" + id, $(id).value.trim()); } catch {}
+          loadedKey = "";
+          $("connInfo").textContent = "Anslutningen har ändrats. Hämta ämnen och inlägg igen.";
         });
       });
+      $("clearTokenBtn").addEventListener("click", () => {
+        if (busy) return;
+        $("ghToken").value = "";
+        loadedKey = "";
+        $("connInfo").textContent = "Token rensad. Anslut på nytt för att publicera.";
+      });
+      $("ghToken").addEventListener("input", () => { loadedKey = ""; });
+      // Vid stängning eller historiknavigering återställs inte token.
+      window.addEventListener("pagehide", () => { $("ghToken").value = ""; loadedKey = ""; });
 
       function getGhConfig() {
         const owner = $("ghOwner").value.trim();
         const repo = $("ghRepo").value.trim();
         const branch = $("ghBranch").value.trim() || "main";
         const token = $("ghToken").value.trim();
-        if (!owner || !repo || !token) {
-          throw new Error("Fyll i ägare, repository och Fine-grained PAT.");
+        if (!/^[a-zA-Z0-9._-]+$/.test(owner) || !/^[a-zA-Z0-9._-]+$/.test(repo) || [".",".."].includes(owner) || [".",".."].includes(repo) || !token) {
+          throw new Error("Fyll i giltig ägare, repository och Fine-grained PAT.");
         }
         return { owner, repo, branch, token };
       }
-
+      function connectionKey() {
+        const { owner, repo, branch } = getGhConfig();
+        return JSON.stringify([owner, repo, branch]);
+      }
+      function requireLoaded() {
+        if (!loadedKey || loadedKey !== connectionKey()) throw new Error("Hämta ämnen och inlägg från rätt repository först.");
+      }
+      function startOperation() {
+        if (busy) return false;
+        busy = true;
+        $("subjectRows").inert = true;
+        $("postForm").inert = true;
+        $("jsonEditor").readOnly = true;
+        ["ghOwner","ghRepo","ghBranch","ghToken","clearTokenBtn","loadPostsBtn","refreshListBtn","reloadJsonBtn","saveSubjectsBtn"].forEach(id => $(id).disabled = true);
+        return true;
+      }
+      function endOperation() {
+        busy = false;
+        $("subjectRows").inert = false;
+        $("postForm").inert = false;
+        $("jsonEditor").readOnly = false;
+        ["ghOwner","ghRepo","ghBranch","ghToken","clearTokenBtn","loadPostsBtn","refreshListBtn","reloadJsonBtn","saveSubjectsBtn"].forEach(id => $(id).disabled = false);
+      }
       async function ghFetch(path, options = {}) {
         const { owner, repo, token } = getGhConfig();
-        const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+        const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
         const res = await fetch(url, {
           cache: "no-store",
           ...options,
+          redirect: "error",
           headers: {
             Authorization: `Bearer ${token}`,
             Accept: "application/vnd.github+json",
@@ -781,43 +858,55 @@
             ...(options.headers || {})
           }
         });
-        if (!res.ok && res.status !== 404) {
-          if (res.status === 409) {
-            throw new Error("Konflikt (409): posts.json har ändrats på GitHub. Klicka på Ladda om först.");
-          }
-          const err = await res.json().catch(() => ({}));
-          throw new Error(err.message || `GitHub API-fel (${res.status})`);
+        if (!res.ok) {
+          const errors = {
+            401: "Token är ogiltig eller har gått ut. Ange en ny token.",
+            403: "GitHub nekade åtkomst. Kontrollera tokenbehörigheter och eventuella API-gränser.",
+            404: "Fil eller repository hittades inte. Kontrollera branch, behörighet och att version 2 är uppladdad.",
+            409: "Versionskonflikt. Hämta senaste versionen och försök igen.",
+            422: "GitHub avvisade ändringen. Kontrollera branch och filversion, hämta om innan nytt försök.",
+            429: "För många anrop. Vänta en stund."
+          };
+          throw new Error(errors[res.status] || `GitHub API-fel (${res.status}).`);
         }
         return res;
       }
-
-      async function fetchPostsFile() {
+      async function fetchJsonFile(name) {
         const { branch } = getGhConfig();
-        const res = await ghFetch(`posts.json?ref=${encodeURIComponent(branch)}`);
-        if (res.status === 404) return { posts: [], sha: undefined };
+        const res = await ghFetch(`${name}?ref=${encodeURIComponent(branch)}`);
         const data = await res.json();
-        const text = base64ToUtf8(data.content);
-        const parsed = JSON.parse(text);
-        return {
-          posts: Array.isArray(parsed) ? parsed : [],
-          sha: data.sha
-        };
+        if (!data.sha || typeof data.content !== "string") throw new Error("GitHub returnerade ingen läsbar fil: " + name);
+        return { data: JSON.parse(base64ToUtf8(data.content)), sha: data.sha };
       }
-
-      async function savePostsFile(posts, sha, commitMsg) {
+      async function fetchPostsFile() {
+        const { data, sha } = await fetchJsonFile("posts.json");
+        if (!Array.isArray(data)) throw new Error("posts.json är inte en lista.");
+        return { posts: data, sha };
+      }
+      async function fetchSubjectsFile() {
+        const { data, sha } = await fetchJsonFile("subjects.json");
+        const issues = KornData.validateSubjects(data);
+        if (issues.errors.length) throw new Error(issues.errors[0]);
+        return { subjects: data, sha };
+      }
+      async function saveJsonFile(name, data, sha, commitMsg) {
+        if (!sha) throw new Error("Filens SHA saknas. Hämta om filerna innan du sparar.");
         const { branch } = getGhConfig();
-        const contentStr = JSON.stringify(posts, null, 2);
-        const res = await ghFetch("posts.json", {
+        const res = await ghFetch(name, {
           method: "PUT",
-          body: JSON.stringify({
-            message: commitMsg,
-            content: utf8ToBase64(contentStr),
-            branch,
-            ...(sha ? { sha } : {})
-          })
+          body: JSON.stringify({ message: commitMsg, content: utf8ToBase64(JSON.stringify(data, null, 2) + "\n"), branch, sha })
         });
         const result = await res.json();
-        return result.content ? result.content.sha : undefined;
+        if (!result.content?.sha) throw new Error("GitHub returnerade ingen ny filversion. Hämta om innan du fortsätter.");
+        return result.content.sha;
+      }
+      async function savePostsFile(posts, sha, commitMsg) {
+        requireLoaded();
+        const latest = await fetchSubjectsFile();
+        if (latest.sha !== subjectSha) throw new Error("Ämnena har ändrats på GitHub. Hämta ämnen och inlägg igen.");
+        const issues = KornData.validatePosts(posts, latest.subjects);
+        if (issues.errors.length) throw new Error(issues.errors.slice(0, 5).join("\n"));
+        return saveJsonFile("posts.json", posts, sha, commitMsg);
       }
 
       /* ==========================================
@@ -849,21 +938,29 @@
       function validateJsonLive() {
         const raw = $("jsonEditor").value.trim();
         const badge = $("jsonValidBadge");
-        if (!raw) {
-          badge.textContent = "";
-          badge.className = "hint";
-          return null;
-        }
+        const box = $("jsonIssues");
+        box.replaceChildren();
+        box.classList.add("hidden");
+        if (!raw) { badge.textContent = ""; badge.className = "hint"; return null; }
         try {
           const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed)) {
-            badge.textContent = "✕ Måste vara en JSON-lista [...]";
-            badge.className = "hint err";
-            return null;
+          const issues = KornData.validatePosts(parsed, subjectRecords.length ? subjectRecords : undefined);
+          badge.textContent = issues.errors.length
+            ? `✕ ${issues.errors.length} fel · ${issues.warnings.length} varningar`
+            : `✓ ${parsed.length} inlägg · ${issues.warnings.length} varningar`;
+          badge.className = "hint " + (issues.errors.length ? "err" : "ok");
+          for (const [label, list] of [["Fel – måste rättas", issues.errors], ["Varningar", issues.warnings]]) {
+            if (!list.length) continue;
+            const heading = document.createElement("strong");
+            heading.textContent = label;
+            const ul = document.createElement("ul");
+            for (const msg of list) {
+              const li = document.createElement("li"); li.textContent = msg; ul.append(li);
+            }
+            box.append(heading, ul);
           }
-          badge.textContent = `✓ Giltig JSON · ${parsed.length} inlägg`;
-          badge.className = "hint ok";
-          return parsed;
+          box.classList.toggle("hidden", !issues.errors.length && !issues.warnings.length);
+          return issues.errors.length ? null : parsed;
         } catch (err) {
           badge.textContent = `✕ Ogiltig JSON: ${err.message}`;
           badge.className = "hint err";
@@ -872,21 +969,18 @@
       }
 
       $("jsonEditor").addEventListener("input", validateJsonLive);
-
       $("formatJsonBtn").addEventListener("click", () => {
-        const parsed = validateJsonLive();
-        if (!parsed) {
-          setJsonStatus("Kan inte formatera – rätta JSON-felet först.", "err");
-          return;
-        }
-        $("jsonEditor").value = JSON.stringify(parsed, null, 2);
-        setJsonStatus("Formaterad.", "ok");
+        try {
+          $("jsonEditor").value = JSON.stringify(JSON.parse($("jsonEditor").value), null, 2);
+          validateJsonLive();
+          setJsonStatus("Formaterad.", "ok");
+        } catch { setJsonStatus("Kan inte formatera – rätta JSON-syntaxen först.", "err"); }
       });
 
       $("reloadJsonBtn").addEventListener("click", async () => {
         setJsonStatus("Hämtar senaste posts.json…");
-        await loadAllPosts(true);
-        setJsonStatus("Inläst från GitHub.", "ok");
+        const ok = await loadAllPosts(true);
+        setJsonStatus(ok ? "Inläst från GitHub." : "Kunde inte läsa om. Se GitHub-kopplingen.", ok ? "ok" : "err");
       });
 
       $("saveJsonBtn").addEventListener("click", async () => {
@@ -895,10 +989,15 @@
           setJsonStatus("Avbrutet: JSON-filen innehåller fel eller är inte en lista [...].", "err");
           return;
         }
+        if (!startOperation()) return;
         const btn = $("saveJsonBtn");
         btn.disabled = true;
         setJsonStatus("Sparar posts.json till GitHub…");
         try {
+          requireLoaded();
+          const newIds = new Set(parsed.map(p => p.id));
+          const removed = cachedPosts.filter(p => p && !newIds.has(p.id)).length;
+          if (removed && !confirm(`${removed} tidigare inlägg försvinner. Vill du publicera ändå?`)) return;
           const newSha = await savePostsFile(parsed, currentSha, "Uppdatera posts.json via JSON-kodläge");
           currentSha = newSha;
           cachedPosts = parsed;
@@ -909,6 +1008,7 @@
           setJsonStatus(`Fel: ${err.message}`, "err");
         } finally {
           btn.disabled = false;
+          endOperation();
         }
       });
 
@@ -920,9 +1020,9 @@
         const filterSel = $("filterSubject");
 
         picker.innerHTML = Object.entries(SUBJECTS).map(([key, meta]) => `
-          <button type="button" class="sub-btn" data-key="${key}" data-group="${meta.group}" aria-pressed="false">
-            <span class="sym">${meta.isPubquiz ? BEER_SVG : (meta.flag ? `<span style="font-size:1.2rem;line-height:1;">${meta.flag}</span>` : meta.code)}</span>
-            <span class="lbl">${meta.label}</span>
+          <button type="button" class="sub-btn" data-key="${escapeHtml(key)}" data-group="${escapeHtml(meta.group)}" aria-pressed="false">
+            <span class="sym">${meta.isPubquiz ? BEER_SVG : (meta.flag ? `<span style="font-size:1.2rem;line-height:1;">${escapeHtml(meta.flag)}</span>` : escapeHtml(meta.code))}</span>
+            <span class="lbl">${escapeHtml(meta.label)}</span>
           </button>
         `).join("");
 
@@ -933,15 +1033,26 @@
             else selectedSubjects.add(key);
             syncSubjectButtons();
             autoSuggestExerciseTts();
+            if (!editingPostId && $("type").value === "textcard" && selectedSubjects.size === 1 && selectedSubjects.has(key) && SUBJECTS[key]?.group === "trade" && $("tcTheme").value === "sci") {
+              $("tcTheme").value = "trade";
+              updateTextcardPreview();
+            }
           });
         });
 
+        const previous = filterSel.value;
+        filterSel.innerHTML = '<option value="all">Alla ämnen</option>';
         Object.entries(SUBJECTS).forEach(([key, meta]) => {
           const opt = document.createElement("option");
           opt.value = key;
           opt.textContent = meta.isPubquiz ? meta.label : (meta.flag ? `${meta.flag} ${meta.label}` : `${meta.code} · ${meta.label}`);
           filterSel.appendChild(opt);
         });
+        filterSel.value = Object.hasOwn(SUBJECTS, previous) ? previous : "all";
+        $("ttsLanguages").replaceChildren(...[...new Set(subjectRecords.map(s => s.tts).filter(Boolean))].map(code => {
+          const o = document.createElement("option"); o.value = code; return o;
+        }));
+        syncSubjectButtons();
       }
 
       function syncSubjectButtons() {
@@ -960,6 +1071,123 @@
       }
 
       $("exTts").addEventListener("change", () => { ttsManuallyTouched = true; });
+
+      /* ==========================================
+         Ämnesadministration – samma register för app och admin
+         ========================================== */
+      const groupNames = { lang:"Terrakotta · språk", sci:"Salvia · vetenskap", hum:"Stormblå · humaniora",
+        quiz:"Ockra · quiz", trade:"Koppar · yrkeskunskap", other:"Neutral" };
+      function subjectDraftChanged() {
+        return JSON.stringify(subjectDraft) !== JSON.stringify(subjectRecords);
+      }
+      function setSubjectRecords(records) {
+        subjectRecords = JSON.parse(JSON.stringify(records));
+        SUBJECTS = KornData.subjectMap(subjectRecords);
+        subjectDraft = JSON.parse(JSON.stringify(records));
+        initSubjectUI();
+        drawSubjectRows();
+        if ($("jsonEditor").value.trim()) validateJsonLive();
+      }
+      function subjectUseCount(id, posts = cachedPosts) {
+        return posts.filter(p => KornData.subjectIds(p).some(s => String(s).toLowerCase() === id)).length;
+      }
+      function drawSubjectRows() {
+        const container = $("subjectRows");
+        container.replaceChildren();
+        $("subjectManagerCount").textContent = "(" + subjectDraft.length + ")";
+        subjectDraft.forEach((subject, index) => {
+          const locked = subjectRecords.some(s => s.id === subject.id) && !subject._new;
+          const refs = locked ? subjectUseCount(subject.id) : 0;
+          const row = document.createElement("div");
+          row.className = "subject-row";
+          row.innerHTML = `
+            <div class="subject-row-head">
+              <strong>${escapeHtml(subject.label || "Nytt ämne")}</strong>
+              <span class="hint">${loadedKey && locked ? refs + " inlägg" : ""}</span>
+              <div class="btn-row">
+                <button type="button" class="btn-secondary btn-small" data-move="-1" aria-label="Flytta ämnet upp" ${index === 0 ? "disabled" : ""}>↑</button>
+                <button type="button" class="btn-secondary btn-small" data-move="1" aria-label="Flytta ämnet ned" ${index === subjectDraft.length - 1 ? "disabled" : ""}>↓</button>
+                <button type="button" class="btn-danger btn-small" data-remove ${refs || subject.id === "pubquiz" ? "disabled" : ""}>Ta bort</button>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div><label>ID ${locked ? "(permanent)" : ""}</label><input aria-label="Ämnes-ID" data-field="id" value="${escapeHtml(subject.id)}" ${locked ? "readonly" : ""} /></div>
+              <div><label>Visningsnamn</label><input aria-label="Visningsnamn" data-field="label" value="${escapeHtml(subject.label)}" /></div>
+              <div><label>Förkortning</label><input aria-label="Förkortning" data-field="code" maxlength="6" value="${escapeHtml(subject.code)}" /></div>
+              <div><label>Flagga/symbol (valfritt)</label><input aria-label="Flagga eller symbol" data-field="flag" value="${escapeHtml(subject.flag || "")}" /></div>
+              <div><label>Färgtema</label><select aria-label="Färgtema" data-field="group">${KornData.GROUPS.map(g => `<option value="${g}" ${g === subject.group ? "selected" : ""}>${groupNames[g]}</option>`).join("")}</select></div>
+              <div><label>Uppläsningsspråk (valfritt)</label><input aria-label="Uppläsningsspråk" data-field="tts" placeholder="t.ex. de-DE" value="${escapeHtml(subject.tts || "")}" /></div>
+            </div>
+          `;
+          row.querySelectorAll("[data-field]").forEach(input => {
+            input.addEventListener("input", () => {
+              if (busy) return;
+              const field = input.dataset.field;
+              const value = input.value.trim();
+              if (["tts", "flag"].includes(field) && !value) delete subject[field];
+              else subject[field] = field === "id" ? value.toLowerCase() : value;
+              if (field === "label") row.querySelector("strong").textContent = value || "Nytt ämne";
+              $("subjectStatus").textContent = "Osparade ämnesändringar.";
+            });
+          });
+          row.querySelectorAll("[data-move]").forEach(button => button.addEventListener("click", () => {
+            if (busy) return;
+            const to = index + Number(button.dataset.move);
+            if (to < 0 || to >= subjectDraft.length) return;
+            [subjectDraft[index], subjectDraft[to]] = [subjectDraft[to], subjectDraft[index]];
+            drawSubjectRows();
+            $("subjectStatus").textContent = "Osparade ämnesändringar.";
+            container.children[to]?.querySelector("[data-move]:not(:disabled)")?.focus();
+          }));
+          row.querySelector("[data-remove]").addEventListener("click", () => {
+            if (busy || subject.id === "pubquiz") return;
+            if (locked && subjectUseCount(subject.id)) { $("subjectStatus").textContent = "Ämnet används av inlägg och kan inte tas bort."; return; }
+            subjectDraft.splice(index, 1);
+            drawSubjectRows();
+            $("subjectStatus").textContent = "Osparade ämnesändringar.";
+          });
+          container.append(row);
+        });
+      }
+      $("addSubjectBtn").addEventListener("click", () => {
+        if (busy) return;
+        subjectDraft.push({ id:"", label:"", code:"", group:"other", _new:true });
+        drawSubjectRows();
+        $("subjectRows").lastElementChild?.querySelector('[data-field="id"]')?.focus();
+        $("subjectStatus").textContent = "Osparade ämnesändringar.";
+      });
+      $("resetSubjectsBtn").addEventListener("click", () => {
+        if (busy) return;
+        subjectDraft = JSON.parse(JSON.stringify(subjectRecords));
+        drawSubjectRows();
+        $("subjectStatus").textContent = "Ändringar återställda.";
+      });
+      $("saveSubjectsBtn").addEventListener("click", async () => {
+        if (!startOperation()) return;
+        try {
+          requireLoaded();
+          const draft = subjectDraft.map(({ _new, ...s }) => ({ ...s, ...(s.id === "pubquiz" ? { isPubquiz:true } : {}) }));
+          const issues = KornData.validateSubjects(draft);
+          if (issues.errors.length) throw new Error(issues.errors.join("\n"));
+          $("subjectStatus").textContent = "Kontrollerar ämnesreferenser på GitHub…";
+          const [latest, remotePosts] = await Promise.all([fetchSubjectsFile(), fetchPostsFile()]);
+          if (latest.sha !== subjectSha) throw new Error("Ämnena har ändrats på GitHub. Hämta om innan du sparar.");
+          const newIds = new Set(draft.map(s => s.id));
+          const missing = new Set(remotePosts.posts.flatMap(p => KornData.subjectIds(p).map(s => String(s).toLowerCase())).filter(id => !newIds.has(id)));
+          if (missing.size) throw new Error("Följande ämnen används av befintliga inlägg och måste finnas kvar: " + [...missing].join(", "));
+          const removed = subjectRecords.filter(s => !newIds.has(s.id));
+          if (removed.length && !confirm("Ta bort följande oanvända ämnen? " + removed.map(s => s.label).join(", "))) return;
+          subjectSha = await saveJsonFile("subjects.json", draft, subjectSha, "Uppdatera ämnesregistret");
+          setSubjectRecords(draft);
+          // Posts kan ha ändrats parallellt. Behåll tidigare posts-SHA, så en
+          // gammal JSON-redigering aldrig kan skriva över den nya filen.
+          renderPostList();
+          drawSubjectRows();
+          $("subjectStatus").textContent = "Ämnen sparade. GitHub Pages uppdateras efter publicering.";
+        } catch (err) {
+          $("subjectStatus").textContent = "Fel: " + err.message;
+        } finally { endOperation(); }
+      });
 
       /* ==========================================
          Bildkomprimering (Canvas)
@@ -1052,6 +1280,7 @@
         $("fieldsTextcard").classList.toggle("hidden", t !== "textcard");
         $("fieldsExercise").classList.toggle("hidden", t !== "exercise");
         $("fieldsQuiz").classList.toggle("hidden", t !== "quiz");
+        syncQuizVariant();
       }
       $("type").addEventListener("change", () => {
         syncTypeUI();
@@ -1069,6 +1298,15 @@
         $(id).addEventListener("input", updateTextcardPreview);
         $(id).addEventListener("change", updateTextcardPreview);
       });
+
+      function syncQuizVariant() {
+        const ranking = $("quizVariant").value === "ranking";
+        $("quizCorrectFields").classList.toggle("hidden", ranking);
+        $("rankingDetailsFields").classList.toggle("hidden", !ranking);
+        $("quizOptionsLabel").textContent = ranking ? "Alternativ i rätt ordning (3–6, ett per rad)" : "Svarsalternativ (ett per rad)";
+        $("quizOptions").placeholder = ranking ? "Första platsen\nAndra platsen\nTredje platsen" : "Monaco\nVatikanstaten\nSan Marino\nNauru";
+      }
+      $("quizVariant").addEventListener("change", syncQuizVariant);
 
       function updateQuizCorrectPreview() {
         const opts = $("quizOptions").value.split("\n").map((s) => s.trim()).filter(Boolean);
@@ -1174,6 +1412,7 @@
         selectedSubjects.clear();
         syncSubjectButtons();
         $("postForm").reset();
+        $("sourcesEditor").open = false;
         $("editBanner").classList.add("hidden");
         $("formHeading").textContent = "Nytt korn";
         $("submitBtn").textContent = "Publicera till GitHub";
@@ -1189,6 +1428,7 @@
       $("resetFormBtn").addEventListener("click", () => { resetForm(); setStatus(""); });
 
       function startEditingPost(post) {
+        if (busy) return;
         switchEditorMode("form");
         resetForm();
         editingPostId = post.id;
@@ -1203,6 +1443,11 @@
         $("startDate").value = post.startDate || "";
         $("endDate").value = post.endDate || "";
         $("yearly").checked = Boolean(post.yearly);
+        (post.sources || []).slice(0, 2).forEach((source, i) => {
+          $("sourceUrl" + (i + 1)).value = source.url || "";
+          $("sourceLabel" + (i + 1)).value = source.label || "";
+        });
+        $("sourcesEditor").open = Boolean(post.sources?.length);
 
         const subs = Array.isArray(post.subjects) ? post.subjects : (post.subject ? [post.subject] : []);
         subs.forEach((s) => selectedSubjects.add(String(s).toLowerCase()));
@@ -1229,6 +1474,8 @@
           const items = Array.isArray(post.items) && post.items.length > 0 ? post.items.slice(0, MAX_ITEMS) : [{}];
           items.forEach((it) => createExRow(it));
         } else if (normalizedType === "quiz") {
+          $("quizVariant").value = post.quizVariant === "ranking" ? "ranking" : "multipleChoice";
+          $("rankingDetails").value = Array.isArray(post.optionDetails) ? post.optionDetails.join("\n") : "";
           $("quizQuestion").value = post.question || "";
           $("quizOptions").value = Array.isArray(post.options) ? post.options.join("\n") : "";
           $("quizCorrect").value = Number(post.correctIndex) || 0;
@@ -1251,11 +1498,13 @@
           setStatus("Vänta tills bildkomprimeringen är klar.", "err");
           return;
         }
+        if (!startOperation()) return;
         const btn = $("submitBtn");
         btn.disabled = true;
         setStatus("Validerar…");
 
         try {
+          requireLoaded();
           const { branch } = getGhConfig();
           const type = $("type").value;
           const subjects = [...selectedSubjects];
@@ -1271,6 +1520,14 @@
             throw new Error("Slutdatum kan inte ligga före startdatum (om det inte upprepas varje år).");
           }
 
+          const sources = [];
+          for (let i = 1; i <= 2; i++) {
+            const url = $("sourceUrl" + i).value.trim();
+            const label = $("sourceLabel" + i).value.trim();
+            if (!url && !label) continue;
+            if (!KornData.safeLink(url)) throw new Error("Källa " + i + " måste ha en giltig http(s)-adress.");
+            sources.push({ url, ...(label ? { label } : {}) });
+          }
           const typeFields = {};
           if (type === "post") {
             const title = $("postTitle").value.trim();
@@ -1315,50 +1572,55 @@
           } else if (type === "quiz") {
             const question = $("quizQuestion").value.trim();
             const options = $("quizOptions").value.split("\n").map((s) => s.trim()).filter(Boolean);
-            const correctIndex = Number($("quizCorrect").value);
+            const ranking = $("quizVariant").value === "ranking";
             if (!question) throw new Error("Ange en fråga.");
-            if (options.length < 2) throw new Error("Ange minst två svarsalternativ.");
-            if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) {
-              throw new Error(`Rätt svarsindex måste vara mellan 0 och ${options.length - 1}.`);
-            }
             typeFields.question = question;
             typeFields.options = options;
-            typeFields.correctIndex = correctIndex;
             typeFields.explanation = $("quizExplanation").value.trim();
+            if (ranking) {
+              if (options.length < 3 || options.length > 6) throw new Error("Ange 3–6 alternativ i rätt ordning.");
+              typeFields.quizVariant = "ranking";
+              const details = $("rankingDetails").value.split("\n").map(s => s.trim());
+              if (details.some(Boolean)) {
+                if (details.length > options.length) throw new Error("För många rader med facitdetaljer.");
+                typeFields.optionDetails = options.map((_, i) => details[i] || "");
+              }
+            } else {
+              const correctIndex = Number($("quizCorrect").value);
+              if (!$("quizCorrect").value.trim() || !Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) {
+                throw new Error(`Rätt svarsindex måste vara mellan 0 och ${options.length - 1}.`);
+              }
+              typeFields.correctIndex = correctIndex;
+            }
           }
 
-          if (type === "post") {
-            let finalPath = $("imagePath").value.trim();
-            if (preparedImage) {
-              setStatus("Laddar upp bild…");
-              finalPath = `images/${preparedImage.filename}`;
-              await ghFetch(finalPath, {
-                method: "PUT",
-                body: JSON.stringify({
-                  message: `Lägg till bild: ${preparedImage.filename}`,
-                  content: preparedImage.base64,
-                  branch
-                })
-              });
-            }
-            typeFields.image = finalPath;
-          }
+          if (type === "post") typeFields.image = preparedImage ? `images/${preparedImage.filename}` : $("imagePath").value.trim();
 
           setStatus("Hämtar senaste posts.json…");
           const { posts, sha } = await fetchPostsFile();
-          const existing = editingPostId ? posts.find((p) => p.id === editingPostId) : null;
-
-          const record = {
-            id: existing ? existing.id : `k_${Date.now()}`,
+          const existing = editingPostId ? posts.find(p => p.id === editingPostId) : null;
+          if (editingPostId && (!existing || JSON.stringify(existing) !== JSON.stringify(cachedPosts.find(p => p.id === editingPostId)))) {
+            throw new Error("Inlägget har ändrats eller tagits bort på GitHub. Hämta om innan du redigerar.");
+          }
+          // Behåll okända framtida metadata, men rensa fält från den gamla inläggstypen.
+          const record = { ...(existing || {}) };
+          for (const field of ["title","body","image","imageAlt","theme","decorativeChar","highlight","items","ttsLang",
+            "teaserItems","teaserWords","question","options","correctIndex","quizVariant","optionDetails","explanation","sources","subject"]) delete record[field];
+          Object.assign(record, {
+            id: existing ? existing.id : `k_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
             createdAt: existing ? existing.createdAt : getLocalISODate(),
-            type,
-            subjects,
-            tags,
-            startDate,
-            endDate,
-            yearly,
-            ...typeFields
-          };
+            type, subjects, tags, startDate, endDate, yearly,
+            ...(sources.length ? { sources } : {}), ...typeFields
+          });
+          const validated = KornData.validatePosts([record], subjectRecords);
+          if (validated.errors.length) throw new Error(validated.errors.join("\n"));
+          if (type === "post" && preparedImage) {
+            setStatus("Laddar upp bild…");
+            await ghFetch(typeFields.image, {
+              method: "PUT",
+              body: JSON.stringify({ message: `Lägg till bild: ${preparedImage.filename}`, content: preparedImage.base64, branch })
+            });
+          }
 
           let commitMsg = "";
           if (existing) {
@@ -1382,6 +1644,7 @@
           setStatus(`Fel: ${err.message}`, "err");
         } finally {
           btn.disabled = false;
+          endOperation();
         }
       });
 
@@ -1395,9 +1658,10 @@
       function getSearchableText(post) {
         const parts = [
           post.id, post.title, post.highlight, post.body, post.question, post.explanation,
-          ...(post.subjects || []),
-          ...(post.tags || []),
-          ...((post.items || []).flatMap((i) => [i.prompt, i.word, i.answer, i.translation, i.pronunciation, i.note]))
+          ...KornData.subjectIds(post),
+          ...(Array.isArray(post.tags) ? post.tags : []),
+          ...(Array.isArray(post.options) ? post.options : []),
+          ...((Array.isArray(post.items) ? post.items : []).filter(i => i && typeof i === "object").flatMap(i => [i.prompt, i.word, i.answer, i.translation, i.pronunciation, i.note]))
         ];
         return parts.filter(Boolean).join(" ").toLowerCase();
       }
@@ -1415,6 +1679,7 @@
         const fSub = $("filterSubject").value;
 
         const filtered = cachedPosts.filter((p) => {
+          if (!p || typeof p !== "object" || Array.isArray(p)) return false;
           const normType = p.type === "vocab" ? "exercise" : p.type;
           if (fType !== "all" && normType !== fType) return false;
           const subs = Array.isArray(p.subjects) ? p.subjects.map((s) => String(s).toLowerCase()) : [];
@@ -1448,7 +1713,7 @@
             <div class="post-row-main">
               <div class="post-row-title">${escapeHtml(getPostSummaryTitle(post))}</div>
               <div class="post-row-meta">
-                <span class="pill">${escapeHtml(TYPE_LABELS[post.type] || post.type)}</span>
+                <span class="pill">${escapeHtml(post.quizVariant === "ranking" ? "Rangordningsquiz" : TYPE_LABELS[post.type] || post.type)}</span>
                 ${subs}
                 ${tags}
                 ${sched ? `<span class="pill pill-sched">${escapeHtml(sched)}</span>` : ""}
@@ -1471,10 +1736,14 @@
       async function deletePost(post, delBtn) {
         const title = getPostSummaryTitle(post);
         if (!confirm(`Vill du radera?\n\n"${title}" (${post.id})`)) return;
+        if (!startOperation()) return;
         delBtn.disabled = true;
         setStatus(`Raderar ${post.id}…`);
         try {
+          requireLoaded();
           const { posts, sha } = await fetchPostsFile();
+          const remote = posts.find(p => p.id === post.id);
+          if (!remote || JSON.stringify(remote) !== JSON.stringify(post)) throw new Error("Inlägget har ändrats. Hämta om innan du raderar.");
           const updated = posts.filter((p) => p.id !== post.id);
           const newSha = await savePostsFile(updated, sha, `Radera: ${title}`);
           currentSha = newSha;
@@ -1486,21 +1755,37 @@
         } catch (err) {
           delBtn.disabled = false;
           setStatus(`Kunde inte radera: ${err.message}`, "err");
-        }
+        } finally { endOperation(); }
       }
 
       async function loadAllPosts(syncJson = true) {
-        $("connInfo").textContent = "Hämtar posts.json…";
+        const raw = $("jsonEditor").value.trim();
+        let jsonDirty = false;
+        if (raw) {
+          try { jsonDirty = JSON.stringify(JSON.parse(raw)) !== JSON.stringify(cachedPosts); }
+          catch { jsonDirty = true; }
+        }
+        if (jsonDirty && !confirm("Du har osparade JSON-ändringar. Vill du hämta om och ersätta dem?")) return false;
+        if (subjectDraftChanged() && !confirm("Du har osparade ämnesändringar. Vill du hämta om och ersätta dem?")) return false;
+        if (!startOperation()) return false;
+        loadedKey = "";
+        $("connInfo").textContent = "Hämtar subjects.json och posts.json…";
         try {
-          const { posts, sha } = await fetchPostsFile();
+          const [{ posts, sha }, catalog] = await Promise.all([fetchPostsFile(), fetchSubjectsFile()]);
           cachedPosts = posts;
           currentSha = sha;
+          subjectSha = catalog.sha;
+          loadedKey = connectionKey();
+          setSubjectRecords(catalog.subjects);
           if (syncJson) syncJsonEditorFromCache();
           renderPostList();
-          $("connInfo").textContent = `Ansluten – ${posts.length} inlägg inlästa.`;
+          const issues = KornData.validatePosts(posts, subjectRecords);
+          $("connInfo").textContent = `Ansluten – ${posts.length} inlägg, ${subjectRecords.length} ämnen.` + (issues.errors.length ? ` ${issues.errors.length} innehållsfel – öppna JSON-kod.` : "");
+          return true;
         } catch (err) {
           $("connInfo").textContent = `Fel: ${err.message}`;
-        }
+          return false;
+        } finally { endOperation(); }
       }
 
       $("loadPostsBtn").addEventListener("click", () => loadAllPosts(true));
@@ -1510,11 +1795,19 @@
         $(id).addEventListener("change", renderPostList);
       });
 
-      initSubjectUI();
       resetForm();
-      if ($("ghOwner").value && $("ghRepo").value && $("ghToken").value) {
-        loadAllPosts(true);
-      }
+      // Visa det publicerade ämnesregistret även innan administratören ansluter.
+      fetch("subjects.json?korn=2", { cache: "no-store" }).then(r => {
+        if (!r.ok) throw new Error("Kunde inte hämta ämnen.");
+        return r.json();
+      }).then(data => {
+        if (loadedKey || busy || subjectDraftChanged()) return;
+        const issues = KornData.validateSubjects(data);
+        if (issues.errors.length) throw new Error(issues.errors[0]);
+        setSubjectRecords(data);
+      }).catch(() => {
+        if (!loadedKey) $("subjectStatus").textContent = "Hämta ämnen och inlägg från GitHub för att börja.";
+      });
     })();
   </script>
 </body>

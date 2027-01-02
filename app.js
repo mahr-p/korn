@@ -1,24 +1,8 @@
 (() => {
   "use strict";
 
-  /* ==========================================
-     Ämnesregister (flaggor för språk, rutor för övriga)
-     Lägg enkelt till nya ämnen här vid behov.
-     ========================================== */
-  const SUBJECTS = {
-    ry:      { code: "Ry", flag: "🇷🇺", label: "Ryska",     group: "lang", tts: "ru-RU" },
-    is:      { code: "Is", flag: "🇮🇸", label: "Isländska", group: "lang", tts: "is-IS" },
-    ty:      { code: "Ty", flag: "🇩🇪", label: "Tyska",     group: "lang", tts: "de-DE" },
-    ke:      { code: "Ke", label: "Kemi",      group: "sci" },
-    fy:      { code: "Fy", label: "Fysik",     group: "sci" },
-    bi:      { code: "Bi", label: "Biologi",   group: "sci" },
-    ma:      { code: "Ma", label: "Matematik", group: "sci" },
-    te:      { code: "Te", label: "Teknik",    group: "sci" },
-    hi:      { code: "Hi", label: "Historia",  group: "hum" },
-    mu:      { code: "Mu", label: "Musik",     group: "hum" },
-    pubquiz: { code: "pq", label: "Pubquiz",   group: "quiz", isPubquiz: true }
-  };
-
+  // Laddas från subjects.json tillsammans med posts.json.
+  let SUBJECTS = Object.create(null);
   const TYPE_DEFS = [
     { key: "all", label: "Alla" },
     { key: "fact", label: "Fakta" },
@@ -75,6 +59,9 @@
     subjectSelection: new Set(),    // Används när subjectFilterMode === "subset" (ELLER inom ämnen)
     selectedTag: "",                // Klickbar #tagg från kort (OCH)
     view: "feed",
+    savedFilters: { type: "all", subjectMode: "all", subjects: [], tag: "" },
+    cachedContent: false,
+    contentReady: false,
     userState: loadUserState(),
     progress: null,
     progressKey: "",
@@ -170,10 +157,18 @@
   }
 
   function toggleSaved(id, label = "Sparat") {
+    if (!id) return;
     const idx = state.userState.saved.indexOf(id);
     if (idx >= 0) {
       state.userState.saved.splice(idx, 1);
-      showToast("Borttaget från Guldkorn");
+      showToast("Borttaget från Guldkorn", () => {
+        if (!isSaved(id)) {
+          state.userState.saved.splice(Math.min(idx, state.userState.saved.length), 0, id);
+          saveUserState(); updateSavedCount(); syncSaveButtons(id);
+          if (state.view === "saved") updateSavedEntry(id);
+        }
+        showToast("Guldkorn återställt");
+      });
     } else {
       state.userState.saved.unshift(id);
       showToast(`${label} som guldkorn ◆`);
@@ -181,6 +176,7 @@
     saveUserState();
     updateSavedCount();
     syncSaveButtons(id);
+    if (state.view === "saved") updateSavedEntry(id);
   }
 
   function isRead(postId) {
@@ -299,11 +295,22 @@
     return `${day} ${monthLabel} ${year}`;
   }
 
-  function showToast(msg) {
-    toastEl.textContent = msg;
+  function showToast(msg, undo = null) {
+    toastEl.replaceChildren();
+    const text = document.createElement("span");
+    text.textContent = msg;
+    toastEl.append(text);
+    if (undo) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "toast-undo";
+      button.textContent = "Ångra";
+      button.addEventListener("click", undo, { once: true });
+      toastEl.append(button);
+    }
     toastEl.classList.remove("hidden");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2000);
+    toastTimer = setTimeout(() => toastEl.classList.add("hidden"), undo ? 6500 : 2000);
   }
 
   function shuffle(arr) {
@@ -333,7 +340,7 @@
 
   function renderSubjectSymbol(meta) {
     if (meta.isPubquiz) return BEER_SVG;
-    if (meta.flag) return `<span class="el-flag" aria-hidden="true">${meta.flag}</span>`;
+    if (meta.flag) return `<span class="el-flag" aria-hidden="true">${escapeHtml(meta.flag)}</span>`;
     return escapeHtml(meta.code);
   }
 
@@ -424,7 +431,13 @@
      ========================================== */
   function getAvailableSubjects() {
     const present = new Set();
-    state.activePosts.forEach((p) => getPostSubjects(p).forEach((s) => present.add(s)));
+    if (state.view === "saved") {
+      const lookup = buildItemLookup();
+      state.userState.saved.forEach(id => {
+        const entry = lookup.get(id);
+        if (entry) getPostSubjects(entry.post).forEach(s => present.add(s));
+      });
+    } else state.activePosts.forEach((p) => getPostSubjects(p).forEach((s) => present.add(s)));
 
     const knownOrder = Object.keys(SUBJECTS);
     const ordered = knownOrder.filter((k) => present.has(k));
@@ -468,6 +481,7 @@
   }
 
   function toggleFilterPanel() {
+    if (!state.contentReady) return;
     if (!filterPanelEl.classList.contains("hidden")) { closeFilterPanel(false); return; }
     state.subjectDraft = new Set(getAvailableSubjects().filter(isSubjectActive));
     clearReadTimers();
@@ -478,7 +492,7 @@
 
   function renderFilterButtonState() {
     const { selectedCount, total } = getSubjectCounts();
-    const subset = state.subjectFilterMode === "subset" && selectedCount < total;
+    const subset = state.subjectFilterMode === "subset" && (selectedCount < total || !total);
     filterPanelToggleBtnEl.classList.toggle("has-filter", subset);
     filterRatioBadgeEl.textContent = subset ? `${selectedCount}/${total}` : "";
     filterRatioBadgeEl.classList.toggle("hidden", !subset);
@@ -525,14 +539,18 @@
   }
 
   function applyFilters() {
-    saveFilters();
-    syncFilterUI();
-    buildQueueAndRender();
+    if (state.view === "saved") {
+      syncFilterUI();
+      renderSavedView();
+    } else {
+      saveFilters();
+      syncFilterUI();
+      buildQueueAndRender();
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function toggleSubjectFromCard(key) {
-    if (state.view !== "feed") switchView("feed");
     const available = getAvailableSubjects();
 
     if (state.subjectFilterMode === "all") {
@@ -561,7 +579,6 @@
 
 
   function toggleTagFilter(tag) {
-    if (state.view !== "feed") switchView("feed");
     const norm = String(tag || "").trim();
     if (!norm) return;
     if (state.selectedTag.toLowerCase() === norm.toLowerCase()) {
@@ -582,10 +599,11 @@
   }
 
   function renderActiveFilterStrip() {
-    activeFilterStripEl.classList.toggle("hidden", !state.selectedTag);
-    activeFilterStripEl.innerHTML = state.selectedTag
-      ? `<button type="button" class="filter-tag-pill" id="removeTagFilterBtn" aria-label="Ta bort taggfiltret">#${escapeHtml(state.selectedTag)} ×</button>` : "";
-    $("removeTagFilterBtn")?.addEventListener("click", () => toggleTagFilter(state.selectedTag));
+    const strip = state.view === "saved" ? $("savedFilterStrip") : activeFilterStripEl;
+    strip.classList.toggle("hidden", !state.selectedTag);
+    strip.innerHTML = state.selectedTag
+      ? `<button type="button" class="filter-tag-pill" aria-label="Ta bort taggfiltret">#${escapeHtml(state.selectedTag)} ×</button>` : "";
+    strip.querySelector("button")?.addEventListener("click", () => toggleTagFilter(state.selectedTag));
   }
 
   function syncFilterUI() {
@@ -741,9 +759,20 @@
     `;
   }
 
-  function renderPostFooter(postId) {
+  function renderSources(post) {
+    const links = (Array.isArray(post.sources) ? post.sources : []).slice(0, 2).flatMap(source => {
+      const href = KornData.safeLink(source?.url);
+      if (!href) return [];
+      const label = typeof source.label === "string" && source.label.trim() ? source.label : new URL(href).hostname;
+      return [`<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`];
+    });
+    return links.length ? `<div class="post-sources"><span>Läs mer:</span> ${links.join(" · ")}</div>` : "";
+  }
+
+  function renderPostFooter(postId, sources = "") {
     const saved = isSaved(postId);
     return `
+      ${sources}
       <div class="post-footer">
         <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(postId)}" data-save-mode="full" aria-pressed="${saved}">
           ${saved ? "◆ Sparad" : "◇ Spara"}
@@ -794,8 +823,20 @@
           ${post.title ? `<h3 class="post-title">${escapeHtml(post.title)}</h3>` : ""}
           ${post.body ? `<p class="post-body">${escapeHtml(post.body)}</p>` : ""}
         </div>
-        ${renderPostFooter(post.id)}
+        ${renderPostFooter(post.id, renderSources(post))}
       `;
+      const image = article.querySelector(".post-image-wrap img");
+      if (image) {
+        const unavailable = () => {
+          if (!image.isConnected && !image.parentElement) return;
+          const note = document.createElement("p");
+          note.className = "image-unavailable muted";
+          note.textContent = "Bilden är inte tillgänglig just nu.";
+          image.replaceWith(note);
+        };
+        image.addEventListener("error", unavailable, { once: true });
+        if (image.complete && !image.naturalWidth) unavailable();
+      }
       if (!options.disableReadTracking && readObserver) {
         article.dataset.observeRead = post.id;
         readObserver.observe(article);
@@ -816,7 +857,7 @@
             <p class="post-body">${escapeHtml(post.body)}</p>
           </div>
         ` : ""}
-        ${renderPostFooter(post.id)}
+        ${renderPostFooter(post.id, renderSources(post))}
       `;
       if (!options.disableReadTracking && readObserver) {
         article.dataset.observeRead = post.id;
@@ -824,7 +865,8 @@
       }
       bindCardMetaEvents(article);
     } else if (type === "quiz") {
-      renderQuizCard(article, post, isPubquiz, options);
+      if (post.quizVariant === "ranking") renderRankingQuiz(article, post, isPubquiz, options);
+      else renderQuizCard(article, post, isPubquiz, options);
     } else if (type === "exercise") {
       renderExerciseCard(article, post, options);
     }
@@ -879,13 +921,137 @@
         explEl.innerHTML = `
           <div>${escapeHtml(prefix + (post.explanation || ""))}</div>
           ${postTags.length > 0 ? `<div class="revealed-tags">${renderTagChips(postTags)}</div>` : ""}
+          ${renderSources(post)}
+          ${state.view === "saved" ? '<button class="secondary-btn quiz-repeat" type="button">Prova igen</button>' : ""}
         `;
         explEl.classList.remove("hidden");
         bindCardMetaEvents(explEl);
+        explEl.querySelector(".quiz-repeat")?.addEventListener("click", () => renderQuizCard(article, post, isPubquiz, options));
 
         if (!options.disableReadTracking) markAsRead(post.id, chosen === correct);
       });
     });
+  }
+
+  function renderRankingQuiz(article, post, isPubquiz, options) {
+    const labels = post.options;
+    const correctOrder = labels.map((_, i) => i);
+    let order = shuffle(correctOrder);
+    // Börja aldrig med en redan löst rangordning.
+    if (order.every((n, i) => n === i)) [order[0], order[1]] = [order[1], order[0]];
+    const tags = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
+    let answered = false;
+    article.innerHTML = `
+      ${renderMetaHeader(post, false)}
+      <div class="quiz-body ranking-body">
+        ${isPubquiz ? BEER_WATERMARK_SVG : ""}
+        <p class="quiz-question">${escapeHtml(post.question)}</p>
+        <p class="ranking-instruction">Dra alternativen eller flytta dem med pilarna.</p>
+        <ol class="ranking-list" aria-label="Din rangordning"></ol>
+        <div class="ranking-live sr-only" aria-live="polite"></div>
+        <button type="button" class="primary-btn ranking-check">Kontrollera svar</button>
+        <div class="quiz-explanation hidden" aria-live="polite"></div>
+      </div>
+      ${renderPostFooter(post.id)}
+    `;
+    const list = article.querySelector(".ranking-list");
+    const live = article.querySelector(".ranking-live");
+    const check = article.querySelector(".ranking-check");
+    const expl = article.querySelector(".quiz-explanation");
+    let drag = null;
+
+    function clearDrag() {
+      list.querySelectorAll(".is-dragging,.is-drop-target").forEach(row => row.classList.remove("is-dragging", "is-drop-target"));
+      drag = null;
+    }
+    function targetIndex(event) {
+      const row = document.elementFromPoint(event.clientX, event.clientY)?.closest(".ranking-row");
+      return row && list.contains(row) ? Number(row.dataset.index) : null;
+    }
+    function move(from, to, focusDir) {
+      if (answered || to === null || from === to || to < 0 || to >= order.length) return;
+      const [id] = order.splice(from, 1);
+      order.splice(to, 0, id);
+      draw();
+      live.textContent = `${labels[id]} flyttades till plats ${to + 1} av ${order.length}.`;
+      if (focusDir) {
+        const row = list.children[to];
+        const same = row.querySelector(`[data-direction="${focusDir}"]`);
+        (same.disabled ? row.querySelector("[data-direction]:not(:disabled)") : same)?.focus({ preventScroll: true });
+      }
+    }
+    function draw() {
+      list.innerHTML = order.map((idx, i) => `
+        <li class="ranking-row" data-index="${i}">
+          <span class="rank-number" aria-hidden="true">${i + 1}</span>
+          <span class="rank-label">${escapeHtml(labels[idx])}</span>
+          <span class="rank-controls">
+            <span class="rank-handle" aria-hidden="true" title="Dra för att flytta">⠿</span>
+            <button type="button" data-direction="up" aria-label="Flytta ${escapeHtml(labels[idx])} upp" ${i === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" data-direction="down" aria-label="Flytta ${escapeHtml(labels[idx])} ned" ${i === order.length - 1 ? "disabled" : ""}>↓</button>
+          </span>
+        </li>
+      `).join("");
+      [...list.children].forEach((row, i) => {
+        row.querySelector('[data-direction="up"]').addEventListener("click", () => move(i, i - 1, "up"));
+        row.querySelector('[data-direction="down"]').addEventListener("click", () => move(i, i + 1, "down"));
+        const handle = row.querySelector(".rank-handle");
+        handle.addEventListener("pointerdown", e => {
+          if (answered || drag || (e.pointerType === "mouse" && e.button !== 0)) return;
+          e.preventDefault();
+          drag = { from: i, pointer: e.pointerId };
+          handle.setPointerCapture(e.pointerId);
+          row.classList.add("is-dragging");
+        });
+        handle.addEventListener("pointermove", e => {
+          if (drag?.pointer !== e.pointerId) return;
+          list.querySelectorAll(".is-drop-target").forEach(el => el.classList.remove("is-drop-target"));
+          const to = targetIndex(e);
+          if (to !== null && to !== drag.from) list.children[to]?.classList.add("is-drop-target");
+        });
+        handle.addEventListener("pointerup", e => {
+          if (drag?.pointer !== e.pointerId) return;
+          const from = drag.from, to = targetIndex(e);
+          clearDrag();
+          move(from, to);
+        });
+        handle.addEventListener("pointercancel", clearDrag);
+        handle.addEventListener("lostpointercapture", clearDrag);
+      });
+    }
+    check.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      clearDrag();
+      const hits = order.filter((idx, i) => idx === i).length;
+      const correct = hits === order.length;
+      [...list.children].forEach((row, i) => {
+        row.classList.add(order[i] === i ? "rank-correct" : "rank-wrong");
+        const controls = row.querySelector(".rank-controls");
+        controls.innerHTML = order[i] === i
+          ? '<span aria-label="Rätt position">✓</span>'
+          : '<span aria-label="Fel position">×</span>';
+      });
+      check.classList.add("hidden");
+      article.querySelector(".ranking-instruction").textContent = "Din ordning:";
+      expl.innerHTML = `
+        <strong>${correct ? "Helt rätt!" : `Inte riktigt. ${hits} av ${order.length} på rätt plats.`}</strong>
+        <p class="ranking-answer-title">Rätt ordning:</p>
+        <ol class="ranking-facit">${correctOrder.map(i => `<li>${escapeHtml(labels[i])}${post.optionDetails?.[i] ? ` <span>· ${escapeHtml(post.optionDetails[i])}</span>` : ""}</li>`).join("")}</ol>
+        ${post.explanation ? `<div>${escapeHtml(post.explanation)}</div>` : ""}
+        ${tags.length ? `<div class="revealed-tags">${renderTagChips(tags)}</div>` : ""}
+        ${renderSources(post)}
+        ${state.view === "saved" ? '<button class="secondary-btn quiz-repeat" type="button">Prova igen</button>' : ""}
+      `;
+      expl.classList.remove("hidden");
+      expl.tabIndex = -1;
+      expl.focus({ preventScroll: true });
+      bindCardMetaEvents(expl);
+      expl.querySelector(".quiz-repeat")?.addEventListener("click", () => renderRankingQuiz(article, post, isPubquiz, options));
+      if (!options.disableReadTracking) markAsRead(post.id, correct);
+    });
+    draw();
+    bindCardMetaEvents(article);
   }
 
   /* ==========================================
@@ -906,7 +1072,7 @@
     let completedOnce = false;
 
     function showTeaser() {
-      const readDone = isRead(post.id) || completedOnce;
+      const readDone = isRead(post.id) || (!options.disableReadTracking && completedOnce);
       const displayDate = formatPostDate(post.createdAt);
       article.innerHTML = `
         <div class="exercise-teaser-meta">
@@ -925,8 +1091,10 @@
             ${completedOnce ? "Öva igen" : `Starta (${items.length} kort)`}
           </button>
         </div>
+        ${renderPostFooter(post.id)}
       `;
 
+      bindCardMetaEvents(article);
       article.querySelector(".exercise-teaser").addEventListener("click", () => {
         if (items.length > 0) showStep(0);
       });
@@ -949,7 +1117,7 @@
         <div class="exercise-stage" data-color="${escapeHtml(color)}">
           <div class="exercise-stage-top">
             <span class="exercise-corner">
-              <span>${meta.flag ? `${meta.flag} ` : ""}${escapeHtml(meta.label)}</span>
+              <span>${meta.flag ? `${escapeHtml(meta.flag)} ` : ""}${escapeHtml(meta.label)}</span>
               ${label ? `<span class="item-label-badge">${escapeHtml(label)}</span>` : ""}
             </span>
             <span class="exercise-progress">${index + 1} / ${items.length}</span>
@@ -971,7 +1139,7 @@
           </div>
 
           <div class="exercise-controls">
-            <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="full" aria-pressed="${saved}">
+            <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="full" aria-pressed="${saved}" ${item.itemId ? "" : "disabled"}>
               ${saved ? "◆ Sparad" : "◇ Spara"}
             </button>
             <button class="primary-btn next-step-btn" type="button">Visa svar</button>
@@ -1009,7 +1177,7 @@
       article.innerHTML = `
         <div class="exercise-summary">
           <div class="exercise-stage-top">
-            <span class="exercise-corner">${meta.flag ? `${meta.flag} ` : ""}${escapeHtml(meta.label)} · Översikt</span>
+            <span class="exercise-corner">${meta.flag ? `${escapeHtml(meta.flag)} ` : ""}${escapeHtml(meta.label)} · Översikt</span>
           </div>
           <h3>${escapeHtml(post.title || "Översikt")}</h3>
           <ul class="summary-list">
@@ -1028,7 +1196,7 @@
                   </div>
                   <div class="summary-item-actions">
                     ${ttsCode ? `<button class="audio-btn small" type="button" data-speak="${escapeHtml(prompt)}" aria-label="Lyssna">🔊</button>` : ""}
-                    <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="icon" aria-pressed="${saved}" aria-label="Spara som guldkorn">
+                    <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="icon" aria-pressed="${saved}" ${item.itemId ? "" : "disabled"} aria-label="Spara som guldkorn">
                       ${saved ? "◆" : "◇"}
                     </button>
                   </div>
@@ -1037,11 +1205,13 @@
             }).join("")}
           </ul>
           ${postTags.length > 0 ? `<div class="revealed-tags" style="margin-bottom:0.9rem;">${renderTagChips(postTags)}</div>` : ""}
+          ${renderSources(post)}
           <div class="exercise-controls">
             <button class="secondary-btn repeat-btn" type="button">Öva igen</button>
             <button class="primary-btn done-btn" type="button">Klar</button>
           </div>
         </div>
+        ${renderPostFooter(post.id)}
       `;
 
       article.querySelectorAll("[data-speak]").forEach((btn) => {
@@ -1426,7 +1596,7 @@
         const ttsCode = p.ttsLang !== undefined ? p.ttsLang : (meta.tts || "");
         p.items.forEach((it) => {
           if (it.itemId) {
-            map.set(it.itemId, { kind: "item", item: it, meta, ttsCode });
+            map.set(it.itemId, { kind: "item", item: it, meta, ttsCode, post: p });
           }
         });
       }
@@ -1434,72 +1604,100 @@
     return map;
   }
 
-  function renderSavedView() {
-    savedListEl.innerHTML = "";
-    const lookup = buildItemLookup();
-    let count = 0;
+  function savedMatches(entry) {
+    if (state.typeFilter !== "all" && getPostTypeGroup(entry.post) !== state.typeFilter) return false;
+    if (state.subjectFilterMode === "subset" && !getPostSubjects(entry.post).some(s => state.subjectSelection.has(s))) return false;
+    if (state.selectedTag && !(entry.post.tags || []).some(t => String(t).toLowerCase() === state.selectedTag.toLowerCase())) return false;
+    return true;
+  }
 
-    state.userState.saved.forEach((id) => {
-      const entry = lookup.get(id);
-      if (!entry) return;
-      count++;
-
-      if (entry.kind === "post") {
-        savedListEl.appendChild(createPostElement(entry.post, { disableReadTracking: true }));
-      } else {
-        const { item, meta, ttsCode } = entry;
-        const prompt = item.prompt || item.word || "";
-        const answer = item.answer || item.translation || "";
-        const pronunciation = item.pronunciation || "";
-        const color = getItemColor(item);
-        const label = getItemLabel(item);
-        const prefix = meta.flag ? meta.flag : meta.code;
-
-        const card = document.createElement("div");
-        card.className = "saved-item-card";
-        card.dataset.color = color;
-        card.innerHTML = `
-          <div class="exercise-stage-top" style="margin-bottom:0.4rem;">
-            <span class="exercise-corner">
-              <span>${escapeHtml(prefix)} · ${escapeHtml(meta.label)}</span>
-              ${label ? `<span class="item-label-badge">${escapeHtml(label)}</span>` : ""}
-            </span>
-            <div class="summary-item-actions">
-              ${ttsCode ? `<button class="audio-btn small" type="button" aria-label="Lyssna">🔊</button>` : ""}
-              <button class="reaction-btn is-active" type="button" aria-label="Ta bort">◆</button>
-            </div>
+  function makeSavedEntry(id, entry) {
+    let card;
+    if (entry.kind === "post") {
+      card = createPostElement(entry.post, { disableReadTracking: true });
+    } else {
+      const { item, meta, ttsCode } = entry;
+      const prompt = item.prompt || item.word || "";
+      const answer = item.answer || item.translation || "";
+      const pronunciation = item.pronunciation || "";
+      const color = getItemColor(item);
+      const label = getItemLabel(item);
+      const prefix = meta.flag || meta.code;
+      card = document.createElement("div");
+      card.className = "saved-item-card";
+      card.dataset.color = color;
+      card.innerHTML = `
+        <div class="exercise-stage-top" style="margin-bottom:0.4rem;">
+          <span class="exercise-corner">
+            <span>${escapeHtml(prefix)} · ${escapeHtml(meta.label)}</span>
+            ${label ? `<span class="item-label-badge">${escapeHtml(label)}</span>` : ""}
+          </span>
+          <div class="summary-item-actions">
+            ${ttsCode ? '<button class="audio-btn small" type="button" aria-label="Lyssna">🔊</button>' : ""}
+            <button class="reaction-btn is-active" type="button" aria-label="Ta bort från Guldkorn" data-save-id="${escapeHtml(id)}" data-save-mode="icon" aria-pressed="true">◆</button>
           </div>
-          <div style="font-size:1.15rem;font-weight:700;">${escapeHtml(prompt)}</div>
-          <div style="font-size:0.95rem;color:#2f3532;">${escapeHtml(answer)}</div>
-          ${pronunciation ? `<div class="summary-pron" style="margin-top:0.2rem;">${escapeHtml(pronunciation)}</div>` : ""}
-          ${item.note ? `<div class="muted" style="margin-top:0.28rem;font-size:0.84rem;">${escapeHtml(item.note)}</div>` : ""}
-        `;
-
-        const audioBtn = card.querySelector(".audio-btn");
-        if (audioBtn) audioBtn.addEventListener("click", () => speakText(prompt, ttsCode));
-        card.querySelector(".reaction-btn").addEventListener("click", () => {
-          toggleSaved(id);
-          renderSavedView();
-        });
-        savedListEl.appendChild(card);
-      }
-    });
-
-    if (count === 0 && state.userState.saved.length === 0) {
-      savedListEl.innerHTML = `
-        <div class="empty-state">
-          <p><strong>Inga guldkorn sparade ännu.</strong></p>
-          <p>Tryck på <em>◇ Spara</em> på ett inlägg eller övningskort för att samla dem här.</p>
         </div>
+        <div style="font-size:1.15rem;font-weight:700;">${escapeHtml(prompt)}</div>
+        <div style="font-size:0.95rem;color:#2f3532;">${escapeHtml(answer)}</div>
+        ${pronunciation ? `<div class="summary-pron" style="margin-top:0.2rem;">${escapeHtml(pronunciation)}</div>` : ""}
+        ${item.note ? `<div class="muted" style="margin-top:0.28rem;font-size:0.84rem;">${escapeHtml(item.note)}</div>` : ""}
       `;
+      card.querySelector(".audio-btn")?.addEventListener("click", () => speakText(prompt, ttsCode));
+      bindCardMetaEvents(card);
     }
-    const missing = state.userState.saved.length - count;
+    card.dataset.savedEntry = id;
+    return card;
+  }
+
+  function updateSavedNotice(lookup) {
+    savedListEl.querySelectorAll(".saved-view-notice").forEach(el => el.remove());
+    const missing = state.userState.saved.filter(id => !lookup.has(id)).length;
+    if (!savedListEl.querySelector("[data-saved-entry]")) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state saved-view-notice";
+      empty.innerHTML = state.userState.saved.length
+        ? (missing === state.userState.saved.length
+            ? '<p><strong>Inga av dina sparade korn finns i det inlästa innehållet just nu.</strong></p>'
+            : '<p><strong>Inga guldkorn matchar ditt urval.</strong></p><button class="secondary-btn" type="button">Återställ filter</button>')
+        : '<p><strong>Inga guldkorn sparade ännu.</strong></p><p>Tryck på <em>◇ Spara</em> på ett inlägg eller övningskort.</p>';
+      empty.querySelector("button")?.addEventListener("click", clearAllFilters);
+      savedListEl.append(empty);
+    }
     if (missing > 0) {
       const note = document.createElement("p");
-      note.className = "feed-notice";
+      note.className = "feed-notice saved-view-notice";
       note.textContent = `${missing} sparade korn saknas i det aktuella innehållet. De sparade referenserna finns kvar.`;
-      savedListEl.appendChild(note);
+      savedListEl.append(note);
     }
+  }
+
+  function renderSavedView() {
+    savedListEl.replaceChildren();
+    const lookup = buildItemLookup();
+    for (const id of state.userState.saved) {
+      const entry = lookup.get(id);
+      if (entry && savedMatches(entry)) savedListEl.append(makeSavedEntry(id, entry));
+    }
+    updateSavedNotice(lookup);
+  }
+
+  function updateSavedEntry(id) {
+    const lookup = buildItemLookup();
+    const present = savedListEl.querySelector(`[data-saved-entry="${CSS.escape(id)}"]`);
+    const entry = lookup.get(id);
+    if (!isSaved(id)) {
+      if (present?.contains(document.activeElement)) {
+        const next = present.nextElementSibling || present.previousElementSibling;
+        (next?.querySelector("button") || $("savedToggleBtn")).focus({ preventScroll: true });
+      }
+      present?.remove();
+    } else if (!present && entry && savedMatches(entry)) {
+      const index = state.userState.saved.indexOf(id);
+      const next = [...savedListEl.querySelectorAll("[data-saved-entry]")].find(el => state.userState.saved.indexOf(el.dataset.savedEntry) > index);
+      savedListEl.insertBefore(makeSavedEntry(id, entry), next || null);
+    }
+    syncFilterUI();
+    updateSavedNotice(lookup);
   }
 
   /* ==========================================
@@ -1507,18 +1705,24 @@
      ========================================== */
   function switchView(viewName) {
     closeFilterPanel(false);
+    if (!state.contentReady || state.view === viewName) return;
     if (state.view === "feed") rememberAnchor();
+    else state.savedFilters = { type: state.typeFilter, subjectMode: state.subjectFilterMode, subjects: [...state.subjectSelection], tag: state.selectedTag };
     state.view = viewName;
     const saved = viewName === "saved";
+    if (saved) {
+      const f = state.savedFilters;
+      state.typeFilter = f.type;
+      state.subjectFilterMode = f.subjectMode;
+      state.subjectSelection = new Set(f.subjects);
+      state.selectedTag = f.tag;
+      clearReadTimers();
+    } else restoreFilters();
     feedViewEl.classList.toggle("hidden", saved);
     savedViewEl.classList.toggle("hidden", !saved);
-    filterPanelToggleBtnEl.classList.toggle("hidden", saved);
-    $("typeBar").classList.toggle("hidden", saved);
     $("savedToggleBtn").setAttribute("aria-pressed", String(saved));
-    if (saved) {
-      clearReadTimers();
-      renderSavedView();
-    }
+    syncFilterUI();
+    if (saved) renderSavedView();
     window.scrollTo({ top: 0, behavior: "instant" });
     if (!saved) requestAnimationFrame(checkViewport);
   }
@@ -1554,10 +1758,20 @@
     });
   }
 
+  function updateOfflineNotice() {
+    const off = navigator.onLine === false;
+    $("offlineNotice").textContent = state.cachedContent
+      ? "Visar senast hämtade innehåll."
+      : off ? "Offline · Visar inläst innehåll." : "";
+    $("offlineNotice").classList.toggle("hidden", !off && !state.cachedContent);
+  }
+
   async function init() {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     updateSavedCount();
     bindEvents();
+    window.addEventListener("offline", updateOfflineNotice);
+    window.addEventListener("online", updateOfflineNotice);
     setupReadObserver();
     setupPauseTracking();
 
@@ -1567,10 +1781,12 @@
     }
 
     try {
-      const res = await fetch("posts.json", { cache: "no-store" });
-      if (!res.ok) throw new Error(`Kunde inte läsa posts.json (${res.status})`);
-      const data = await res.json();
-      state.allPosts = Array.isArray(data) ? data : [];
+      const data = await KornData.loadContent(document.baseURI);
+      SUBJECTS = KornData.subjectMap(data.subjects);
+      state.allPosts = data.posts;
+      state.cachedContent = data.cached;
+      state.contentReady = true;
+      updateOfflineNotice();
       reconcileSavedIds();
       state.activePosts = state.allPosts.filter((p) => isPostActive(p));
       restoreFilters();
@@ -1586,7 +1802,7 @@
     }
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").then(reg => reg.update()).catch(() => {});
     }
   }
 
