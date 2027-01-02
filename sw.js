@@ -1,10 +1,11 @@
-const CACHE_NAME = "korn-v3";
+const CACHE_NAME = "korn-v4";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./style.css",
-  "./app.js",
+  "./style.css?v=4",
+  "./app.js?v=4",
   "./manifest.json",
+  "./posts.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
@@ -19,7 +20,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => /^korn-v\d+$/.test(k) && k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();

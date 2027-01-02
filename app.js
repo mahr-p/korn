@@ -20,10 +20,10 @@
   };
 
   const TYPE_DEFS = [
-    { key: "textcard", label: "Textkort" },
-    { key: "exercise", label: "Övningar" },
-    { key: "quiz",     label: "Quiz" },
-    { key: "post",     label: "Bildinlägg" }
+    { key: "all", label: "Alla" },
+    { key: "fact", label: "Fakta" },
+    { key: "quiz", label: "Quiz" },
+    { key: "exercise", label: "Övningar" }
   ];
 
   const SWEDISH_MONTHS = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
@@ -50,25 +50,40 @@
     phrase: "stone"
   };
 
-  const STORAGE_KEY = "korn_state_v1";
-  const PAUSE_INTERVAL = 40;
+  const STORAGE_KEY = "korn_state_v2";
+  const LEGACY_STORAGE_KEY = "korn_state_v1";
+  const SESSION_ID = (() => {
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2);
+    try {
+      const navType = performance.getEntriesByType("navigation")[0]?.type;
+      const previous = sessionStorage.getItem("korn_read_session");
+      // En omladdning eller återgång i historiken är samma läsbesök.
+      const current = previous && ["reload", "back_forward"].includes(navType) ? previous : id;
+      sessionStorage.setItem("korn_read_session", current);
+      return current;
+    } catch { return id; }
+  })();
   const CHUNK_SIZE = 10;
   const READ_DWELL_MS = 2000;
 
   const state = {
     allPosts: [],
     activePosts: [],
-    selectedTypes: new Set(),       // Tomt = alla typer (ELLER inom typer)
+    typeFilter: "all",
+    subjectDraft: null,
     subjectFilterMode: "all",       // "all" | "subset"
     subjectSelection: new Set(),    // Används när subjectFilterMode === "subset" (ELLER inom ämnen)
     selectedTag: "",                // Klickbar #tagg från kort (OCH)
     view: "feed",
     userState: loadUserState(),
-    sessionQueue: [],
-    shownCount: 0,
-    nextPauseAt: PAUSE_INTERVAL,
-    isPaused: false,
-    pauseReason: "limit",
+    progress: null,
+    progressKey: "",
+    dormantMode: false,
+    dormantQueue: [],
+    dormantReached: false,
+    pauseAction: "",
+    qualifiedThisSession: new Set(),
+    readVisible: new Set(),
     voices: [],
     readTimers: new Map()
   };
@@ -77,10 +92,8 @@
   const feedEl = $("feed");
   const filterPanelToggleBtnEl = $("filterPanelToggleBtn");
   const filterRatioBadgeEl = $("filterRatioBadge");
-  const filterActiveDotEl = $("filterActiveDot");
   const filterPanelEl = $("filterPanel");
   const filterTypeListEl = $("filterTypeList");
-  const clearTypesBtnEl = $("clearTypesBtn");
   const filterPanelSubjectCountEl = $("filterPanelSubjectCount");
   const filterCheckboxListEl = $("filterCheckboxList");
   const activeFilterStripEl = $("activeFilterStrip");
@@ -89,7 +102,6 @@
   const pauseTitleEl = $("pauseTitle");
   const pauseTextEl = $("pauseText");
   const continueBtnEl = $("continueBtn");
-  const sentinelEl = $("scrollSentinel");
   const feedViewEl = $("feedView");
   const savedViewEl = $("savedView");
   const savedListEl = $("savedList");
@@ -97,32 +109,60 @@
   const toastEl = $("toast");
 
   let toastTimer = null;
-  let scrollObserver = null;
+  let pauseObserver = null;
+  let scrollFrame = 0;
   let readObserver = null;
 
   /* ==========================================
      Lokal lagring (endast ID:n och lästdatum)
      ========================================== */
   function loadUserState() {
+    const empty = { version: 2, saved: [], read: {}, progress: {}, archived: [], feeds: {}, filters: {} };
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { saved: [], read: {} };
-      const parsed = JSON.parse(raw);
+      const current = localStorage.getItem(STORAGE_KEY);
+      const old = localStorage.getItem(LEGACY_STORAGE_KEY);
+      let parsed;
+      try { parsed = JSON.parse(current || old || "{}"); }
+      catch { parsed = JSON.parse(old || "{}"); }
+      if (!parsed || typeof parsed !== "object") return empty;
+      const read = parsed.read && typeof parsed.read === "object" ? parsed.read : {};
+      const progress = parsed.progress && typeof parsed.progress === "object" ? parsed.progress : {};
+      // V1 sparade bara läsdatum. Räkna varje gammalt läst korn som ett tillfälle.
+      for (const [id, date] of Object.entries(read)) {
+        if (typeof date === "string" && !progress[id]) {
+          progress[id] = { firstReadAt: date, lastReadAt: date, count: 1, correctStreak: 0 };
+        }
+      }
       return {
-        saved: Array.isArray(parsed.saved) ? parsed.saved : [],
-        read: parsed.read && typeof parsed.read === "object" ? parsed.read : {}
+        ...empty,
+        saved: Array.isArray(parsed.saved) ? [...new Set(parsed.saved.filter(x => typeof x === "string"))] : [],
+        read, progress,
+        archived: Array.isArray(parsed.archived) ? [...new Set(parsed.archived)] : [],
+        feeds: parsed.feeds && typeof parsed.feeds === "object" ? parsed.feeds : {},
+        filters: parsed.filters && typeof parsed.filters === "object" ? parsed.filters : {}
       };
-    } catch {
-      return { saved: [], read: {} };
-    }
+    } catch { return empty; }
   }
 
   function saveUserState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.userState));
-    } catch {
-      // Ignorera om lokal lagring inte är tillgänglig
-    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.userState)); }
+    catch { /* Korn fungerar även om lokal lagring inte är tillgänglig. */ }
+  }
+
+  function saveFilters() {
+    state.userState.filters = {
+      type: state.typeFilter, subjectMode: state.subjectFilterMode,
+      subjects: [...state.subjectSelection], tag: state.selectedTag
+    };
+    saveUserState();
+  }
+
+  function restoreFilters() {
+    const f = state.userState.filters;
+    state.typeFilter = TYPE_DEFS.some(t => t.key === f.type) ? f.type : "all";
+    state.subjectFilterMode = f.subjectMode === "subset" ? "subset" : "all";
+    state.subjectSelection = new Set(Array.isArray(f.subjects) ? f.subjects : []);
+    state.selectedTag = typeof f.tag === "string" ? f.tag : "";
   }
 
   function isSaved(id) {
@@ -136,7 +176,7 @@
       showToast("Borttaget från Guldkorn");
     } else {
       state.userState.saved.unshift(id);
-      showToast(`${label} som guldkorn ★`);
+      showToast(`${label} som guldkorn ◆`);
     }
     saveUserState();
     updateSavedCount();
@@ -147,18 +187,51 @@
     return Boolean(state.userState.read[postId]);
   }
 
-  function markAsRead(postId) {
-    if (!postId) return;
-    const today = getLocalISODate();
-    const wasAlreadyRead = Boolean(state.userState.read[postId]);
-    state.userState.read[postId] = today;
-    saveUserState();
-
-    if (!wasAlreadyRead) {
-      document.querySelectorAll(`[data-read-indicator="${CSS.escape(postId)}"]`).forEach((el) => {
-        el.classList.remove("hidden");
-      });
+  function markAsRead(postId, correct = null) {
+    if (!postId || state.view !== "feed" || state.dormantMode) return;
+    const post = state.allPosts.find(x => x.id === postId);
+    const wasDormant = post && isDormant(post);
+    const now = new Date().toISOString();
+    const p = state.userState.progress[postId] || { count: 0, correctStreak: 0, firstReadAt: now };
+    p.lastReadAt = now;
+    state.userState.read[postId] = now;
+    if (p.lastSessionId !== SESSION_ID) {
+      p.count = (Number(p.count) || 0) + 1;
+      p.lastSessionId = SESSION_ID;
     }
+    if (correct !== null) {
+      if (correct === false) {
+        p.correctStreak = 0;
+      } else if (p.lastCorrectSessionId !== SESSION_ID) {
+        p.correctStreak = (Number(p.correctStreak) || 0) + 1;
+        p.lastCorrectSessionId = SESSION_ID;
+      }
+    }
+    state.userState.progress[postId] = p;
+    state.qualifiedThisSession.add(postId);
+    saveUserState();
+    document.querySelectorAll(`[data-read-indicator="${CSS.escape(postId)}"]`).forEach(el => el.classList.remove("hidden"));
+    document.querySelectorAll(`[data-archive-id="${CSS.escape(postId)}"]`).forEach(btn => {
+      if (post) updateArchiveButton(btn, post);
+    });
+    if (post && Boolean(wasDormant) !== isDormant(post) && state.progress) updatePausePanel();
+  }
+
+  function isDormant(post) {
+    if (state.userState.archived.includes(post.id)) return true;
+    const p = state.userState.progress[post.id] || {};
+    return getPostType(post) === "quiz" ? (p.correctStreak || 0) >= 3 : (p.count || 0) >= 3;
+  }
+
+  function reactivate(post) {
+    state.userState.archived = state.userState.archived.filter(id => id !== post.id);
+    const p = state.userState.progress[post.id];
+    if (p) { p.count = 0; p.correctStreak = 0; p.lastSessionId = SESSION_ID; p.lastCorrectSessionId = SESSION_ID; }
+    // Gör kornet berättigat vid nästa urval även om det visats i en äldre omgång.
+    for (const feed of Object.values(state.userState.feeds)) {
+      if (Array.isArray(feed.served) && !feed.batch?.includes(post.id)) feed.served = feed.served.filter(id => id !== post.id);
+    }
+    saveUserState();
   }
 
   function updateSavedCount() {
@@ -169,29 +242,17 @@
     const saved = isSaved(id);
     document.querySelectorAll(`[data-save-id="${CSS.escape(id)}"]`).forEach((btn) => {
       btn.classList.toggle("is-active", saved);
+      btn.setAttribute("aria-pressed", String(saved));
       if (btn.dataset.saveMode === "icon") {
-        btn.textContent = saved ? "★" : "☆";
+        btn.textContent = saved ? "◆" : "◇";
       } else {
-        btn.textContent = saved ? "★ Sparad" : "☆ Spara";
+        btn.textContent = saved ? "◆ Sparad" : "◇ Spara";
       }
     });
   }
 
   function reconcileSavedIds() {
-    const validIds = new Set();
-    state.allPosts.forEach((p) => {
-      validIds.add(p.id);
-      if (Array.isArray(p.items)) {
-        p.items.forEach((it) => {
-          if (it.itemId) validIds.add(it.itemId);
-        });
-      }
-    });
-    const pruned = state.userState.saved.filter((id) => validIds.has(id));
-    if (pruned.length !== state.userState.saved.length) {
-      state.userState.saved = pruned;
-      saveUserState();
-    }
+    // Behåll referenser även om innehållet tillfälligt saknas.
     updateSavedCount();
   }
 
@@ -371,9 +432,9 @@
     return [...ordered, ...extras];
   }
 
-  function getAvailableTypes() {
-    const present = new Set(state.activePosts.map((p) => getPostType(p)));
-    return TYPE_DEFS.filter((t) => present.has(t.key));
+  function getPostTypeGroup(post) {
+    const type = getPostType(post);
+    return type === "post" || type === "textcard" ? "fact" : type;
   }
 
   function isSubjectActive(key) {
@@ -390,112 +451,84 @@
     return { available, selectedCount, total };
   }
 
-  function closeFilterPanel() {
+  function closeFilterPanel(apply = false) {
+    if (filterPanelEl.classList.contains("hidden")) return;
+    const before = filterKey();
+    if (apply && state.subjectDraft) {
+      const available = getAvailableSubjects();
+      state.subjectFilterMode = available.every(k => state.subjectDraft.has(k)) ? "all" : "subset";
+      state.subjectSelection = state.subjectFilterMode === "all" ? new Set() : new Set(state.subjectDraft);
+    }
+    state.subjectDraft = null;
     filterPanelEl.classList.add("hidden");
     filterPanelToggleBtnEl.setAttribute("aria-expanded", "false");
+    syncFilterUI();
+    if (filterKey() !== before) applyFilters();
+    else requestAnimationFrame(checkViewport);
   }
 
   function toggleFilterPanel() {
-    const willOpen = filterPanelEl.classList.contains("hidden");
-    filterPanelEl.classList.toggle("hidden", !willOpen);
-    filterPanelToggleBtnEl.setAttribute("aria-expanded", String(willOpen));
-    if (willOpen) renderFilterPanel();
+    if (!filterPanelEl.classList.contains("hidden")) { closeFilterPanel(false); return; }
+    state.subjectDraft = new Set(getAvailableSubjects().filter(isSubjectActive));
+    clearReadTimers();
+    filterPanelEl.classList.remove("hidden");
+    filterPanelToggleBtnEl.setAttribute("aria-expanded", "true");
+    renderFilterPanel();
   }
 
   function renderFilterButtonState() {
     const { selectedCount, total } = getSubjectCounts();
-    const isSubSubset = state.subjectFilterMode === "subset" && selectedCount < total;
-    const hasTypeOrTag = state.selectedTypes.size > 0 || Boolean(state.selectedTag);
-    const hasAny = isSubSubset || hasTypeOrTag;
+    const subset = state.subjectFilterMode === "subset" && selectedCount < total;
+    filterPanelToggleBtnEl.classList.toggle("has-filter", subset);
+    filterRatioBadgeEl.textContent = subset ? `${selectedCount}/${total}` : "";
+    filterRatioBadgeEl.classList.toggle("hidden", !subset);
+    filterPanelToggleBtnEl.setAttribute("aria-label", subset ? `Ämnen, ${selectedCount} av ${total} valda` : "Ämnen, alla valda");
+  }
 
-    filterPanelToggleBtnEl.classList.toggle("has-filter", hasAny);
-
-    if (isSubSubset) {
-      filterRatioBadgeEl.textContent = `${selectedCount}/${total}`;
-      filterRatioBadgeEl.classList.remove("hidden");
-    } else {
-      filterRatioBadgeEl.textContent = "";
-      filterRatioBadgeEl.classList.add("hidden");
-    }
-
-    filterActiveDotEl.classList.toggle("hidden", !hasTypeOrTag);
+  function renderTypeBar() {
+    filterTypeListEl.innerHTML = TYPE_DEFS.map(t => `
+      <button type="button" class="type-chip ${state.typeFilter === t.key ? "is-active" : ""}"
+        data-filter-type="${t.key}" aria-pressed="${state.typeFilter === t.key}">${t.label}</button>
+    `).join("");
+    filterTypeListEl.querySelectorAll("[data-filter-type]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.typeFilter === btn.dataset.filterType) return;
+        closeFilterPanel(false);
+        state.typeFilter = btn.dataset.filterType;
+        applyFilters();
+      });
+    });
   }
 
   function renderFilterPanel() {
-    // Nivå 1: Inläggstyper (visas som taggknappar)
-    const availableTypes = getAvailableTypes();
-    filterTypeListEl.innerHTML = availableTypes.map((t) => {
-      const active = state.selectedTypes.has(t.key);
-      return `
-        <button
-          type="button"
-          class="type-chip ${active ? "is-active" : ""}"
-          data-filter-type="${escapeHtml(t.key)}"
-          aria-pressed="${active}"
-        >${escapeHtml(t.label)}</button>
-      `;
-    }).join("");
-
-    clearTypesBtnEl.classList.toggle("hidden", state.selectedTypes.size === 0);
-
-    filterTypeListEl.querySelectorAll("[data-filter-type]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.filterType;
-        if (state.selectedTypes.has(key)) state.selectedTypes.delete(key);
-        else state.selectedTypes.add(key);
-        syncFilterUI();
-        buildQueueAndRender();
-      });
-    });
-
-    // Nivå 2: Ämnen inkl. Pubquiz (kryssrutor)
-    const { available, selectedCount, total } = getSubjectCounts();
-    filterPanelSubjectCountEl.textContent = `(${selectedCount}/${total})`;
-
-    filterCheckboxListEl.innerHTML = available.map((key) => {
+    const available = getAvailableSubjects();
+    const draft = state.subjectDraft || new Set(available.filter(isSubjectActive));
+    filterPanelSubjectCountEl.textContent = `(${draft.size}/${available.length})`;
+    $("allSubjectsBtn").textContent = draft.size === available.length ? "Avmarkera alla" : "Välj alla";
+    filterCheckboxListEl.innerHTML = available.map(key => {
       const meta = getSubjectMeta(key);
-      const checked = isSubjectActive(key);
-      const symHtml = meta.isPubquiz
-        ? BEER_SVG
-        : meta.flag
-          ? meta.flag
-          : escapeHtml(meta.code);
-      return `
-        <label class="filter-check-item">
-          <input type="checkbox" data-panel-subject="${escapeHtml(key)}" ${checked ? "checked" : ""} />
-          <span class="filter-check-sym ${meta.flag ? "is-flag" : ""}">${symHtml}</span>
-          <span>${escapeHtml(meta.label)}</span>
-        </label>
-      `;
+      const selected = draft.has(key);
+      return `<button type="button" class="subject-chip ${selected ? "is-active" : ""}"
+        data-panel-subject="${escapeHtml(key)}" aria-pressed="${selected}">
+        <span class="subject-chip-check" aria-hidden="true">${selected ? "✓" : ""}</span>${escapeHtml(meta.label)}
+      </button>`;
     }).join("");
-
-    filterCheckboxListEl.querySelectorAll("[data-panel-subject]").forEach((cb) => {
-      cb.addEventListener("change", () => {
-        handlePanelCheckboxChange(cb.dataset.panelSubject, cb.checked);
+    filterCheckboxListEl.querySelectorAll("[data-panel-subject]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.panelSubject;
+        if (state.subjectDraft.has(key)) state.subjectDraft.delete(key);
+        else state.subjectDraft.add(key);
+        renderFilterPanel();
+        filterCheckboxListEl.querySelector(`[data-panel-subject="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
       });
     });
   }
 
-  function handlePanelCheckboxChange(key, isChecked) {
-    const available = getAvailableSubjects();
-
-    if (state.subjectFilterMode === "all") {
-      if (!isChecked) {
-        state.subjectFilterMode = "subset";
-        state.subjectSelection = new Set(available.filter((k) => k !== key));
-      }
-    } else {
-      if (isChecked) state.subjectSelection.add(key);
-      else state.subjectSelection.delete(key);
-
-      if (available.length > 0 && available.every((k) => state.subjectSelection.has(k))) {
-        state.subjectFilterMode = "all";
-        state.subjectSelection.clear();
-      }
-    }
-
+  function applyFilters() {
+    saveFilters();
     syncFilterUI();
     buildQueueAndRender();
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function toggleSubjectFromCard(key) {
@@ -522,23 +555,10 @@
       showToast(`Lade till ${getSubjectMeta(key).label}`);
     }
 
-    syncFilterUI();
-    buildQueueAndRender();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    applyFilters();
   }
 
-  function removeSubjectFromStrip(key) {
-    const available = getAvailableSubjects();
-    if (state.subjectFilterMode === "all") {
-      state.subjectFilterMode = "subset";
-      state.subjectSelection = new Set(available.filter((k) => k !== key));
-    } else {
-      state.subjectSelection.delete(key);
-    }
-    showToast(`Tog bort ${getSubjectMeta(key).label}`);
-    syncFilterUI();
-    buildQueueAndRender();
-  }
+
 
   function toggleTagFilter(tag) {
     if (state.view !== "feed") switchView("feed");
@@ -550,108 +570,34 @@
       state.selectedTag = norm;
       showToast(`Filtrerar på #${norm}`);
     }
-    syncFilterUI();
-    buildQueueAndRender();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    applyFilters();
   }
 
   function clearAllFilters() {
-    state.selectedTypes.clear();
+    state.typeFilter = "all";
     state.subjectFilterMode = "all";
     state.subjectSelection.clear();
     state.selectedTag = "";
-    syncFilterUI();
-    buildQueueAndRender();
+    applyFilters();
   }
 
   function renderActiveFilterStrip() {
-    const { available, selectedCount, total } = getSubjectCounts();
-    const isSubSubset = state.subjectFilterMode === "subset" && selectedCount < total;
-    const hasTypes = state.selectedTypes.size > 0;
-    const hasTag = Boolean(state.selectedTag);
-
-    if (!isSubSubset && !hasTypes && !hasTag) {
-      activeFilterStripEl.classList.add("hidden");
-      activeFilterStripEl.innerHTML = "";
-      return;
-    }
-
-    const items = [];
-
-    if (hasTypes) {
-      state.selectedTypes.forEach((tKey) => {
-        items.push(
-          `<button type="button" class="filter-type-pill" data-remove-type="${escapeHtml(tKey)}" title="Ta bort ${escapeHtml(getTypeLabel(tKey))}">${escapeHtml(getTypeLabel(tKey))} ×</button>`
-        );
-      });
-    }
-
-    if (isSubSubset) {
-      if (selectedCount === 0) {
-        items.push(`<span class="muted" style="font-size:0.8rem;">Inga ämnen valda</span>`);
-      } else {
-        available
-          .filter((k) => state.subjectSelection.has(k))
-          .forEach((k) => {
-            const meta = getSubjectMeta(k);
-            items.push(`
-              <button
-                type="button"
-                class="el-tile is-mini"
-                data-group="${escapeHtml(meta.group)}"
-                data-remove-subject="${escapeHtml(k)}"
-                title="Ta bort ${escapeHtml(meta.label)} från filtret"
-              >
-                <span class="el-sym">${renderSubjectSymbol(meta)}</span>
-                <span class="el-label">${escapeHtml(meta.label)}</span>
-              </button>
-            `);
-          });
-      }
-    }
-
-    if (hasTag) {
-      items.push(
-        `<button type="button" class="filter-tag-pill" id="removeTagFilterBtn">#${escapeHtml(state.selectedTag)} ×</button>`
-      );
-    }
-
-    activeFilterStripEl.innerHTML = `
-      <div class="active-strip-items">${items.join("")}</div>
-      <button type="button" class="clear-filters-btn" id="clearAllFiltersBtn">Rensa</button>
-    `;
-    activeFilterStripEl.classList.remove("hidden");
-
-    activeFilterStripEl.querySelectorAll("[data-remove-type]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.selectedTypes.delete(btn.dataset.removeType);
-        syncFilterUI();
-        buildQueueAndRender();
-      });
-    });
-
-    activeFilterStripEl.querySelectorAll("[data-remove-subject]").forEach((btn) => {
-      btn.addEventListener("click", () => removeSubjectFromStrip(btn.dataset.removeSubject));
-    });
-
-    const rmTag = $("removeTagFilterBtn");
-    if (rmTag) rmTag.addEventListener("click", () => toggleTagFilter(state.selectedTag));
-    $("clearAllFiltersBtn").addEventListener("click", clearAllFilters);
+    activeFilterStripEl.classList.toggle("hidden", !state.selectedTag);
+    activeFilterStripEl.innerHTML = state.selectedTag
+      ? `<button type="button" class="filter-tag-pill" id="removeTagFilterBtn" aria-label="Ta bort taggfiltret">#${escapeHtml(state.selectedTag)} ×</button>` : "";
+    $("removeTagFilterBtn")?.addEventListener("click", () => toggleTagFilter(state.selectedTag));
   }
 
   function syncFilterUI() {
     renderFilterButtonState();
-    if (!filterPanelEl.classList.contains("hidden")) {
-      renderFilterPanel();
-    }
+    renderTypeBar();
+    if (!filterPanelEl.classList.contains("hidden")) renderFilterPanel();
     renderActiveFilterStrip();
   }
 
   function getFilteredPosts() {
     return state.activePosts.filter((post) => {
-      if (state.selectedTypes.size > 0) {
-        if (!state.selectedTypes.has(getPostType(post))) return false;
-      }
+      if (state.typeFilter !== "all" && getPostTypeGroup(post) !== state.typeFilter) return false;
 
       if (state.subjectFilterMode === "subset") {
         if (state.subjectSelection.size === 0) return false;
@@ -670,35 +616,61 @@
   /* ==========================================
      Läst-observatör (tyst markering efter 2 sek)
      ========================================== */
-  function setupReadObserver() {
-    if (readObserver) readObserver.disconnect();
-    readObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const postId = entry.target.dataset.observeRead;
-          if (!postId || isRead(postId)) return;
+  function readVisibility(el) {
+    const rect = el.getBoundingClientRect();
+    const top = document.querySelector(".topbar").getBoundingClientRect().bottom;
+    const usable = Math.max(0, window.innerHeight - top);
+    const visible = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, top));
+    return usable > 0 && rect.height > 0 && visible >= 0.55 * Math.min(rect.height, usable);
+  }
 
-          if (entry.isIntersecting) {
-            if (!state.readTimers.has(postId)) {
-              const timer = setTimeout(() => {
-                markAsRead(postId);
-                state.readTimers.delete(postId);
-              }, READ_DWELL_MS);
-              state.readTimers.set(postId, timer);
-            }
-          } else if (state.readTimers.has(postId)) {
-            clearTimeout(state.readTimers.get(postId));
-            state.readTimers.delete(postId);
-          }
-        });
-      },
-      { threshold: 0.55 }
-    );
+  function checkReadVisibility() {
+    if (document.hidden || state.view !== "feed" || state.dormantMode || !filterPanelEl.classList.contains("hidden")) {
+      clearReadTimers(); return;
+    }
+    for (const el of state.readVisible) {
+      const id = el.dataset.observeRead;
+      if (!el.isConnected || state.qualifiedThisSession.has(id)) {
+        state.readVisible.delete(el);
+        readObserver?.unobserve(el);
+        continue;
+      }
+      const qualifies = readVisibility(el);
+      if (qualifies && !state.readTimers.has(id)) {
+        state.readTimers.set(id, setTimeout(() => {
+          state.readTimers.delete(id);
+          if (!document.hidden && state.view === "feed" && !state.dormantMode && el.isConnected && readVisibility(el)) markAsRead(id);
+        }, READ_DWELL_MS));
+      } else if (!qualifies && state.readTimers.has(id)) {
+        clearTimeout(state.readTimers.get(id)); state.readTimers.delete(id);
+      }
+    }
+  }
+
+  function setupReadObserver() {
+    readObserver?.disconnect();
+    readObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) state.readVisible.add(entry.target);
+        else {
+          state.readVisible.delete(entry.target);
+          const id = entry.target.dataset.observeRead;
+          clearTimeout(state.readTimers.get(id)); state.readTimers.delete(id);
+        }
+      }
+      checkReadVisibility();
+    }, { threshold: [0, 0.25, 0.55, 0.75, 1] });
   }
 
   function clearReadTimers() {
-    state.readTimers.forEach((t) => clearTimeout(t));
+    state.readTimers.forEach(t => clearTimeout(t));
     state.readTimers.clear();
+  }
+
+  function resetReadObserver() {
+    clearReadTimers();
+    state.readVisible.clear();
+    readObserver?.disconnect();
   }
 
   /* ==========================================
@@ -746,7 +718,7 @@
     const displayDate = formatPostDate(post.createdAt);
     return `
       <span class="post-date" title="${escapeHtml(post.createdAt || "")}">
-        <span class="read-check ${readDone ? "" : "hidden"}" data-read-indicator="${escapeHtml(post.id)}" title="Läst">✓</span>
+        <span class="read-check ${readDone ? "" : "hidden"}" data-read-indicator="${escapeHtml(post.id)}" title="${getPostType(post) === "quiz" || getPostType(post) === "exercise" ? "Genomfört" : "Läst"}">✓</span>
         <span>${escapeHtml(displayDate)}</span>
       </span>
     `;
@@ -773,8 +745,8 @@
     const saved = isSaved(postId);
     return `
       <div class="post-footer">
-        <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(postId)}" data-save-mode="full">
-          ${saved ? "★ Sparad" : "☆ Spara"}
+        <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(postId)}" data-save-mode="full" aria-pressed="${saved}">
+          ${saved ? "◆ Sparad" : "◇ Spara"}
         </button>
       </div>
     `;
@@ -807,6 +779,7 @@
     const isPubquiz = type === "quiz" && subjects.includes("pubquiz");
 
     const article = document.createElement("article");
+    article.dataset.postId = post.id;
     article.className = `post-card post-type-${type} ${isPubquiz ? "is-pubquiz" : ""}`;
 
     if (type === "post") {
@@ -856,6 +829,7 @@
       renderExerciseCard(article, post, options);
     }
 
+    if (type !== "exercise") addArchiveButton(article, post, options);
     return article;
   }
 
@@ -909,7 +883,7 @@
         explEl.classList.remove("hidden");
         bindCardMetaEvents(explEl);
 
-        if (!options.disableReadTracking) markAsRead(post.id);
+        if (!options.disableReadTracking) markAsRead(post.id, chosen === correct);
       });
     });
   }
@@ -937,7 +911,7 @@
       article.innerHTML = `
         <div class="exercise-teaser-meta">
           <span class="post-date" title="${escapeHtml(post.createdAt || "")}">
-            <span class="read-check ${readDone ? "" : "hidden"}" data-read-indicator="${escapeHtml(post.id)}" title="Läst">✓</span>
+            <span class="read-check ${readDone ? "" : "hidden"}" data-read-indicator="${escapeHtml(post.id)}" title="${getPostType(post) === "quiz" || getPostType(post) === "exercise" ? "Genomfört" : "Läst"}">✓</span>
             <span>${escapeHtml(displayDate)}</span>
           </span>
         </div>
@@ -956,6 +930,7 @@
       article.querySelector(".exercise-teaser").addEventListener("click", () => {
         if (items.length > 0) showStep(0);
       });
+      addArchiveButton(article, post, options);
     }
 
     function showStep(index) {
@@ -996,8 +971,8 @@
           </div>
 
           <div class="exercise-controls">
-            <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="full">
-              ${saved ? "★ Sparad" : "☆ Spara"}
+            <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="full" aria-pressed="${saved}">
+              ${saved ? "◆ Sparad" : "◇ Spara"}
             </button>
             <button class="primary-btn next-step-btn" type="button">Visa svar</button>
           </div>
@@ -1053,8 +1028,8 @@
                   </div>
                   <div class="summary-item-actions">
                     ${ttsCode ? `<button class="audio-btn small" type="button" data-speak="${escapeHtml(prompt)}" aria-label="Lyssna">🔊</button>` : ""}
-                    <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="icon" aria-label="Spara som guldkorn">
-                      ${saved ? "★" : "☆"}
+                    <button class="reaction-btn ${saved ? "is-active" : ""}" type="button" data-save-id="${escapeHtml(item.itemId)}" data-save-mode="icon" aria-pressed="${saved}" aria-label="Spara som guldkorn">
+                      ${saved ? "◆" : "◇"}
                     </button>
                   </div>
                 </li>
@@ -1075,6 +1050,7 @@
       bindCardMetaEvents(article);
       article.querySelector(".repeat-btn").addEventListener("click", () => showStep(0));
       article.querySelector(".done-btn").addEventListener("click", showTeaser);
+      addArchiveButton(article, post, options);
     }
 
     showTeaser();
@@ -1083,125 +1059,358 @@
   /* ==========================================
      Flödesmotor (olästa först, smart paus)
      ========================================== */
-  function buildQueueAndRender(forceIncludeRead = false) {
-    clearReadTimers();
-    feedEl.innerHTML = "";
-    pauseCardEl.classList.add("hidden");
-    feedNoticeEl.classList.add("hidden");
-    state.shownCount = 0;
-    state.nextPauseAt = PAUSE_INTERVAL;
-    state.isPaused = false;
-
-    const pool = getFilteredPosts();
-    if (pool.length === 0) {
-      const noSubjects = state.subjectFilterMode === "subset" && state.subjectSelection.size === 0;
-      const emptyMsg = noSubjects
-        ? "Inga ämnen valda just nu."
-        : "Inga inlägg matchar din filterkombination just nu.";
-      feedEl.innerHTML = `
-        <div class="empty-state">
-          <p><strong>${emptyMsg}</strong></p>
-          <p>Ändra urvalet i <em>Filter</em> eller nollställ för att se fler korn.</p>
-          <button type="button" class="secondary-btn" id="emptyResetBtn" style="margin-top:0.5rem;">Rensa alla filter</button>
-        </div>
-      `;
-      const rb = $("emptyResetBtn");
-      if (rb) rb.addEventListener("click", clearAllFilters);
-      return;
-    }
-
-    const unread = shuffle(pool.filter((p) => !isRead(p.id)));
-    const readSortedOldestFirst = pool
-      .filter((p) => isRead(p.id))
-      .sort((a, b) => String(state.userState.read[a.id] || "").localeCompare(String(state.userState.read[b.id] || "")));
-
-    if (!forceIncludeRead && unread.length > 0) {
-      state.sessionQueue = unread;
-    } else {
-      state.sessionQueue = shuffle(readSortedOldestFirst.length > 0 ? readSortedOldestFirst : pool);
-      if (!forceIncludeRead && unread.length === 0 && pool.length > 0) {
-        feedNoticeEl.textContent = "Alla inlägg här är lästa – visar ett omblandat urval.";
-        feedNoticeEl.classList.remove("hidden");
-      }
-    }
-
-    appendChunk();
+  // Lagra kön per filterkombination. En omgång är inte avslutad förrän
+  // pauspanelen faktiskt blivit synlig. Renderade kort räknas aldrig som lästa.
+  function filterKey() {
+    return JSON.stringify([state.typeFilter, state.subjectFilterMode,
+      state.subjectFilterMode === "subset" ? [...state.subjectSelection].sort() : [], state.selectedTag.toLowerCase()]);
   }
 
-  function appendChunk() {
-    if (state.isPaused || state.view !== "feed") return;
+  function postMap() {
+    return new Map(getFilteredPosts().map(p => [p.id, p]));
+  }
 
-    const remainingLimit = state.nextPauseAt - state.shownCount;
-    const toAdd = Math.min(CHUNK_SIZE, remainingLimit, state.sessionQueue.length);
+  function sortRead(posts) {
+    return shuffle(posts).sort((a, b) => {
+      const t = id => Date.parse(state.userState.progress[id]?.lastReadAt || state.userState.read[id] || "") || 0;
+      return t(a.id) - t(b.id);
+    });
+  }
 
-    if (toAdd <= 0) {
-      if (state.sessionQueue.length === 0) {
-        triggerPause("caughtup");
-      } else {
-        triggerPause("limit");
+  function activePool() {
+    return getFilteredPosts().filter(p => !isDormant(p));
+  }
+
+  function dormantPool() {
+    return getFilteredPosts().filter(isDormant);
+  }
+
+  function makeProgress() {
+    const pool = activePool();
+    const unread = shuffle(pool.filter(p => !isRead(p.id)));
+    const phase = unread.length ? "unread" : "read";
+    return { phase, queue: (unread.length ? unread : sortRead(pool)).map(p => p.id),
+      batch: [], served: [], reached: false, anchor: null, offset: 0 };
+  }
+
+  function persistProgress() {
+    if (!state.progress) return;
+    state.userState.feeds[state.progressKey] = state.progress;
+    // Begränsa historiken av filterkombinationer, utan att röra läsdata eller Guldkorn.
+    const keys = Object.keys(state.userState.feeds);
+    if (keys.length > 30) {
+      for (const key of keys) {
+        if (key !== state.progressKey && Object.keys(state.userState.feeds).length > 30) delete state.userState.feeds[key];
       }
-      return;
     }
+    saveUserState();
+  }
 
+  function reconcileProgress(progress) {
+    const available = new Map(activePool().map(p => [p.id, p]));
+    const all = postMap();
+    progress.batch = [...new Set(progress.batch)].filter(id => all.has(id) && !isDormant(all.get(id)));
+    progress.served = [...new Set([...progress.served, ...progress.batch])];
+    const eligible = p => progress.phase === "unread" ? !isRead(p.id) : isRead(p.id);
+    const served = new Set(progress.served);
+    progress.queue = [...new Set(progress.queue)].filter(id => available.has(id) && !served.has(id) && eligible(available.get(id)));
+    const known = new Set([...served, ...progress.queue]);
+    const additions = [...available.values()].filter(p => eligible(p) && !known.has(p.id));
+    if (progress.phase === "unread") progress.queue.push(...shuffle(additions).map(p => p.id));
+    else progress.queue.push(...sortRead(additions).map(p => p.id));
+    return progress;
+  }
+
+  function readCandidates() {
+    const displayed = new Set([...feedEl.querySelectorAll("[data-post-id]")].map(el => el.dataset.postId));
+    return sortRead(activePool().filter(p => isRead(p.id) && !displayed.has(p.id)));
+  }
+
+  function beginNextBatch() {
+    const p = state.progress;
+    p.batch = p.queue.splice(0, CHUNK_SIZE);
+    p.served = [...new Set([...p.served, ...p.batch])];
+    p.reached = false;
+    p.anchor = null;
+    p.offset = 0;
+    persistProgress();
+  }
+
+  function beginReadPhase() {
+    const p = state.progress;
+    p.phase = "read";
+    p.queue = readCandidates().map(x => x.id);
+    // Läsomgången kan omfatta korn från äldre besök, men undvik dubbla kort på samma sida.
+    p.served = [...new Set([...feedEl.querySelectorAll("[data-post-id]")].map(el => el.dataset.postId))];
+  }
+
+  function renderIds(ids, { dormant = false } = {}) {
+    const map = postMap();
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < toAdd; i++) {
-      const post = state.sessionQueue.shift();
-      if (!post) break;
-      frag.appendChild(createPostElement(post));
-      state.shownCount++;
+    let first = null;
+    for (const id of ids) {
+      const post = map.get(id);
+      if (!post) continue;
+      const article = createPostElement(post, { disableReadTracking: dormant, dormant });
+      if (!first) first = article;
+      frag.appendChild(article);
     }
     feedEl.appendChild(frag);
-
-    if (state.sessionQueue.length === 0) {
-      triggerPause("caughtup");
-    } else if (state.shownCount >= state.nextPauseAt) {
-      triggerPause("limit");
-    }
+    return first;
   }
 
-  function triggerPause(reason) {
-    state.isPaused = true;
-    state.pauseReason = reason;
-    if (reason === "caughtup") {
-      const poolSize = getFilteredPosts().length;
-      if (poolSize === 1) {
-        pauseCardEl.classList.add("hidden");
-        return;
+  function buildQueueAndRender({ opening = false, restorePosition = false } = {}) {
+    resetReadObserver();
+    feedEl.replaceChildren();
+    feedNoticeEl.classList.add("hidden");
+    pauseCardEl.classList.add("hidden");
+    $("topContinue").classList.add("hidden");
+    state.dormantMode = false;
+    state.dormantQueue = [];
+    state.progressKey = filterKey();
+    let p = state.userState.feeds[state.progressKey];
+    if (!p || !Array.isArray(p.batch) || !Array.isArray(p.queue) || !Array.isArray(p.served)
+        || !["unread", "read"].includes(p.phase)) p = makeProgress();
+    state.progress = reconcileProgress(p);
+
+    if (opening && p.reached) {
+      // Vid en verklig omstart går vi vidare med nästa aktiva omgång.
+      // Vilande innehåll öppnas däremot aldrig automatiskt.
+      if (p.phase === "read" && activePool().some(x => !isRead(x.id) && !p.served.includes(x.id))) {
+        state.progress = p = makeProgress();
+      } else if (!p.queue.length && p.phase === "unread" && readCandidates().length) {
+        beginReadPhase();
+      } else if (!p.queue.length) {
+        state.progress = p = makeProgress();
       }
-      pauseTitleEl.textContent = "Du är ikapp";
-      pauseTextEl.textContent = "Alla olästa korn i det här urvalet har visats.";
-      continueBtnEl.textContent = "Blanda om allt";
-    } else {
-      pauseTitleEl.textContent = `${state.shownCount} korn visade`;
-      pauseTextEl.textContent = "Bra skroll! Vill du fortsätta vidare eller ta en paus?";
-      continueBtnEl.textContent = "Fortsätt";
+      beginNextBatch();
+    } else if (!p.batch.length && p.queue.length) {
+      beginNextBatch();
     }
+    persistProgress();
+
+    if (!getFilteredPosts().length) {
+      feedEl.innerHTML = '<div class="empty-state"><p><strong>Inga korn matchar ditt urval.</strong></p><button id="emptyResetBtn" type="button" class="secondary-btn">Återställ filter</button></div>';
+      $("emptyResetBtn").addEventListener("click", clearAllFilters);
+      return;
+    }
+
+    const anchor = restorePosition && !p.reached ? p.anchor : null;
+    const offset = Number(p.offset) || 0;
+    renderIds(p.batch);
+    updatePausePanel();
+    if (anchor) {
+      const card = feedEl.querySelector(`[data-post-id="${CSS.escape(anchor)}"]`);
+      if (card) window.scrollBy({ top: card.getBoundingClientRect().top - offset, behavior: "instant" });
+    }
+    requestAnimationFrame(checkViewport);
+  }
+
+  function updatePausePanel() {
+    if (!state.progress) return;
+    const p = state.progress;
+    let title, description, label = "", action = "";
+    const dormantCount = dormantPool().length;
+    if (state.dormantMode) {
+      title = state.dormantQueue.length ? "En stunds kunskap" : "Du har nått slutet på vilande korn";
+      description = state.dormantQueue.length
+        ? "Ta gärna en paus. Du kan fortsätta med fler vilande korn om du vill."
+        : "Du kan återaktivera korn som du vill ska återkomma i flödet.";
+      if (state.dormantQueue.length) {
+        label = `Visa ${Math.min(CHUNK_SIZE, state.dormantQueue.length)} vilande korn till`;
+        action = "dormant";
+      }
+    } else if (p.queue.length) {
+      title = "En stunds kunskap";
+      description = "Ta gärna en paus. Nästa gång fortsätter Korn där du slutade.";
+      label = `Visa ${Math.min(CHUNK_SIZE, p.queue.length)} korn till`;
+      action = "next";
+    } else if (p.phase === "unread" && readCandidates().length) {
+      title = "Dags att återupptäcka?";
+      description = "Alla olästa korn i ditt nuvarande urval har visats. Ta gärna en paus eller återupptäck tidigare korn.";
+      label = "Visa tidigare korn";
+      action = "read";
+    } else {
+      title = "Du är ikapp";
+      description = dormantCount
+        ? "Du har nått slutet på de aktiva kornen i ditt urval. Vilande korn har lagts åt sidan efter repetition eller på eget val."
+        : "Alla aktiva korn i ditt urval har visats. Fortsätt gärna en annan gång.";
+    }
+    state.pauseAction = action;
+    pauseTitleEl.textContent = title;
+    pauseTextEl.textContent = description;
+    continueBtnEl.textContent = label;
+    continueBtnEl.classList.toggle("hidden", !action);
+    const dormantBtn = $("showDormantBtn");
+    dormantBtn.textContent = state.dormantMode ? "Till aktiva korn" : `Visa vilande korn (${dormantCount})`;
+    dormantBtn.classList.toggle("hidden", !state.dormantMode && (Boolean(action) || !dormantCount));
     pauseCardEl.classList.remove("hidden");
+    updateTopContinue();
+  }
+
+  function updateTopContinue() {
+    const show = state.view === "feed" && !state.dormantMode && state.progress?.reached &&
+      ["next", "read"].includes(state.pauseAction) && window.scrollY < 160;
+    $("topContinue").classList.toggle("hidden", !show);
+    if (show) $("topContinueBtn").textContent = continueBtnEl.textContent + " ↓";
+  }
+
+  function scrollToCard(card) {
+    if (!card) { pauseCardEl.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); return; }
+    const headerHeight = document.querySelector(".topbar").getBoundingClientRect().height;
+    // Flytta fokus utan att förlora den nya positionen för tangentbordsanvändare.
+    card.tabIndex = -1;
+    card.focus({ preventScroll: true });
+    window.scrollBy({ top: card.getBoundingClientRect().top - headerHeight - 10, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
 
   function handlePauseContinue() {
-    if (state.pauseReason === "caughtup") {
-      buildQueueAndRender(true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      state.isPaused = false;
-      state.nextPauseAt += PAUSE_INTERVAL;
-      pauseCardEl.classList.add("hidden");
-      appendChunk();
+    if (state.view !== "feed") return;
+    if (state.dormantMode) {
+      if (state.pauseAction !== "dormant") return;
+      const ids = state.dormantQueue.splice(0, CHUNK_SIZE);
+      state.dormantReached = false;
+      const first = renderIds(ids, { dormant: true });
+      updatePausePanel();
+      scrollToCard(first);
+      return;
+    }
+    if (!["next", "read"].includes(state.pauseAction)) return;
+    if (state.pauseAction === "read") beginReadPhase();
+    // Behåll de tidigare korten där de ligger. Nästa omgång läggs till nedanför.
+    beginNextBatch();
+    $("topContinue").classList.add("hidden");
+    const first = renderIds(state.progress.batch);
+    updatePausePanel();
+    scrollToCard(first);
+  }
+
+  function showDormant() {
+    if (state.dormantMode) {
+      buildQueueAndRender();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    const pool = sortRead(dormantPool());
+    if (!pool.length) return;
+    state.dormantMode = true;
+    clearReadTimers();
+    // Ett korn som nyss blev vilande får inte finnas dubbelt på samma sida.
+    const dormantIds = new Set(pool.map(p => p.id));
+    for (const el of feedEl.querySelectorAll("[data-post-id]")) {
+      if (dormantIds.has(el.dataset.postId)) {
+        state.readVisible.delete(el);
+        readObserver?.unobserve(el);
+        el.remove();
+      }
+    }
+    state.dormantQueue = pool.map(p => p.id);
+    state.dormantReached = false;
+    const section = document.createElement("div");
+    section.className = "feed-notice dormant-heading";
+    section.textContent = "Vilande korn · återaktivera om du vill se dem i det vanliga flödet.";
+    feedEl.append(section);
+    const ids = state.dormantQueue.splice(0, CHUNK_SIZE);
+    const first = renderIds(ids, { dormant: true });
+    updatePausePanel();
+    scrollToCard(first);
+  }
+
+  function updateArchiveButton(btn, post) {
+    const dormant = isDormant(post);
+    const wasDormant = btn.dataset.dormantCard === "true";
+    btn.textContent = dormant ? "Aktivera igen" : "Lägg vilande";
+    btn.setAttribute("aria-label", dormant ? "Återaktivera kornet" : "Lägg kornet vilande");
+    btn.classList.toggle("is-dormant", dormant || wasDormant);
+  }
+
+  function addArchiveButton(article, post, options) {
+    if (options.disableReadTracking && !options.dormant) return;
+    if (article.querySelector("[data-archive-id]")) return;
+    let footer = article.querySelector(".post-footer");
+    if (!footer) {
+      footer = document.createElement("div");
+      footer.className = "post-footer archive-footer";
+      article.appendChild(footer);
+    }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "archive-btn";
+    btn.dataset.archiveId = post.id;
+    btn.dataset.dormantCard = String(Boolean(options.dormant));
+    updateArchiveButton(btn, post);
+    footer.prepend(btn);
+    btn.addEventListener("click", () => {
+      if (isDormant(post)) {
+        reactivate(post);
+        showToast("Kornet är aktivt igen");
+        if (options.dormant) article.remove();
+        else updateArchiveButton(btn, post);
+      } else {
+        state.userState.archived.push(post.id);
+        clearTimeout(state.readTimers.get(post.id));
+        state.readTimers.delete(post.id);
+        showToast("Kornet ligger nu vilande");
+        // Om det återfinns i flera filterköer hanteras det också vid nästa återläsning.
+        feedEl.querySelectorAll(`[data-post-id="${CSS.escape(post.id)}"]`).forEach(el => {
+          state.readVisible.delete(el); readObserver?.unobserve(el); el.remove();
+        });
+        state.progress.batch = state.progress.batch.filter(id => id !== post.id);
+      }
+      state.progress.queue = state.progress.queue.filter(id => id !== post.id);
+      state.dormantQueue = state.dormantQueue.filter(id => id !== post.id);
+      persistProgress();
+      updatePausePanel();
+    });
+  }
+
+  function rememberAnchor() {
+    if (!state.progress || state.progress.reached || state.view !== "feed" || state.dormantMode) return;
+    const top = document.querySelector(".topbar").getBoundingClientRect().bottom;
+    const cards = [...feedEl.querySelectorAll("[data-post-id]")].filter(el => state.progress.batch.includes(el.dataset.postId));
+    const visible = cards.find(el => el.getBoundingClientRect().bottom > top && el.getBoundingClientRect().top < window.innerHeight);
+    if (visible) {
+      const offset = Math.round(visible.getBoundingClientRect().top);
+      if (state.progress.anchor !== visible.dataset.postId || Math.abs(state.progress.offset - offset) > 20) {
+        state.progress.anchor = visible.dataset.postId;
+        state.progress.offset = offset;
+        persistProgress();
+      }
     }
   }
 
-  function setupInfiniteScroll() {
-    if (scrollObserver) scrollObserver.disconnect();
-    scrollObserver = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !state.isPaused && state.view === "feed") {
-          appendChunk();
-        }
-      },
-      { rootMargin: "350px 0px" }
-    );
-    scrollObserver.observe(sentinelEl);
+  function checkViewport() {
+    if (state.view !== "feed" || document.hidden || !state.progress || !filterPanelEl.classList.contains("hidden")) return;
+    checkReadVisibility();
+    if (!pauseCardEl.classList.contains("hidden")) {
+      const r = pauseCardEl.getBoundingClientRect();
+      const top = document.querySelector(".topbar").getBoundingClientRect().bottom;
+      const visible = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, top));
+      if (r.height > 0 && visible >= Math.min(80, r.height / 2)) {
+        if (!state.dormantMode && !state.progress?.reached) {
+          state.progress.reached = true;
+          persistProgress();
+        } else if (state.dormantMode) state.dormantReached = true;
+      }
+    }
+    rememberAnchor();
+    updateTopContinue();
+  }
+
+  function setupPauseTracking() {
+    pauseObserver?.disconnect();
+    pauseObserver = new IntersectionObserver(() => checkViewport(), { threshold: [0, 0.25, 0.6, 1] });
+    pauseObserver.observe(pauseCardEl);
+    window.addEventListener("scroll", () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; checkViewport(); });
+    }, { passive: true });
+    window.addEventListener("resize", checkViewport);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { clearReadTimers(); rememberAnchor(); persistProgress(); }
+      else checkViewport();
+    });
+    window.addEventListener("pagehide", () => { rememberAnchor(); persistProgress(); clearReadTimers(); });
   }
 
   /* ==========================================
@@ -1257,7 +1466,7 @@
             </span>
             <div class="summary-item-actions">
               ${ttsCode ? `<button class="audio-btn small" type="button" aria-label="Lyssna">🔊</button>` : ""}
-              <button class="reaction-btn is-active" type="button" aria-label="Ta bort">★</button>
+              <button class="reaction-btn is-active" type="button" aria-label="Ta bort">◆</button>
             </div>
           </div>
           <div style="font-size:1.15rem;font-weight:700;">${escapeHtml(prompt)}</div>
@@ -1276,13 +1485,20 @@
       }
     });
 
-    if (count === 0) {
+    if (count === 0 && state.userState.saved.length === 0) {
       savedListEl.innerHTML = `
         <div class="empty-state">
           <p><strong>Inga guldkorn sparade ännu.</strong></p>
-          <p>Tryck på <em>☆ Spara</em> på ett inlägg eller övningskort för att samla dem här.</p>
+          <p>Tryck på <em>◇ Spara</em> på ett inlägg eller övningskort för att samla dem här.</p>
         </div>
       `;
+    }
+    const missing = state.userState.saved.length - count;
+    if (missing > 0) {
+      const note = document.createElement("p");
+      note.className = "feed-notice";
+      note.textContent = `${missing} sparade korn saknas i det aktuella innehållet. De sparade referenserna finns kvar.`;
+      savedListEl.appendChild(note);
     }
   }
 
@@ -1290,79 +1506,60 @@
      Vyer & händelser
      ========================================== */
   function switchView(viewName) {
+    closeFilterPanel(false);
+    if (state.view === "feed") rememberAnchor();
     state.view = viewName;
-    const isSaved = viewName === "saved";
-    feedViewEl.classList.toggle("hidden", isSaved);
-    savedViewEl.classList.toggle("hidden", !isSaved);
-    filterPanelToggleBtnEl.classList.toggle("hidden", isSaved);
-    $("savedToggleBtn").setAttribute("aria-pressed", String(isSaved));
-    if (isSaved) {
-      closeFilterPanel();
+    const saved = viewName === "saved";
+    feedViewEl.classList.toggle("hidden", saved);
+    savedViewEl.classList.toggle("hidden", !saved);
+    filterPanelToggleBtnEl.classList.toggle("hidden", saved);
+    $("typeBar").classList.toggle("hidden", saved);
+    $("savedToggleBtn").setAttribute("aria-pressed", String(saved));
+    if (saved) {
       clearReadTimers();
       renderSavedView();
     }
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (!saved) requestAnimationFrame(checkViewport);
   }
 
   function bindEvents() {
     $("brandBtn").addEventListener("click", () => {
+      if (!filterPanelEl.classList.contains("hidden")) closeFilterPanel(false);
       if (state.view !== "feed") switchView("feed");
-      else window.scrollTo({ top: 0, behavior: "smooth" });
+      if (state.dormantMode) buildQueueAndRender();
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     });
-    $("savedToggleBtn").addEventListener("click", () => {
-      switchView(state.view === "saved" ? "feed" : "saved");
-    });
+    $("savedToggleBtn").addEventListener("click", () => switchView(state.view === "saved" ? "feed" : "saved"));
     $("backToFeedBtn").addEventListener("click", () => switchView("feed"));
     continueBtnEl.addEventListener("click", handlePauseContinue);
-    $("backToTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
-    filterPanelToggleBtnEl.addEventListener("click", (e) => {
-      e.stopPropagation();
-      toggleFilterPanel();
+    $("topContinueBtn").addEventListener("click", handlePauseContinue);
+    $("showDormantBtn").addEventListener("click", showDormant);
+    $("backToTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
+    filterPanelToggleBtnEl.addEventListener("click", e => { e.stopPropagation(); toggleFilterPanel(); });
+    $("applySubjectsBtn").addEventListener("click", () => closeFilterPanel(true));
+    $("allSubjectsBtn").addEventListener("click", () => {
+      const available = getAvailableSubjects();
+      state.subjectDraft = state.subjectDraft.size === available.length ? new Set() : new Set(available);
+      renderFilterPanel();
     });
-
-    clearTypesBtnEl.addEventListener("click", () => {
-      state.selectedTypes.clear();
-      syncFilterUI();
-      buildQueueAndRender();
+    document.addEventListener("click", e => {
+      if (!filterPanelEl.classList.contains("hidden") && !e.composedPath().includes(filterPanelEl) && !e.composedPath().includes(filterPanelToggleBtnEl)) closeFilterPanel(false);
     });
-
-    $("checkAllSubjectsBtn").addEventListener("click", () => {
-      state.subjectFilterMode = "all";
-      state.subjectSelection.clear();
-      syncFilterUI();
-      buildQueueAndRender();
-    });
-
-    $("uncheckAllSubjectsBtn").addEventListener("click", () => {
-      state.subjectFilterMode = "subset";
-      state.subjectSelection.clear();
-      syncFilterUI();
-      buildQueueAndRender();
-    });
-
-    document.addEventListener("click", (e) => {
-      if (
-        !filterPanelEl.classList.contains("hidden") &&
-        !filterPanelEl.contains(e.target) &&
-        !filterPanelToggleBtnEl.contains(e.target)
-      ) {
-        closeFilterPanel();
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", e => {
       if (e.key === "Escape" && !filterPanelEl.classList.contains("hidden")) {
-        closeFilterPanel();
+        closeFilterPanel(false);
+        filterPanelToggleBtnEl.focus();
       }
     });
   }
 
   async function init() {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     updateSavedCount();
     bindEvents();
     setupReadObserver();
-    setupInfiniteScroll();
+    setupPauseTracking();
 
     if ("speechSynthesis" in window) {
       refreshVoices();
@@ -1376,8 +1573,9 @@
       state.allPosts = Array.isArray(data) ? data : [];
       reconcileSavedIds();
       state.activePosts = state.allPosts.filter((p) => isPostActive(p));
+      restoreFilters();
       syncFilterUI();
-      buildQueueAndRender();
+      buildQueueAndRender({ opening: true, restorePosition: true });
     } catch (err) {
       feedEl.innerHTML = `
         <div class="empty-state">

@@ -10,7 +10,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23526b50'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23f9f7f2'%3E%E2%97%88%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <header class="topbar">
@@ -27,48 +27,36 @@
           type="button"
           aria-expanded="false"
           aria-controls="filterPanel"
-          aria-label="Filtrera inlägg"
+          aria-label="Filtrera ämnen"
         >
           <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="6" x2="20" y2="6"/>
             <line x1="7" y1="12" x2="17" y2="12"/>
             <line x1="10" y1="18" x2="14" y2="18"/>
           </svg>
-          <span>Filter</span>
+          <span>Ämnen</span>
           <span id="filterRatioBadge" class="count-badge hidden"></span>
-          <span id="filterActiveDot" class="filter-dot hidden" aria-hidden="true"></span>
         </button>
 
         <button id="savedToggleBtn" class="icon-pill" type="button" aria-pressed="false">
-          <span aria-hidden="true">☆</span>
+          <span class="gold-mark" aria-hidden="true">◆</span>
           <span>Guldkorn</span>
           <span id="savedCount" class="count-badge">0</span>
         </button>
       </div>
     </div>
 
-    <section id="filterPanel" class="filter-panel hidden" aria-label="Filtrera flödet">
+    <div id="typeBar" class="type-bar">
+      <div id="filterTypeList" class="filter-type-row" role="group" aria-label="Filtrera på inläggstyp"></div>
+    </div>
+    <section id="filterPanel" class="filter-panel hidden" aria-label="Filtrera ämnen">
       <div class="filter-panel-inner">
-        <div class="filter-group">
-          <div class="filter-panel-head">
-            <span class="filter-panel-title">Inläggstyp</span>
-            <button id="clearTypesBtn" class="ghost-btn btn-xs hidden" type="button">Alla typer</button>
-          </div>
-          <div id="filterTypeList" class="filter-type-row" role="group" aria-label="Filtrera på inläggstyp"></div>
+        <div class="filter-panel-head">
+          <span class="filter-panel-title">Välj ämnen <span id="filterPanelSubjectCount" class="filter-count-hint"></span></span>
+          <button id="allSubjectsBtn" class="ghost-btn btn-xs" type="button">Välj alla</button>
         </div>
-
-        <div class="filter-divider"></div>
-
-        <div class="filter-group">
-          <div class="filter-panel-head">
-            <span class="filter-panel-title">Ämnen <span id="filterPanelSubjectCount" class="filter-count-hint"></span></span>
-            <div class="filter-panel-actions">
-              <button id="checkAllSubjectsBtn" class="ghost-btn btn-xs" type="button">Markera alla</button>
-              <button id="uncheckAllSubjectsBtn" class="ghost-btn btn-xs" type="button">Avmarkera alla</button>
-            </div>
-          </div>
-          <div id="filterCheckboxList" class="filter-checkbox-grid"></div>
-        </div>
+        <div id="filterCheckboxList" class="subject-chip-list" role="group" aria-label="Ämnen"></div>
+        <button id="applySubjectsBtn" class="secondary-btn subject-done" type="button">Klar</button>
       </div>
     </section>
   </header>
@@ -77,17 +65,19 @@
   <main id="feedView" class="container">
     <div id="activeFilterStrip" class="active-filter-strip hidden" aria-live="polite"></div>
     <div id="feedNotice" class="feed-notice hidden" aria-live="polite"></div>
+    <div id="topContinue" class="top-continue hidden">
+      <button id="topContinueBtn" class="secondary-btn" type="button">Visa 10 korn till ↓</button>
+    </div>
 
     <div id="feed" class="feed" aria-live="polite"></div>
 
-    <div id="scrollSentinel" class="sentinel" aria-hidden="true"></div>
-
     <section id="pauseCard" class="pause-card hidden" aria-live="polite">
       <div class="pause-icon" aria-hidden="true">◈</div>
-      <h2 id="pauseTitle">Du är ikapp</h2>
-      <p id="pauseText" class="muted">Vill du blanda om och fortsätta, eller ta en paus?</p>
+      <h2 id="pauseTitle">En stunds kunskap</h2>
+      <p id="pauseText" class="muted">Ta gärna en paus.</p>
       <div class="pause-actions">
-        <button id="continueBtn" class="primary-btn" type="button">Blanda igen</button>
+        <button id="continueBtn" class="primary-btn" type="button">Visa 10 korn till</button>
+        <button id="showDormantBtn" class="secondary-btn hidden" type="button">Visa vilande korn</button>
         <button id="backToTopBtn" class="secondary-btn" type="button">Till toppen</button>
       </div>
     </section>
@@ -104,6 +94,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>

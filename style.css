@@ -1194,3 +1194,82 @@ body {
   z-index: 60;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
+
+/* Version 1 – fristående typfilter och ämnesval */
+.type-bar {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 0.9rem 0.45rem;
+}
+.type-bar .filter-type-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.28rem;
+}
+.type-bar .type-chip {
+  text-align: center;
+  font-size: 0.84rem;
+  padding: 0.42rem 0.2rem;
+  min-height: 36px;
+  border-color: transparent;
+  background: transparent;
+  color: #555e56;
+}
+.type-bar .type-chip.is-active {
+  background: #e2e9df;
+  border-color: #bac9b6;
+  color: var(--accent-dark);
+}
+.filter-pill[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); }
+.filter-panel { max-height: min(60vh, 480px); }
+.subject-chip-list { display:flex; flex-wrap:wrap; gap:0.45rem; }
+.subject-chip {
+  display:inline-flex; align-items:center; justify-content:center; gap:0.25rem;
+  min-height:40px; padding:0.42rem 0.75rem;
+  border:1px solid var(--border); border-radius:999px;
+  background:var(--surface-soft); color:#5f625e; font:inherit; font-size:0.86rem;
+  cursor:pointer;
+}
+.subject-chip-check { display:inline-block; width:0.85rem; text-align:center; }
+.subject-chip.is-active {
+  background:#e2ebde; color:#354c35; border-color:#8fa18a; font-weight:600;
+}
+.subject-done { display:block; width:100%; margin-top:0.9rem; }
+.gold-mark { color:#a87919; }
+#savedToggleBtn[aria-pressed="true"] .gold-mark { color:#f4d276; }
+.read-check { color:#606b63; }
+.top-continue { display:flex; justify-content:flex-end; margin-bottom:0.65rem; }
+.top-continue .secondary-btn { color:var(--accent-dark); border-color:#bac9b6; background:#e9efe5; font-size:0.84rem; padding:0.5rem 0.75rem; }
+.archive-btn {
+  margin-right:auto; border:0; background:transparent; color:#626962;
+  font:inherit; font-size:0.81rem; font-weight:600; padding:0.5rem 0.4rem;
+  min-height:36px; border-radius:7px; cursor:pointer;
+}
+.archive-btn:hover, .archive-btn:focus-visible { background:var(--surface-soft); }
+.archive-btn.is-dormant { color:var(--accent-dark); }
+.archive-footer { justify-content:flex-start; padding-top:0.25rem; padding-bottom:0.25rem; }
+.dormant-heading { margin-top:0.5rem; }
+.pause-card { scroll-margin-top:116px; }
+.post-card:focus { outline:none; }
+.textcard-visual {
+  aspect-ratio:2 / 1;
+  min-height:min-content;
+  padding:clamp(0.9rem, 3.4vw, 1.4rem);
+  /* Låt höjden expandera för långa rubriker i stället för att klippa text. */
+}
+.textcard-highlight {
+  font-size:clamp(1.38rem, 4.7vw, 2rem);
+  margin-bottom:0.42rem;
+  overflow-wrap:anywhere;
+}
+.textcard-subtitle { max-width:38ch; overflow-wrap:anywhere; }
+.textcard-deco { font-size:clamp(6.5rem, 22vw, 9.5rem); }
+@media (max-width:390px) {
+  .type-bar { padding:0 0.65rem 0.4rem; }
+  .subject-chip { padding:0.4rem 0.6rem; }
+  .topbar-actions { gap:0.28rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto !important; }
+  * { transition-duration:0.01ms !important; }
+}
