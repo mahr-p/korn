@@ -502,6 +502,9 @@
             <label class="check-inline">
               <input id="yearly" type="checkbox" /> Upprepa varje år
             </label>
+            <label class="check-inline" style="margin-left:1rem;">
+              <input id="dormantPost" type="checkbox" /> Automatiskt vilande för alla
+            </label>
           </div>
 
           <hr class="sep" />
@@ -1443,6 +1446,7 @@
         $("startDate").value = post.startDate || "";
         $("endDate").value = post.endDate || "";
         $("yearly").checked = Boolean(post.yearly);
+        $("dormantPost").checked = Boolean(post.dormant);
         (post.sources || []).slice(0, 2).forEach((source, i) => {
           $("sourceUrl" + (i + 1)).value = source.url || "";
           $("sourceLabel" + (i + 1)).value = source.label || "";
@@ -1605,12 +1609,12 @@
           // Behåll okända framtida metadata, men rensa fält från den gamla inläggstypen.
           const record = { ...(existing || {}) };
           for (const field of ["title","body","image","imageAlt","theme","decorativeChar","highlight","items","ttsLang",
-            "teaserItems","teaserWords","question","options","correctIndex","quizVariant","optionDetails","explanation","sources","subject"]) delete record[field];
+            "teaserItems","teaserWords","question","options","correctIndex","quizVariant","optionDetails","explanation","sources","subject","dormant"]) delete record[field];
           Object.assign(record, {
             id: existing ? existing.id : `k_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
             createdAt: existing ? existing.createdAt : getLocalISODate(),
             type, subjects, tags, startDate, endDate, yearly,
-            ...(sources.length ? { sources } : {}), ...typeFields
+            ...($("dormantPost").checked ? { dormant: true } : {}), ...(sources.length ? { sources } : {}), ...typeFields
           });
           const validated = KornData.validatePosts([record], subjectRecords);
           if (validated.errors.length) throw new Error(validated.errors.join("\n"));
@@ -1716,7 +1720,7 @@
                 <span class="pill">${escapeHtml(post.quizVariant === "ranking" ? "Rangordningsquiz" : TYPE_LABELS[post.type] || post.type)}</span>
                 ${subs}
                 ${tags}
-                ${sched ? `<span class="pill pill-sched">${escapeHtml(sched)}</span>` : ""}
+                ${post.dormant ? `<span class="pill" style="background:#f1eee8;color:#626965;">Vilande</span>` : ""}${sched ? `<span class="pill pill-sched">${escapeHtml(sched)}</span>` : ""}
                 <span>${escapeHtml(post.createdAt || "–")}</span>
               </div>
             </div>

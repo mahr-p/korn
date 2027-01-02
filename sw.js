@@ -1,11 +1,11 @@
 /* Korn version 2: skal och verifierat innehåll har separata livscykler. */
-importScripts("./korn-data.js?v=5");
+importScripts("./korn-data.js?v=6");
 
-const CACHE_NAME = "korn-v5";
+const CACHE_NAME = "korn-v6";
 const MEDIA_CACHE = "korn-media-v1";
 const BASE = self.registration.scope;
-const SHELL_ASSETS = ["./", "./index.html", "./style.css?v=5", "./korn-data.js?v=5",
-  "./app.js?v=5", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
+const SHELL_ASSETS = ["./", "./index.html", "./style.css?v=6", "./korn-data.js?v=6",
+  "./app.js?v=6", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {

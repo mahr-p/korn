@@ -104,7 +104,7 @@
      Lokal lagring (endast ID:n och lästdatum)
      ========================================== */
   function loadUserState() {
-    const empty = { version: 2, saved: [], read: {}, progress: {}, archived: [], feeds: {}, filters: {} };
+    const empty = { version: 2, saved: [], read: {}, progress: {}, archived: [], reactivated: [], feeds: {}, filters: {} };
     try {
       const current = localStorage.getItem(STORAGE_KEY);
       const old = localStorage.getItem(LEGACY_STORAGE_KEY);
@@ -125,6 +125,7 @@
         saved: Array.isArray(parsed.saved) ? [...new Set(parsed.saved.filter(x => typeof x === "string"))] : [],
         read, progress,
         archived: Array.isArray(parsed.archived) ? [...new Set(parsed.archived)] : [],
+        reactivated: Array.isArray(parsed.reactivated) ? [...new Set(parsed.reactivated)] : [],
         feeds: parsed.feeds && typeof parsed.feeds === "object" ? parsed.feeds : {},
         filters: parsed.filters && typeof parsed.filters === "object" ? parsed.filters : {}
       };
@@ -215,12 +216,14 @@
 
   function isDormant(post) {
     if (state.userState.archived.includes(post.id)) return true;
+    if (post.dormant && !state.userState.reactivated.includes(post.id)) return true;
     const p = state.userState.progress[post.id] || {};
     return getPostType(post) === "quiz" ? (p.correctStreak || 0) >= 3 : (p.count || 0) >= 3;
   }
 
   function reactivate(post) {
     state.userState.archived = state.userState.archived.filter(id => id !== post.id);
+    if (post.dormant && !state.userState.reactivated.includes(post.id)) state.userState.reactivated.push(post.id);
     const p = state.userState.progress[post.id];
     if (p) { p.count = 0; p.correctStreak = 0; p.lastSessionId = SESSION_ID; p.lastCorrectSessionId = SESSION_ID; }
     // Gör kornet berättigat vid nästa urval även om det visats i en äldre omgång.
@@ -1517,6 +1520,7 @@
         if (options.dormant) article.remove();
         else updateArchiveButton(btn, post);
       } else {
+        state.userState.reactivated = state.userState.reactivated.filter(id => id !== post.id);
         state.userState.archived.push(post.id);
         clearTimeout(state.readTimers.get(post.id));
         state.readTimers.delete(post.id);

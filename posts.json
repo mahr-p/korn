@@ -1,7 +1,7 @@
 [
   {
     "id": "k_001",
-    "createdAt": "2026-12-24",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "is",
@@ -18,11 +18,12 @@
     "decorativeChar": "Þ",
     "highlight": "Jól · Jul · Yule",
     "title": "Varför heter det jul i norr men Weihnachten i Tyskland?",
-    "body": "Isländskans jól (som står i plural, precis som förr i svenskan) delar rötter med svenskans jul och engelskans Yule – ett förkristet ord för midvinterfesten. I tyskan tog i stället det kristna uttrycket ze den wīhen nahten ('under de heliga nätterna') över och smälte samman till Weihnachten."
+    "body": "Isländskans jól (som står i plural, precis som förr i svenskan) delar rötter med svenskans jul och engelskans Yule – ett förkristet ord för midvinterfesten. I tyskan tog i stället det kristna uttrycket ze den wīhen nahten ('under de heliga nätterna') över och smälte samman till Weihnachten.",
+    "dormant": true
   },
   {
     "id": "k_002",
-    "createdAt": "2026-12-28",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ry"
@@ -37,11 +38,12 @@
     "decorativeChar": "Ж",
     "highlight": "окно́ · око · window",
     "title": "Fönstret som ett öga i väggen",
-    "body": "Ryskans ord för fönster, окно́ (oknó), är bildat av det gamla ordet око (öga). Samma bildliga tänk finns i fornnordiskans vindauga – 'vindöga' – som lånades in i engelskan och blev window. Svenskan bytte senare ut ordet mot fönster (från latinets fenestra), medan ryskan och engelskan behöll ögat kvar."
+    "body": "Ryskans ord för fönster, окно́ (oknó), är bildat av det gamla ordet око (öga). Samma bildliga tänk finns i fornnordiskans vindauga – 'vindöga' – som lånades in i engelskan och blev window. Svenskan bytte senare ut ordet mot fönster (från latinets fenestra), medan ryskan och engelskan behöll ögat kvar.",
+    "dormant": true
   },
   {
     "id": "k_003",
-    "createdAt": "2026-12-20",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ty"
@@ -56,11 +58,12 @@
     "decorativeChar": "ß",
     "highlight": "Gift vs. gift",
     "title": "Samma ord – två helt olika resultat",
-    "body": "Tyskans das Gift (gift) och engelskans gift (gåva) kommer från samma germanska grundord med betydelsen 'det som ges'. I tyskan – och därifrån in i svenskan – gled betydelsen mot 'en given dos' och senare specifikt en skadlig dos. En klassisk falsk vän som visar hur ord byter värdeladdning."
+    "body": "Tyskans das Gift (gift) och engelskans gift (gåva) kommer från samma germanska grundord med betydelsen 'det som ges'. I tyskan – och därifrån in i svenskan – gled betydelsen mot 'en given dos' och senare specifikt en skadlig dos. En klassisk falsk vän som visar hur ord byter värdeladdning.",
+    "dormant": true
   },
   {
     "id": "k_004",
-    "createdAt": "2026-12-18",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "is"
@@ -75,11 +78,12 @@
     "decorativeChar": "Ð",
     "highlight": "þ & ð",
     "title": "Två ljud som svenskan tappade men isländskan behöll",
-    "body": "Isländskans bokstäver þ (thorn) och ð (eth) återger två läspljud som fanns i fornsvenskan också. Under medeltiden smälte de hos oss samman med t och d (så þing blev ting och með blev med), medan engelskan har kvar samma ljud i ord som think och the."
+    "body": "Isländskans bokstäver þ (thorn) och ð (eth) återger två läspljud som fanns i fornsvenskan också. Under medeltiden smälte de hos oss samman med t och d (så þing blev ting och með blev med), medan engelskan har kvar samma ljud i ord som think och the.",
+    "dormant": true
   },
   {
     "id": "k_005",
-    "createdAt": "2026-12-29",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ke"
@@ -95,11 +99,12 @@
     "decorativeChar": "W",
     "highlight": "Volfram & Tungsten",
     "title": "Ett grundämne med tyskt tecken och svenskt engelsknamn",
-    "body": "Den kemiska beteckningen W kommer från tyskans Wolfram (efter mineralet volframit). På engelska heter ämnet i stället tungsten – ett gammalt svenskt ord ('tung sten') som myntades på 1700-talet av kemisten Axel Fredrik Cronstedt."
+    "body": "Den kemiska beteckningen W kommer från tyskans Wolfram (efter mineralet volframit). På engelska heter ämnet i stället tungsten – ett gammalt svenskt ord ('tung sten') som myntades på 1700-talet av kemisten Axel Fredrik Cronstedt.",
+    "dormant": true
   },
   {
     "id": "k_006",
-    "createdAt": "2026-12-15",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "fy"
@@ -114,11 +119,12 @@
     "decorativeChar": "Ω",
     "highlight": "átomos",
     "title": "Atomen som inte längre är odelbar",
-    "body": "Ordet atom kommer från grekiskans átomos – bildat av a- (inte) och témnein (att skära) – eftersom antikens filosofer tänkte sig materiens minsta, odelbara byggstenar. Drygt 2 000 år senare vet vi att atomer består av både protoner, neutroner och elektroner, och att kärnpartiklarna i sin tur består av kvarkar."
+    "body": "Ordet atom kommer från grekiskans átomos – bildat av a- (inte) och témnein (att skära) – eftersom antikens filosofer tänkte sig materiens minsta, odelbara byggstenar. Drygt 2 000 år senare vet vi att atomer består av både protoner, neutroner och elektroner, och att kärnpartiklarna i sin tur består av kvarkar.",
+    "dormant": true
   },
   {
     "id": "k_007",
-    "createdAt": "2026-12-12",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ma"
@@ -134,11 +140,12 @@
     "decorativeChar": "∑",
     "highlight": "Algebra & Algoritm",
     "title": "Två matteord med samma författare",
-    "body": "Både algebra och algoritm stammar från 800-talsmatematikern Muhammad ibn Musa al-Khwarizmi. 'Algoritm' kommer från en latinisering av hans tillnamn (Algoritmi), och 'algebra' kommer från ordet al-jabr ('återförening' eller 'komplettering') i titeln på hans mest kända verk."
+    "body": "Både algebra och algoritm stammar från 800-talsmatematikern Muhammad ibn Musa al-Khwarizmi. 'Algoritm' kommer från en latinisering av hans tillnamn (Algoritmi), och 'algebra' kommer från ordet al-jabr ('återförening' eller 'komplettering') i titeln på hans mest kända verk.",
+    "dormant": true
   },
   {
     "id": "k_008",
-    "createdAt": "2026-12-26",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "te",
@@ -154,11 +161,12 @@
     "decorativeChar": "ᛒ",
     "highlight": "Bluetooth = Blåtand",
     "title": "Därför bär trådlös teknik en dansk kungs namn",
-    "body": "Bluetooth döptes efter vikingakungen Harald Blåtand, som enade Danmark och Norge på 900-talet – precis som tekniken var tänkt att ena olika enheter. Själva logotypen består av två runor ur den yngre futharken: ᚼ (H) och ᛒ (B) lagda ovanpå varandra."
+    "body": "Bluetooth döptes efter vikingakungen Harald Blåtand, som enade Danmark och Norge på 900-talet – precis som tekniken var tänkt att ena olika enheter. Själva logotypen består av två runor ur den yngre futharken: ᚼ (H) och ᛒ (B) lagda ovanpå varandra.",
+    "dormant": true
   },
   {
     "id": "k_009",
-    "createdAt": "2026-12-10",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "bi"
@@ -173,11 +181,12 @@
     "decorativeChar": "φ",
     "highlight": "chlōrós + phýllon",
     "title": "Vad klorofyll faktiskt betyder",
-    "body": "Det gröna pigmentet som driver fotosyntesen har ett förvånansvärt enkelt namn på grekiska: chlōrós (blekgrön, gulgrön) och phýllon (blad). Bokstavligen betyder alltså klorofyll bara 'grönt blad' – samma chlōrós-rot som även gett namn åt den gulgröna gasen klor."
+    "body": "Det gröna pigmentet som driver fotosyntesen har ett förvånansvärt enkelt namn på grekiska: chlōrós (blekgrön, gulgrön) och phýllon (blad). Bokstavligen betyder alltså klorofyll bara 'grönt blad' – samma chlōrós-rot som även gett namn åt den gulgröna gasen klor.",
+    "dormant": true
   },
   {
     "id": "k_010",
-    "createdAt": "2026-11-01",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ty",
@@ -194,11 +203,12 @@
     "decorativeChar": "S",
     "highlight": "Sommersonnenwende",
     "title": "Ett sommarkorn som vilar till juni",
-    "body": "Tyskans Sommersonnenwende ('sommarsolvändning'), isländskans sumarsólstöður ('sommarsolstånd') och engelskans solstice (av latinets sol + sistere, 'solen står stilla') beskriver alla samma astronomiska ögonblick. Det här inlägget är schemalagt att synas under juni – varje år."
+    "body": "Tyskans Sommersonnenwende ('sommarsolvändning'), isländskans sumarsólstöður ('sommarsolstånd') och engelskans solstice (av latinets sol + sistere, 'solen står stilla') beskriver alla samma astronomiska ögonblick. Det här inlägget är schemalagt att synas under juni – varje år.",
+    "dormant": true
   },
   {
     "id": "k_011",
-    "createdAt": "2026-12-27",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "ry"
@@ -261,11 +271,12 @@
         "note": "Betydde ursprungligen 'vacker' – därav Röda torget (Кра́сная пло́щадь).",
         "pronunciation": "[ˈkrasnɨj] · KRAS-nyj"
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_012",
-    "createdAt": "2026-12-23",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "is"
@@ -328,11 +339,12 @@
         "note": "Står i ackusativ – som en underförstådd önskan om 'en god dag'.",
         "pronunciation": "[ˈkouːðan ˈtaːɣ] · KÅO-dhan TA-g"
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_013",
-    "createdAt": "2026-12-19",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "ty"
@@ -390,11 +402,12 @@
         "color": "teal",
         "note": "Syns även i das Frühstück ('tidig bit' = frukost)."
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_014",
-    "createdAt": "2026-12-25",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "ke"
@@ -454,11 +467,12 @@
         "color": "sage",
         "note": "Från tyskans Wolfram. På engelska: tungsten ('tung sten')."
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_015",
-    "createdAt": "2026-12-28",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -475,11 +489,12 @@
       "Nauru"
     ],
     "correctIndex": 1,
-    "explanation": "Vatikanstaten täcker bara omkring 0,44 kvadratkilometer – ungefär 60 fotbollsplaner – inne i Rom. Monaco är näst minst, med drygt 2 kvadratkilometer."
+    "explanation": "Vatikanstaten täcker bara omkring 0,44 kvadratkilometer – ungefär 60 fotbollsplaner – inne i Rom. Monaco är näst minst, med drygt 2 kvadratkilometer.",
+    "dormant": true
   },
   {
     "id": "k_016",
-    "createdAt": "2026-12-26",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -496,11 +511,12 @@
       "Jupiter"
     ],
     "correctIndex": 2,
-    "explanation": "Venus snurrar åt motsatt håll mot jorden (retrograd rotation). Om man kunde se solen genom molntäcket där skulle den alltså gå upp i väster och ner i öster."
+    "explanation": "Venus snurrar åt motsatt håll mot jorden (retrograd rotation). Om man kunde se solen genom molntäcket där skulle den alltså gå upp i väster och ner i öster.",
+    "dormant": true
   },
   {
     "id": "k_017",
-    "createdAt": "2026-12-21",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -517,11 +533,12 @@
       "Följ solen"
     ],
     "correctIndex": 1,
-    "explanation": "Romerske poeten Horatius skrev 'carpe diem' i ett ode kring år 23 f.Kr. Verbet carpere betyder bokstavligen 'att plocka' eller 'skörda' – som att plocka en mogen frukt."
+    "explanation": "Romerske poeten Horatius skrev 'carpe diem' i ett ode kring år 23 f.Kr. Verbet carpere betyder bokstavligen 'att plocka' eller 'skörda' – som att plocka en mogen frukt.",
+    "dormant": true
   },
   {
     "id": "k_018",
-    "createdAt": "2026-12-17",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -538,11 +555,12 @@
       "Cirka 250 miljoner år sedan"
     ],
     "correctIndex": 1,
-    "explanation": "För omkring 66 miljoner år sedan träffades jorden av en enorm asteroid vid dagens Yucatánhalvö. Det markerade slutet för kritaperioden – men fåglarna är ättlingar till de dinosaurier som överlevde."
+    "explanation": "För omkring 66 miljoner år sedan träffades jorden av en enorm asteroid vid dagens Yucatánhalvö. Det markerade slutet för kritaperioden – men fåglarna är ättlingar till de dinosaurier som överlevde.",
+    "dormant": true
   },
   {
     "id": "k_019",
-    "createdAt": "2026-12-29",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ry"
@@ -558,11 +576,12 @@
     "decorativeChar": "М",
     "highlight": "магази́н ≠ tidning",
     "title": "Tre ryska falska vänner att se upp med",
-    "body": "Ordet магази́н betyder butik eller affär – inte tidning (det heter журна́л). Båda kommer via franskan från arabiskans makhāzin ('förråd/lager'), men svenskan tog även upp betydelsen tidskrift. Två andra klassiker är фами́лия (efternamn, inte familj) och анги́на (halsfluss, inte kärlkramp)."
+    "body": "Ordet магази́н betyder butik eller affär – inte tidning (det heter журна́л). Båda kommer via franskan från arabiskans makhāzin ('förråd/lager'), men svenskan tog även upp betydelsen tidskrift. Två andra klassiker är фами́лия (efternamn, inte familj) och анги́на (halsfluss, inte kärlkramp).",
+    "dormant": true
   },
   {
     "id": "k_020",
-    "createdAt": "2026-12-27",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ry"
@@ -577,11 +596,12 @@
     "decorativeChar": "В",
     "highlight": "врач & врать",
     "title": "När läkare och att ljuga delade samma rot",
-    "body": "Ryskans врач (läkare) och врать (att ljuga) ser kusligt lika ut – och är faktiskt släkt. Båda stammar från ett gammalt slaviskt ord med betydelsen 'att tala, mumla eller besvärja'. Från början syftade врач på en klok gumma eller healer som läste besvärjelser över den sjuke, medan verbet gled mot 'att babbla' och så småningom 'att ljuga'."
+    "body": "Ryskans врач (läkare) och врать (att ljuga) ser kusligt lika ut – och är faktiskt släkt. Båda stammar från ett gammalt slaviskt ord med betydelsen 'att tala, mumla eller besvärja'. Från början syftade врач på en klok gumma eller healer som läste besvärjelser över den sjuke, medan verbet gled mot 'att babbla' och så småningom 'att ljuga'.",
+    "dormant": true
   },
   {
     "id": "k_021",
-    "createdAt": "2026-12-19",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ry"
@@ -597,11 +617,12 @@
     "decorativeChar": "Л",
     "highlight": "челове́к → лю́ди",
     "title": "Varför ryskans 'person' byter stam i plural",
-    "body": "På ryska heter en person челове́к, men flera personer heter лю́ди – två helt olika ordstammar. Pluralformen лю́ди är dessutom släkt med tyskans Leute och fornsvenskans lyd ('folk'). Efter räkneord smyger dock den gamla stammen tillbaka: fem personer heter пять челове́к."
+    "body": "På ryska heter en person челове́к, men flera personer heter лю́ди – två helt olika ordstammar. Pluralformen лю́ди är dessutom släkt med tyskans Leute och fornsvenskans lyd ('folk'). Efter räkneord smyger dock den gamla stammen tillbaka: fem personer heter пять челове́к.",
+    "dormant": true
   },
   {
     "id": "k_022",
-    "createdAt": "2026-12-28",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "is"
@@ -617,11 +638,12 @@
     "decorativeChar": "R",
     "highlight": "rafmagn = bärnstenskraft",
     "title": "Hur isländskan översatte elektricitet",
-    "body": "I stället för att låna in 'elektricitet' byggde isländskan ordet rafmagn av raf (bärnsten) och magn (kraft). Det speglar faktiskt samma idé som det internationella ordet: grekiskans ḗlektron betyder just bärnsten, eftersom antikens greker upptäckte statisk elektricitet när de gnuggade bärnsten mot ylle."
+    "body": "I stället för att låna in 'elektricitet' byggde isländskan ordet rafmagn av raf (bärnsten) och magn (kraft). Det speglar faktiskt samma idé som det internationella ordet: grekiskans ḗlektron betyder just bärnsten, eftersom antikens greker upptäckte statisk elektricitet när de gnuggade bärnsten mot ylle.",
+    "dormant": true
   },
   {
     "id": "k_023",
-    "createdAt": "2026-12-23",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "is"
@@ -637,11 +659,12 @@
     "decorativeChar": "S",
     "highlight": "sími",
     "title": "Telefonen som väckte ett gammalt ord för tråd",
-    "body": "När telegrafen och telefonen kom till Island dammade man av det fornnordiska ordet sími, som betydde 'tråd', 'lina' eller 'rep'. Ordet fick alltså nytt liv för de långa kablarna – och lever kvar än idag även när telefonerna blivit trådlösa."
+    "body": "När telegrafen och telefonen kom till Island dammade man av det fornnordiska ordet sími, som betydde 'tråd', 'lina' eller 'rep'. Ordet fick alltså nytt liv för de långa kablarna – och lever kvar än idag även när telefonerna blivit trådlösa.",
+    "dormant": true
   },
   {
     "id": "k_024",
-    "createdAt": "2026-12-14",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "is",
@@ -658,11 +681,12 @@
     "decorativeChar": "V",
     "highlight": "veður · Wetter · ве́тер",
     "title": "Väder och vind från samma urord",
-    "body": "Isländskans veður, svenskans väder och tyskans Wetter kommer alla från samma urindoeuropeiska rot som betyder 'att blåsa'. Samma rot lever kvar i ryskans ве́тер (vind) – så när du pratar om vädret i Sverige, Tyskland, Island och Ryssland lånar du faktiskt fortfarande samma gamla vindpust."
+    "body": "Isländskans veður, svenskans väder och tyskans Wetter kommer alla från samma urindoeuropeiska rot som betyder 'att blåsa'. Samma rot lever kvar i ryskans ве́тер (vind) – så när du pratar om vädret i Sverige, Tyskland, Island och Ryssland lånar du faktiskt fortfarande samma gamla vindpust.",
+    "dormant": true
   },
   {
     "id": "k_025",
-    "createdAt": "2026-12-26",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ty"
@@ -678,11 +702,12 @@
     "decorativeChar": "F",
     "highlight": "Frühstück & frukost",
     "title": "Hansa-ordet som gömmer sig på frukostbordet",
-    "body": "Svenskans frukost har ingenting med frukt att göra – det lånades under medeltiden från lågtyskans vrōkost ('tidig mat'). På högtyska motsvaras det av das Frühstück ('tidig bit'). Under Hansatiden tog svenskan in mängder av vardagsord från lågtyskan, bland annat kök, byxa, arbete och fönster."
+    "body": "Svenskans frukost har ingenting med frukt att göra – det lånades under medeltiden från lågtyskans vrōkost ('tidig mat'). På högtyska motsvaras det av das Frühstück ('tidig bit'). Under Hansatiden tog svenskan in mängder av vardagsord från lågtyskan, bland annat kök, byxa, arbete och fönster.",
+    "dormant": true
   },
   {
     "id": "k_026",
-    "createdAt": "2026-12-21",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ty"
@@ -697,11 +722,12 @@
     "decorativeChar": "K",
     "highlight": "einen Kater haben",
     "title": "Varför en tysk baksmälla heter hankatt",
-    "body": "På tyska heter såväl hankatt som baksmälla der Kater. Betydelsen 'baksmälla' spåras ofta till en 1800-talsvits bland studenter i Leipzig som skojade med medicinordet Katarrh (snuva/katarr) och uttalade det på sachsisk dialekt tills det lät som Kater. Än idag säger man 'Ich habe einen Kater'."
+    "body": "På tyska heter såväl hankatt som baksmälla der Kater. Betydelsen 'baksmälla' spåras ofta till en 1800-talsvits bland studenter i Leipzig som skojade med medicinordet Katarrh (snuva/katarr) och uttalade det på sachsisk dialekt tills det lät som Kater. Än idag säger man 'Ich habe einen Kater'.",
+    "dormant": true
   },
   {
     "id": "k_027",
-    "createdAt": "2026-12-11",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ty",
@@ -717,11 +743,12 @@
     "decorativeChar": "N",
     "highlight": "das Haus, die Zeit",
     "title": "När även Danmark skrev substantiv med stor bokstav",
-    "body": "Tyskan är idag det enda större språk som skriver alla substantiv med stor bokstav – ett bruk som slog igenom på 1600- och 1700-talet för att göra tryckt text lättare att skumma. Faktum är att danskan hade exakt samma regel fram till stavningsreformen 1948, då även dubbel-a (aa) ersattes med å."
+    "body": "Tyskan är idag det enda större språk som skriver alla substantiv med stor bokstav – ett bruk som slog igenom på 1600- och 1700-talet för att göra tryckt text lättare att skumma. Faktum är att danskan hade exakt samma regel fram till stavningsreformen 1948, då även dubbel-a (aa) ersattes med å.",
+    "dormant": true
   },
   {
     "id": "k_028",
-    "createdAt": "2026-12-25",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ke"
@@ -736,11 +763,12 @@
     "decorativeChar": "H₂O",
     "highlight": "Is är lättare än vatten",
     "title": "En kemisk udda fågel som räddar sjöarnas liv",
-    "body": "De flesta ämnen drar ihop sig och blir tyngre när de fryser, men vatten gör tvärtom. Vatten är som tätast vid omkring 4 °C; när det fryser låser vätebindningarna molekylerna i ett luftigt, sexkantigt kristallgitter som tar ungefär 9 procent större plats. Därför flyter isen och bildar ett isolerande lock över sjöar på vintern."
+    "body": "De flesta ämnen drar ihop sig och blir tyngre när de fryser, men vatten gör tvärtom. Vatten är som tätast vid omkring 4 °C; när det fryser låser vätebindningarna molekylerna i ett luftigt, sexkantigt kristallgitter som tar ungefär 9 procent större plats. Därför flyter isen och bildar ett isolerande lock över sjöar på vintern.",
+    "dormant": true
   },
   {
     "id": "k_029",
-    "createdAt": "2026-12-17",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ke"
@@ -756,11 +784,12 @@
     "decorativeChar": "K",
     "highlight": "Kalium vs. Potassium",
     "title": "Samma metall, två vägar ur askan",
-    "body": "Beteckningen K kommer från kalium – ytterst från arabiskans al-qaly ('växtaska', samma rot som alkali). Engelskans namn potassium berättar samma historia fast på engelska: man utvann pottaska genom att koka växtaska i en gryta ('pot ash'). Samma dubbelhet finns i Na (natrium) mot engelskans sodium."
+    "body": "Beteckningen K kommer från kalium – ytterst från arabiskans al-qaly ('växtaska', samma rot som alkali). Engelskans namn potassium berättar samma historia fast på engelska: man utvann pottaska genom att koka växtaska i en gryta ('pot ash'). Samma dubbelhet finns i Na (natrium) mot engelskans sodium.",
+    "dormant": true
   },
   {
     "id": "k_030",
-    "createdAt": "2026-12-08",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ke"
@@ -776,11 +805,12 @@
     "decorativeChar": "Pb",
     "highlight": "plumbum → plumber",
     "title": "Blyet som gav rörmokaren sitt engelska namn",
-    "body": "Bly har beteckningen Pb efter latinets plumbum. Eftersom romarna ofta tillverkade vattenledningar av bly fick hantverkaren som jobbade med rören heta plumbarius – som levde vidare i engelskans plumber och franskans plombier. I samma anda kommer Sn (tenn) från latinets stannum."
+    "body": "Bly har beteckningen Pb efter latinets plumbum. Eftersom romarna ofta tillverkade vattenledningar av bly fick hantverkaren som jobbade med rören heta plumbarius – som levde vidare i engelskans plumber och franskans plombier. I samma anda kommer Sn (tenn) från latinets stannum.",
+    "dormant": true
   },
   {
     "id": "k_031",
-    "createdAt": "2026-12-22",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "fy"
@@ -795,11 +825,12 @@
     "decorativeChar": "λ",
     "highlight": "Varför himlen är blå",
     "title": "Kortvågigt ljus studsar mest i atmosfären",
-    "body": "Solljus ser vitt ut men innehåller alla färger. När ljuset träffar luftens gasmolekyler sprids kortare våglängder (blått) mycket starkare än längre våglängder (rött) – ett fenomen som kallas Rayleighspridning. Vid solnedgången färdas ljuset en mycket längre väg genom atmosfären, så det blå hinner spridas bort innan det når dina ögon."
+    "body": "Solljus ser vitt ut men innehåller alla färger. När ljuset träffar luftens gasmolekyler sprids kortare våglängder (blått) mycket starkare än längre våglängder (rött) – ett fenomen som kallas Rayleighspridning. Vid solnedgången färdas ljuset en mycket längre väg genom atmosfären, så det blå hinner spridas bort innan det når dina ögon.",
+    "dormant": true
   },
   {
     "id": "k_032",
-    "createdAt": "2026-12-13",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "fy"
@@ -814,11 +845,12 @@
     "decorativeChar": "0",
     "highlight": "Tystnad i vakuum",
     "title": "Varför explosioner i rymden inte hörs",
-    "body": "Ljud är mekaniska tryckvågor som måste ha ett medium – som luft, vatten eller en vägg – för att röra sig. I rymdens nästan perfekta vakuum finns inga täta partiklar som kan skicka vibrationerna vidare. Ljus och radiovågor är däremot elektromagnetiska vågor och klarar sig galant utan medium."
+    "body": "Ljud är mekaniska tryckvågor som måste ha ett medium – som luft, vatten eller en vägg – för att röra sig. I rymdens nästan perfekta vakuum finns inga täta partiklar som kan skicka vibrationerna vidare. Ljus och radiovågor är däremot elektromagnetiska vågor och klarar sig galant utan medium.",
+    "dormant": true
   },
   {
     "id": "k_033",
-    "createdAt": "2026-12-24",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "bi"
@@ -833,11 +865,12 @@
     "decorativeChar": "✿",
     "highlight": "Bananen är ett bär",
     "title": "Varför jordgubben lurar botanikern",
-    "body": "I botanisk mening är ett bär en frukt som bildas ur en enda blommas fruktämne och har fröna inbäddade i fruktköttet – vilket gör banan, tomat, gurka och blåbär till äkta bär. Jordgubben är i stället en skenfrukt: det röda, saftiga är blombottnen, och de små prickarna utanpå är de egentliga frukterna."
+    "body": "I botanisk mening är ett bär en frukt som bildas ur en enda blommas fruktämne och har fröna inbäddade i fruktköttet – vilket gör banan, tomat, gurka och blåbär till äkta bär. Jordgubben är i stället en skenfrukt: det röda, saftiga är blombottnen, och de små prickarna utanpå är de egentliga frukterna.",
+    "dormant": true
   },
   {
     "id": "k_034",
-    "createdAt": "2026-10-12",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "bi"
@@ -853,11 +886,12 @@
     "decorativeChar": "🍂",
     "highlight": "Gula färgen fanns redan där",
     "title": "Vad som händer när löven byter färg",
-    "body": "På sommaren dominerar det gröna klorofyllet i bladen. När dagarna blir kortare och kallare bryter trädet ner klorofyllet för att ta tillvara näringen – och då syns de gula och orange karotenoiderna som funnits gömda i bladet hela tiden. De knallröda tonerna (antocyaniner) bildas däremot ofta först på hösten."
+    "body": "På sommaren dominerar det gröna klorofyllet i bladen. När dagarna blir kortare och kallare bryter trädet ner klorofyllet för att ta tillvara näringen – och då syns de gula och orange karotenoiderna som funnits gömda i bladet hela tiden. De knallröda tonerna (antocyaniner) bildas däremot ofta först på hösten.",
+    "dormant": true
   },
   {
     "id": "k_035",
-    "createdAt": "2026-12-20",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ma"
@@ -873,11 +907,12 @@
     "decorativeChar": "60",
     "highlight": "60 min · 360°",
     "title": "Varför vi räknar tid i babyloniska sextiotal",
-    "body": "Att en timme har 60 minuter och en cirkel 360 grader är ett arv från antikens Babylon, som använde ett talsystem med bas 60 i stället för 10. Talet 60 är extremt smidigt i huvudet eftersom det går jämnt upp med 2, 3, 4, 5, 6, 10, 12, 15, 20 och 30 – mycket lättare att dela än 10."
+    "body": "Att en timme har 60 minuter och en cirkel 360 grader är ett arv från antikens Babylon, som använde ett talsystem med bas 60 i stället för 10. Talet 60 är extremt smidigt i huvudet eftersom det går jämnt upp med 2, 3, 4, 5, 6, 10, 12, 15, 20 och 30 – mycket lättare att dela än 10.",
+    "dormant": true
   },
   {
     "id": "k_036",
-    "createdAt": "2026-12-09",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ma"
@@ -893,11 +928,12 @@
     "decorativeChar": "0",
     "highlight": "ṣifr → siffra & zero",
     "title": "När ordet för 'tom' blev både siffra och nolla",
-    "body": "Arabiskans ṣifr ('tom', 'ingenting') var en översättning av sanskrits śūnya för nollan. När ordet vandrade via medeltidslatinet in i Europa delades det i två riktningar: i svenskan och tyskan blev det siffra/Ziffer (för alla taltecken), medan italienskans zefiro krympte till engelskans zero."
+    "body": "Arabiskans ṣifr ('tom', 'ingenting') var en översättning av sanskrits śūnya för nollan. När ordet vandrade via medeltidslatinet in i Europa delades det i två riktningar: i svenskan och tyskan blev det siffra/Ziffer (för alla taltecken), medan italienskans zefiro krympte till engelskans zero.",
+    "dormant": true
   },
   {
     "id": "k_037",
-    "createdAt": "2026-12-16",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "te"
@@ -913,11 +949,12 @@
     "decorativeChar": "▣",
     "highlight": "QR = Quick Response",
     "title": "Bildelarna och brädspelet bakom QR-koden",
-    "body": "QR-koden uppfanns 1994 av Masahiro Hara på företaget Denso Wave i Japan för att spåra bildelar snabbare än vanliga streckkoder. Den svarta och vita rutdesignen inspirerades bland annat av det klassiska brädspelet Go. Det mest ovanliga: företaget valde att inte ta betalt för patentet, vilket fick koden att slå igenom över hela världen."
+    "body": "QR-koden uppfanns 1994 av Masahiro Hara på företaget Denso Wave i Japan för att spåra bildelar snabbare än vanliga streckkoder. Den svarta och vita rutdesignen inspirerades bland annat av det klassiska brädspelet Go. Det mest ovanliga: företaget valde att inte ta betalt för patentet, vilket fick koden att slå igenom över hela världen.",
+    "dormant": true
   },
   {
     "id": "k_038",
-    "createdAt": "2026-12-06",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "te"
@@ -932,11 +969,12 @@
     "decorativeChar": "B",
     "highlight": "Malen i reläet (1947)",
     "title": "Hur en riktig insekt hamnade i datorns loggbok",
-    "body": "Ordet 'bug' om tekniska fel användes av ingenjörer redan på 1800-talet, men Grace Hoppers team gjorde uttrycket odödligt den 9 september 1947. När datorn Harvard Mark II krånglade hittade de en riktig nattfjäril (mal) fastklämd i ett relä – och tejpade in den i loggboken med anteckningen 'First actual case of bug being found'."
+    "body": "Ordet 'bug' om tekniska fel användes av ingenjörer redan på 1800-talet, men Grace Hoppers team gjorde uttrycket odödligt den 9 september 1947. När datorn Harvard Mark II krånglade hittade de en riktig nattfjäril (mal) fastklämd i ett relä – och tejpade in den i loggboken med anteckningen 'First actual case of bug being found'.",
+    "dormant": true
   },
   {
     "id": "k_039",
-    "createdAt": "2026-12-18",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "hi"
@@ -952,11 +990,12 @@
     "decorativeChar": "Þ",
     "highlight": "Tis · Ons · Tors · Fre",
     "title": "Planeter och gudar i våra veckodagar",
-    "body": "De europeiska veckodagsnamnen går tillbaka till romarnas planetdagar: månen, Mars, Merkurius, Jupiter, Venus, Saturnus och solen. När namnen spreds norrut byttes de romerska gudarna ut mot nordiska motsvarigheter: Tyr (tisdag), Oden (onsdag), Tor (torsdag) och Frigg/Freja (fredag). Lördag stack ut – det betyder helt enkelt 'baddag' (laugardagr)."
+    "body": "De europeiska veckodagsnamnen går tillbaka till romarnas planetdagar: månen, Mars, Merkurius, Jupiter, Venus, Saturnus och solen. När namnen spreds norrut byttes de romerska gudarna ut mot nordiska motsvarigheter: Tyr (tisdag), Oden (onsdag), Tor (torsdag) och Frigg/Freja (fredag). Lördag stack ut – det betyder helt enkelt 'baddag' (laugardagr).",
+    "dormant": true
   },
   {
     "id": "k_040",
-    "createdAt": "2026-12-27",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "mu"
@@ -972,11 +1011,12 @@
     "decorativeChar": "♪",
     "highlight": "Do · Re · Mi · Fa · Sol · La",
     "title": "En medeltida hymn gömd i tonnamnen",
-    "body": "På 1000-talet skapade munken Guido av Arezzo solmisationsnamnen utifrån första stavelsen i varje rad av den latinska hymnen 'Ut queant laxis' till Johannes Döparen: Ut, Re, Mi, Fa, Sol, La. Senare byttes det svårsjungna 'Ut' ut mot 'Do', och 'Si' lades till från initialerna i 'Sancte Iohannes'."
+    "body": "På 1000-talet skapade munken Guido av Arezzo solmisationsnamnen utifrån första stavelsen i varje rad av den latinska hymnen 'Ut queant laxis' till Johannes Döparen: Ut, Re, Mi, Fa, Sol, La. Senare byttes det svårsjungna 'Ut' ut mot 'Do', och 'Si' lades till från initialerna i 'Sancte Iohannes'.",
+    "dormant": true
   },
   {
     "id": "k_041",
-    "createdAt": "2026-12-10",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "mu",
@@ -993,11 +1033,12 @@
     "decorativeChar": "𝄞",
     "highlight": "Stradivarius & kölden",
     "title": "En kall period som ofta nämns bakom fiolernas klang",
-    "body": "Antonio Stradivari byggde sina mest berömda fioler runt år 1700 – mitt under den kallaste delen av Lilla istiden (Maunderminimum). En ofta diskuterad teori är att granarna växte långsammare och fick tätare årsringar med jämnare densitet. Samtidigt spelar förstås både lack, torktid och rent hantverk stor roll för klangen."
+    "body": "Antonio Stradivari byggde sina mest berömda fioler runt år 1700 – mitt under den kallaste delen av Lilla istiden (Maunderminimum). En ofta diskuterad teori är att granarna växte långsammare och fick tätare årsringar med jämnare densitet. Samtidigt spelar förstås både lack, torktid och rent hantverk stor roll för klangen.",
+    "dormant": true
   },
   {
     "id": "k_042",
-    "createdAt": "2026-12-07",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "hi"
@@ -1013,11 +1054,12 @@
     "decorativeChar": "♔",
     "highlight": "Shāh māt",
     "title": "Schack matt – vad det persiska uttrycket betyder",
-    "body": "Orden schack, schack matt, sjal, pyjamas, tulpan och karavan har alla rest in i svenskan från persiskan. 'Schack matt' kommer från shāh māt, som brukar översättas 'kungen är hjälplös' eller 'kungen är besegrad'. När uttrycket spreds via arabiskan blandades māt ihop med arabiskans ord för 'död' – därav den vanliga tolkningen 'kungen är död'."
+    "body": "Orden schack, schack matt, sjal, pyjamas, tulpan och karavan har alla rest in i svenskan från persiskan. 'Schack matt' kommer från shāh māt, som brukar översättas 'kungen är hjälplös' eller 'kungen är besegrad'. När uttrycket spreds via arabiskan blandades māt ihop med arabiskans ord för 'död' – därav den vanliga tolkningen 'kungen är död'.",
+    "dormant": true
   },
   {
     "id": "k_043",
-    "createdAt": "2026-12-04",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "hi",
@@ -1033,11 +1075,12 @@
     "decorativeChar": "G",
     "highlight": "Vinpressen som blev bokpress",
     "title": "Vad Gutenberg uppfann – och vad som redan fanns",
-    "body": "Johannes Gutenberg revolutionerade Europa i Mainz på 1440- och 1450-talet genom att kombinera lösa metalltyper, oljebaserad trycksvärta och en ombyggd skruvpress av samma slag som användes för vin och oliver. Lösa typer hade dock uppfunnits tidigare i Östasien: Bi Sheng gjorde dem i keramik i Kina omkring 1040, och i Korea trycktes boken Jikji med metalltyper 1377."
+    "body": "Johannes Gutenberg revolutionerade Europa i Mainz på 1440- och 1450-talet genom att kombinera lösa metalltyper, oljebaserad trycksvärta och en ombyggd skruvpress av samma slag som användes för vin och oliver. Lösa typer hade dock uppfunnits tidigare i Östasien: Bi Sheng gjorde dem i keramik i Kina omkring 1040, och i Korea trycktes boken Jikji med metalltyper 1377.",
+    "dormant": true
   },
   {
     "id": "k_044",
-    "createdAt": "2026-12-26",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "ry"
@@ -1100,11 +1143,12 @@
         "note": "Plural: носы́. Jämför eng. nose och ty. Nase.",
         "pronunciation": "[nos] · NÅS"
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_045",
-    "createdAt": "2026-12-15",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "ry"
@@ -1167,11 +1211,12 @@
         "note": "Jag bor: я живу́ (får ett v i presens!).",
         "pronunciation": "[ʐɨtʲ] · ZJYTJ"
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_046",
-    "createdAt": "2026-12-25",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "is"
@@ -1234,11 +1279,12 @@
         "note": "Bokstavligen 'synkast' eller 'bildsändning' (sjón + varp).",
         "pronunciation": "[ˈsjouːnvarp] · SJÅON-varp"
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_047",
-    "createdAt": "2026-12-12",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "is"
@@ -1301,11 +1347,12 @@
         "note": "Plural: jöklar. Besläktat med engelskans icicle ('isjökul'). Dubbel-l uttalas som tl.",
         "pronunciation": "[ˈjœːkʏtl̥] · JÖ-kytl"
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_048",
-    "createdAt": "2026-12-22",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "ty"
@@ -1363,11 +1410,12 @@
         "color": "ochre",
         "note": "Starkt verb (hat bekommen). Dubbelfälla mot både svenskans 'bekomma' och engelskans 'become'!"
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_049",
-    "createdAt": "2026-12-05",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "ty"
@@ -1425,11 +1473,12 @@
         "color": "terracotta",
         "note": "Bokstavligen 'glödpäron' (glühen + die Birne)."
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_050",
-    "createdAt": "2026-12-20",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "ke"
@@ -1489,11 +1538,12 @@
         "color": "purple",
         "note": "Från arabiskans al-qaly ('växtaska'). På engelska: potassium."
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_051",
-    "createdAt": "2026-12-03",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "ke"
@@ -1553,11 +1603,12 @@
         "color": "teal",
         "note": "Oxygenium betyder 'syrabildare' – Lavoisier trodde felaktigt att alla syror krävde syre."
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_052",
-    "createdAt": "2026-12-16",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "hi"
@@ -1616,11 +1667,12 @@
         "color": "stone",
         "note": "Apollo 11 landade den 20 juli 1969 med Neil Armstrong och Buzz Aldrin."
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_053",
-    "createdAt": "2026-12-21",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "mu"
@@ -1680,11 +1732,12 @@
         "color": "purple",
         "note": "Bokstavligen 'växande'. Motsatsen är decrescendo eller diminuendo."
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_054",
-    "createdAt": "2026-12-11",
+    "createdAt": "",
     "type": "exercise",
     "subjects": [
       "bi"
@@ -1743,11 +1796,12 @@
         "color": "purple",
         "note": "Varje liten kula är en egen pytteliten stenfrukt med en kärna inuti – nära släkt med körsbär och plommon."
       }
-    ]
+    ],
+    "dormant": true
   },
   {
     "id": "k_055",
-    "createdAt": "2026-12-27",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "ry"
@@ -1764,11 +1818,12 @@
       "Allt gott"
     ],
     "correctIndex": 1,
-    "explanation": "Спаси́бо drog ihop uttrycket спаси́ Бог ('må Gud rädda dig'). Precis som svenskans 'tack' speglar hur man tackade varandra i vardagen har ryskan bevarat en gammal välsignelse."
+    "explanation": "Спаси́бо drog ihop uttrycket спаси́ Бог ('må Gud rädda dig'). Precis som svenskans 'tack' speglar hur man tackade varandra i vardagen har ryskan bevarat en gammal välsignelse.",
+    "dormant": true
   },
   {
     "id": "k_056",
-    "createdAt": "2026-12-19",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "is"
@@ -1785,11 +1840,12 @@
       "Blixtnedslag"
     ],
     "correctIndex": 1,
-    "explanation": "Eldgos är sammansatt av eld (eld) och gos (utbrott, uppkastning). Samma rot syns i isländskans gjósa ('att spruta/välla fram'), som även gett namn åt ordet gejser."
+    "explanation": "Eldgos är sammansatt av eld (eld) och gos (utbrott, uppkastning). Samma rot syns i isländskans gjósa ('att spruta/välla fram'), som även gett namn åt ordet gejser.",
+    "dormant": true
   },
   {
     "id": "k_057",
-    "createdAt": "2026-12-02",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "ty"
@@ -1806,11 +1862,12 @@
       "En liten vit lögn"
     ],
     "correctIndex": 1,
-    "explanation": "Engelskans ord 'earworm' är faktiskt ett direkt översättningslån från tyskans Ohrwurm. På svenska kallar vi det oftast en låt på hjärnan – eller ibland öronmask."
+    "explanation": "Engelskans ord 'earworm' är faktiskt ett direkt översättningslån från tyskans Ohrwurm. På svenska kallar vi det oftast en låt på hjärnan – eller ibland öronmask.",
+    "dormant": true
   },
   {
     "id": "k_058",
-    "createdAt": "2026-12-23",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "fy"
@@ -1827,11 +1884,12 @@
       "Cirka 1 timme"
     ],
     "correctIndex": 1,
-    "explanation": "Avståndet till solen är omkring 150 miljoner kilometer och ljuset färdas i knappt 300 000 kilometer per sekund – det ger cirka 8 minuter och 20 sekunder. Det ljus du ser just nu lämnade alltså solen för drygt åtta minuter sedan."
+    "explanation": "Avståndet till solen är omkring 150 miljoner kilometer och ljuset färdas i knappt 300 000 kilometer per sekund – det ger cirka 8 minuter och 20 sekunder. Det ljus du ser just nu lämnade alltså solen för drygt åtta minuter sedan.",
+    "dormant": true
   },
   {
     "id": "k_059",
-    "createdAt": "2026-12-10",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "ma"
@@ -1848,11 +1906,12 @@
       "5 100"
     ],
     "correctIndex": 2,
-    "explanation": "Tricket (berömt genom en anekdot om den unge Carl Friedrich Gauss) är att para ihop ytterkanterna: 1+100 = 101, 2+99 = 101, och så vidare. Det blir 50 par gånger 101, alltså 5 050."
+    "explanation": "Tricket (berömt genom en anekdot om den unge Carl Friedrich Gauss) är att para ihop ytterkanterna: 1+100 = 101, 2+99 = 101, och så vidare. Det blir 50 par gånger 101, alltså 5 050.",
+    "dormant": true
   },
   {
     "id": "k_060",
-    "createdAt": "2026-12-01",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "hi"
@@ -1869,11 +1928,12 @@
       "Sista istidens slut i Norden"
     ],
     "correctIndex": 1,
-    "explanation": "Cheopspyramiden byggdes omkring 2560 f.Kr. – drygt 2 500 år före Kleopatra VII (ca 69–30 f.Kr.). Mellan hennes tid och månlandningen 1969 gick det däremot bara omkring 2 000 år."
+    "explanation": "Cheopspyramiden byggdes omkring 2560 f.Kr. – drygt 2 500 år före Kleopatra VII (ca 69–30 f.Kr.). Mellan hennes tid och månlandningen 1969 gick det däremot bara omkring 2 000 år.",
+    "dormant": true
   },
   {
     "id": "k_061",
-    "createdAt": "2026-12-28",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -1890,11 +1950,12 @@
       "Sälar"
     ],
     "correctIndex": 1,
-    "explanation": "Namnet kommer från latinets Insulae Canariae – 'Hundöarna' (av canis, hund), eftersom romerska resenärer berättade om stora hundar på öarna. Kanariefågeln döptes alltså efter öarna, inte tvärtom."
+    "explanation": "Namnet kommer från latinets Insulae Canariae – 'Hundöarna' (av canis, hund), eftersom romerska resenärer berättade om stora hundar på öarna. Kanariefågeln döptes alltså efter öarna, inte tvärtom.",
+    "dormant": true
   },
   {
     "id": "k_062",
-    "createdAt": "2026-12-24",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -1911,11 +1972,12 @@
       "Enbart svarta"
     ],
     "correctIndex": 1,
-    "explanation": "Tidiga odlade morötter i Centralasien och runt Medelhavet var oftast lila eller gula. De orange varianterna odlades fram och populariserades under 1600-talet, särskilt i Nederländerna."
+    "explanation": "Tidiga odlade morötter i Centralasien och runt Medelhavet var oftast lila eller gula. De orange varianterna odlades fram och populariserades under 1600-talet, särskilt i Nederländerna.",
+    "dormant": true
   },
   {
     "id": "k_063",
-    "createdAt": "2026-12-20",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -1932,11 +1994,12 @@
       "Flygpungekorre"
     ],
     "correctIndex": 1,
-    "explanation": "Flygekorrar och pälsfladdrare kan bara glidflyga mellan träd. Fladdermusen är ensam bland däggdjuren om äkta, aktiv flygförmåga med hudmembran spända mellan förlängda fingerben."
+    "explanation": "Flygekorrar och pälsfladdrare kan bara glidflyga mellan träd. Fladdermusen är ensam bland däggdjuren om äkta, aktiv flygförmåga med hudmembran spända mellan förlängda fingerben.",
+    "dormant": true
   },
   {
     "id": "k_064",
-    "createdAt": "2026-12-17",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -1953,11 +2016,12 @@
       "Argon"
     ],
     "correctIndex": 2,
-    "explanation": "Torr luft består till omkring 78 procent av kväve och bara drygt 21 procent av syre. Knappt en procent är argon, och koldioxiden utgör bara cirka 0,04 procent."
+    "explanation": "Torr luft består till omkring 78 procent av kväve och bara drygt 21 procent av syre. Knappt en procent är argon, och koldioxiden utgör bara cirka 0,04 procent.",
+    "dormant": true
   },
   {
     "id": "k_065",
-    "createdAt": "2026-12-13",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -1974,11 +2038,12 @@
       "Kairo"
     ],
     "correctIndex": 1,
-    "explanation": "Istanbul delas av sundet Bosporen, som skiljer den europeiska och den asiatiska delen av staden åt. Flera hängbroar och tunnlar knyter ihop världsdelarna för pendlare varje dag."
+    "explanation": "Istanbul delas av sundet Bosporen, som skiljer den europeiska och den asiatiska delen av staden åt. Flera hängbroar och tunnlar knyter ihop världsdelarna för pendlare varje dag.",
+    "dormant": true
   },
   {
     "id": "k_066",
-    "createdAt": "2026-12-09",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -1995,11 +2060,12 @@
       "Åtta"
     ],
     "correctIndex": 2,
-    "explanation": "Två mindre hjärtan pumpar blod genom gälarna, och ett tredje större hjärta pumpar det syresatta blodet ut i resten av kroppen. Dessutom innehåller blodet koppar (hemocyanin) i stället för järn, vilket gör det blåaktigt."
+    "explanation": "Två mindre hjärtan pumpar blod genom gälarna, och ett tredje större hjärta pumpar det syresatta blodet ut i resten av kroppen. Dessutom innehåller blodet koppar (hemocyanin) i stället för järn, vilket gör det blåaktigt.",
+    "dormant": true
   },
   {
     "id": "k_067",
-    "createdAt": "2026-12-05",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -2016,11 +2082,12 @@
       "X"
     ],
     "correctIndex": 2,
-    "explanation": "Bokstaven J (liksom Q) saknas helt bland alla 118 officiella kemiska beteckningar – även jod har beteckningen I och järn Fe. Däremot finns både W (volfram), Y (yttrium) och X i Xe (xenon)."
+    "explanation": "Bokstaven J (liksom Q) saknas helt bland alla 118 officiella kemiska beteckningar – även jod har beteckningen I och järn Fe. Däremot finns både W (volfram), Y (yttrium) och X i Xe (xenon).",
+    "dormant": true
   },
   {
     "id": "k_068",
-    "createdAt": "2026-11-29",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "pubquiz"
@@ -2037,11 +2104,12 @@
       "1975"
     ],
     "correctIndex": 1,
-    "explanation": "Söndagen den 3 september 1967 klockan 05.00 bytte hela Sverige från vänster- till högertrafik. I folkomröstningen 1955 hade en stor majoritet faktiskt röstat nej, men riksdagen beslutade senare att genomföra bytet ändå."
+    "explanation": "Söndagen den 3 september 1967 klockan 05.00 bytte hela Sverige från vänster- till högertrafik. I folkomröstningen 1955 hade en stor majoritet faktiskt röstat nej, men riksdagen beslutade senare att genomföra bytet ändå.",
+    "dormant": true
   },
   {
     "id": "k_069",
-    "createdAt": "2026-11-18",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ry",
@@ -2058,11 +2126,12 @@
     "decorativeChar": "*",
     "highlight": "namn · nafn · Name · nombre · и́мя",
     "title": "Ett enda ord för 'namn' som överlevt i tusentals år",
-    "body": "Urindoeuropeiskans rekonstruerade rot för 'namn' har visat sig ovanligt slitstark. Den lever fortfarande vidare i svenska namn, engelska name, tyska Name, isländska nafn, spanska nombre och ryska и́мя (ímja). Trots olika alfabet och årtusenden av ljudförändringar går släktskapet fortfarande att skönja."
+    "body": "Urindoeuropeiskans rekonstruerade rot för 'namn' har visat sig ovanligt slitstark. Den lever fortfarande vidare i svenska namn, engelska name, tyska Name, isländska nafn, spanska nombre och ryska и́мя (ímja). Trots olika alfabet och årtusenden av ljudförändringar går släktskapet fortfarande att skönja.",
+    "dormant": true
   },
   {
     "id": "k_070",
-    "createdAt": "2026-11-05",
+    "createdAt": "",
     "type": "textcard",
     "subjects": [
       "ry",
@@ -2078,11 +2147,12 @@
     "decorativeChar": "С",
     "highlight": "сто · hundert · hundred",
     "title": "Gränsen mellan k och s tvärs genom Europa",
-    "body": "Språkhistoriker brukar dela in indoeuropeiska språk efter vad som hände med vissa äldre k-ljud i ord som 'hundra'. I väst (kentumspråk) bevarades ett k- eller h-ljud – som i latinets centum (klassiskt uttalat med k), tyskans hundert, engelskans hundred och svenskans hundra. I spanskans ciento mjuknade k-ljudet först långt senare. I öst (satemspråk) blev ljudet i stället ett s, vilket syns i ryskans сто (sto)."
+    "body": "Språkhistoriker brukar dela in indoeuropeiska språk efter vad som hände med vissa äldre k-ljud i ord som 'hundra'. I väst (kentumspråk) bevarades ett k- eller h-ljud – som i latinets centum (klassiskt uttalat med k), tyskans hundert, engelskans hundred och svenskans hundra. I spanskans ciento mjuknade k-ljudet först långt senare. I öst (satemspråk) blev ljudet i stället ett s, vilket syns i ryskans сто (sto).",
+    "dormant": true
   },
   {
     "id": "k_071",
-    "createdAt": "2026-11-29",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "ty"
@@ -2099,11 +2169,12 @@
       "Brücke"
     ],
     "correctIndex": 0,
-    "explanation": "Engelskans k i slutljud blev ofta ett ch-ljud i tyskan under ljudskridningen: book–Buch, make–machen och cook–kochen."
+    "explanation": "Engelskans k i slutljud blev ofta ett ch-ljud i tyskan under ljudskridningen: book–Buch, make–machen och cook–kochen.",
+    "dormant": true
   },
   {
     "id": "k_072",
-    "createdAt": "2026-11-15",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "is"
@@ -2120,11 +2191,12 @@
       "Vind"
     ],
     "correctIndex": 1,
-    "explanation": "Sími betyder numera 'telefon', men är ett återupplivat fornnordiskt ord som ursprungligen betydde 'tråd' eller 'snöre' – med tanke på telegraf- och telefontrådarna."
+    "explanation": "Sími betyder numera 'telefon', men är ett återupplivat fornnordiskt ord som ursprungligen betydde 'tråd' eller 'snöre' – med tanke på telegraf- och telefontrådarna.",
+    "dormant": true
   },
   {
     "id": "k_073",
-    "createdAt": "2026-12-18",
+    "createdAt": "",
     "type": "quiz",
     "subjects": [
       "ry"
@@ -2141,7 +2213,8 @@
       "Till mig hör en bok"
     ],
     "correctIndex": 2,
-    "explanation": "Ryskan använder konstruktionen у меня́ есть кни́га ('hos mig finns bok') i stället för ett vanligt verb för 'att ha'. Även om verbet име́ть finns används det mest i formella eller abstrakta uttryck."
+    "explanation": "Ryskan använder konstruktionen у меня́ есть кни́га ('hos mig finns bok') i stället för ett vanligt verb för 'att ha'. Även om verbet име́ть finns används det mest i formella eller abstrakta uttryck.",
+    "dormant": true
   },
   {
     "id": "k_074",
@@ -4477,6 +4550,1021 @@
         "label": "Notvärde",
         "color": "purple",
         "note": "Fyra sextondelar motsvarar en fjärdedel."
+      }
+    ]
+  },
+  {
+    "id": "k_154",
+    "createdAt": "2027-01-02",
+    "type": "textcard",
+    "subjects": [
+      "yr",
+      "ke"
+    ],
+    "tags": [
+      "mureri",
+      "materiallära"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "trade",
+    "decorativeChar": "M",
+    "highlight": "Cement ≠ bruk ≠ betong",
+    "title": "Vad är skillnaden mellan cement, murbruk och betong?",
+    "body": "Cement är ett finmalet bindemedel (framställt genom upphettning av bland annat kalksten) som reagerar kemiskt med vatten och hårdnar. Murbruk och putsbruk blandas av bindemedel (cement, kalk eller en blandning), sand och vatten och används för att foga samman mursten eller täcka ytor. Betong bildas när cement och vatten blandas med grövre ballast – både sand och grus eller makadam – vilket ger ett starkt konstruktionsmaterial.",
+    "sources": [
+      {
+        "url": "https://www.boverket.se/",
+        "label": "Boverket"
+      },
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (cement, murbruk och betong)"
+      }
+    ]
+  },
+  {
+    "id": "k_155",
+    "createdAt": "2027-01-02",
+    "type": "textcard",
+    "subjects": [
+      "yr",
+      "fy"
+    ],
+    "tags": [
+      "vvs"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "trade",
+    "decorativeChar": "U",
+    "highlight": "Vattenlåsets enkla fysik",
+    "title": "Hur ett krökt rör stoppar avloppslukt",
+    "body": "Under handfat och diskhoar sitter ett vattenlås – ett U- eller koppformat rör som håller kvar en liten mängd vatten. Det stillastående vattnet fungerar som en tät spärr mot gaser och dålig lukt från avloppsledningen, samtidigt som nytt vatten pressas förbi. Om en golvbrunn står oanvänd länge kan vattnet dunsta bort, och då försvinner spärren tills nytt vatten fylls på.",
+    "sources": [
+      {
+        "url": "https://www.sakervatten.se/",
+        "label": "Säker Vatten (branschregler)"
+      },
+      {
+        "url": "https://www.boverket.se/",
+        "label": "Boverket (byggregler om avlopp)"
+      }
+    ]
+  },
+  {
+    "id": "k_156",
+    "createdAt": "2027-01-02",
+    "type": "textcard",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "byggteknik",
+      "materiallära"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "trade",
+    "decorativeChar": "∥",
+    "highlight": "c/c 600",
+    "title": "Vad byggmåttet c/c egentligen betyder",
+    "body": "Förkortningen c/c står för ”centrum till centrum” och anger avståndet från mitten av en regel till mitten av nästa – inte det fria utrymmet emellan dem. I svenskt träbyggande är c/c 600 mm ett vanligt standardmått, eftersom det passar mot vanliga standardbredder på isoler- och byggskivor (exempelvis 1 200 mm bred gips). Det minskar både mätarbete och kapspill.",
+    "sources": [
+      {
+        "url": "https://www.traguiden.se/",
+        "label": "Träguiden – Svenskt Trä"
+      },
+      {
+        "url": "https://www.boverket.se/",
+        "label": "Boverket"
+      }
+    ]
+  },
+  {
+    "id": "k_157",
+    "createdAt": "2027-01-02",
+    "type": "textcard",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "snickeri",
+      "materiallära"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "trade",
+    "decorativeChar": "T",
+    "highlight": "Träets fiberriktning",
+    "title": "Varför en träbit nästan bara rör sig på bredden",
+    "body": "Trä är ett hygroskopiskt material som tar upp och avger fukt i takt med luftfuktigheten. Men det krymper och sväller mycket ojämnt: längs med fibrerna är rörelsen försumbar (typiskt runt någon tiondels procent), medan bredd- och tvärsriktningen kan röra sig flera procent – mest tangentiellt längs årsringarna. Därför konstrueras möbler och breda skivor så att träet kan röra sig utan att spricka.",
+    "sources": [
+      {
+        "url": "https://www.svenskttra.se/",
+        "label": "Svenskt Trä"
+      },
+      {
+        "url": "https://www.traguiden.se/",
+        "label": "Träguiden (träets fuktrörelser)"
+      }
+    ]
+  },
+  {
+    "id": "k_158",
+    "createdAt": "2027-01-02",
+    "type": "textcard",
+    "subjects": [
+      "yr",
+      "ke"
+    ],
+    "tags": [
+      "svetsning",
+      "materiallära"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "trade",
+    "decorativeChar": "Cr",
+    "highlight": "Skyddet i rostfritt stål",
+    "title": "Den osynliga hinnan som stoppar rost",
+    "body": "Rostfritt stål motstår korrosion tack vare legeringsämnet krom (enligt standard minst 10,5 procent). När kromet möter syre bildas en mycket tunn, tät hinna av kromoxid på ytan – ett passivskikt som kan återskapas om ytan repas. Vid svetsning uppstår missfärgade oxidskikt som kan försvaga skyddet lokalt, vilket är skälet till att rostfria svetsar ofta betas eller rengörs mekaniskt efteråt.",
+    "sources": [
+      {
+        "url": "https://www.jernkontoret.se/",
+        "label": "Jernkontoret (rostfritt stål)"
+      },
+      {
+        "url": "https://www.svets.se/",
+        "label": "Svetskommissionen"
+      }
+    ]
+  },
+  {
+    "id": "k_159",
+    "createdAt": "2027-01-02",
+    "type": "textcard",
+    "subjects": [
+      "yr",
+      "fy"
+    ],
+    "tags": [
+      "fordonsteknik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "trade",
+    "decorativeChar": "4",
+    "highlight": "Fyrtaktaren i fyra slag",
+    "title": "Insug, kompression, arbete, avgas",
+    "body": "I en vanlig fyrtakts förbränningsmotor krävs fyra kolvslag – två hela varv på vevaxeln – för varje arbetscykel. Först dras luft (och i många bensinmotorer bränsle) in under insugningstakten. Sedan komprimeras blandningen, antänds i arbetstakten så att kolven pressas nedåt, och slutligen trycks avgaserna ut. Ventilernas öppning och stängning styrs i noggrann takt av kamaxeln.",
+    "sources": [
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (fyrtaktsmotor)"
+      },
+      {
+        "url": "https://www.tekniskamuseet.se/",
+        "label": "Tekniska museet"
+      }
+    ]
+  },
+  {
+    "id": "k_160",
+    "createdAt": "2027-01-02",
+    "type": "textcard",
+    "subjects": [
+      "yr",
+      "hi"
+    ],
+    "tags": [
+      "hantverkshistoria",
+      "snickeri"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "theme": "trade",
+    "decorativeChar": "Y",
+    "highlight": "Klyva före såga",
+    "title": "När plankor spräcktes längs fibrerna i stället för att sågas",
+    "body": "Innan vattendrivna sågverk blev vanliga i Norden var det tidskrävande och dyrt att såga långa stockar för hand. Timmermän kunde i stället klyva stocken med yxa och kilar längs träets fibrer. Ytan krävde mer bearbetning än en maskinsågad bräda, men eftersom fibrerna hölls samman stod sådant virke ofta emot fukt och röta väl.",
+    "sources": [
+      {
+        "url": "https://www.nordiskamuseet.se/",
+        "label": "Nordiska museet (äldre trähantverk)"
+      },
+      {
+        "url": "https://www.svenskttra.se/",
+        "label": "Svenskt Trä"
+      }
+    ]
+  },
+  {
+    "id": "k_161",
+    "createdAt": "2027-01-02",
+    "type": "post",
+    "subjects": [
+      "yr",
+      "ma"
+    ],
+    "tags": [
+      "mätteknik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "image": "",
+    "imageAlt": "",
+    "title": "Skjutmåttet – fyra mätningar i ett enda verktyg",
+    "body": "Ett klassiskt skjutmått klarar betydligt mer än att mäta tjocklek. De stora käftarna mäter yttermått (som diametern på en bult), de mindre hornen upptill mäter innermått (som ett rörs insida), den tunna stickan baktill mäter djup i hål och spår, och baksidan vid mäthuvudet kan användas som avsatsmått mot en kant. På ett analogt skjutmått kombineras huvudskalan med en nonieskala, ofta för avläsning ner mot 0,02–0,1 mm.",
+    "sources": [
+      {
+        "url": "https://www.sis.se/",
+        "label": "SIS – Svenska institutet för standarder"
+      },
+      {
+        "url": "https://www.tekniskamuseet.se/",
+        "label": "Tekniska museet"
+      }
+    ]
+  },
+  {
+    "id": "k_162",
+    "createdAt": "2027-01-02",
+    "type": "post",
+    "subjects": [
+      "yr",
+      "hi"
+    ],
+    "tags": [
+      "mureri",
+      "byggteknik",
+      "hantverkshistoria"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "image": "",
+    "imageAlt": "",
+    "title": "Murförband – därför läggs aldrig fogarna rakt över varandra",
+    "body": "Om tegelstenar staplades rakt ovanpå varandra skulle väggen lätt spricka längs raka vertikala fogar och bli känsligare för sidokrafter. I ett murförband förskjuts stenarna så att stötfogarna överlappas och lasterna fördelas bredare nedåt i muren. Olika förband känns igen på hur löpstenar (långsidan utåt) och koppstenar (kortsidan utåt) varvas – till exempel löpförband i många nyare fasader och kryss- eller munkförband i äldre murverk.",
+    "sources": [
+      {
+        "url": "https://www.nordiskamuseet.se/",
+        "label": "Nordiska museet (murverk)"
+      },
+      {
+        "url": "https://www.boverket.se/",
+        "label": "Boverket"
+      }
+    ]
+  },
+  {
+    "id": "k_163",
+    "createdAt": "2027-01-02",
+    "type": "exercise",
+    "subjects": [
+      "yr",
+      "fy"
+    ],
+    "tags": [
+      "ellära",
+      "måttenheter"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 grundenheter i ellära – vad mäts i vad?",
+    "teaserItems": [
+      "Volt (V)",
+      "Ampere (A)",
+      "Ohm (Ω)"
+    ],
+    "items": [
+      {
+        "itemId": "e_yr_001",
+        "prompt": "Volt (V)",
+        "answer": "Elektrisk spänning",
+        "label": "Storhet",
+        "color": "blue",
+        "note": "Kan liknas vid vattentrycket i en slang. I svenska vägguttag är nominell växelspänning 230 V."
+      },
+      {
+        "itemId": "e_yr_002",
+        "prompt": "Ampere (A)",
+        "answer": "Elektrisk ström",
+        "label": "Storhet",
+        "color": "ochre",
+        "note": "Anger hur mycket elektrisk laddning som passerar per sekund – likt flödet i slangen."
+      },
+      {
+        "itemId": "e_yr_003",
+        "prompt": "Ohm (Ω)",
+        "answer": "Elektrisk resistans",
+        "label": "Storhet",
+        "color": "terracotta",
+        "note": "Enligt Ohms lag gäller sambandet U = R · I (spänning = resistans gånger ström)."
+      },
+      {
+        "itemId": "e_yr_004",
+        "prompt": "Watt (W)",
+        "answer": "Elektrisk effekt",
+        "label": "Storhet",
+        "color": "sage",
+        "note": "Mäter energi per sekund. För likström gäller P = U · I."
+      },
+      {
+        "itemId": "e_yr_005",
+        "prompt": "Kilowattimme (kWh)",
+        "answer": "Elektrisk energi",
+        "label": "Storhet",
+        "color": "purple",
+        "note": "Motsvarar 1 000 watt under en timme (3,6 megajoule). Det är denna enhet som brukar synas på elfakturan."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.elsakerhetsverket.se/",
+        "label": "Elsäkerhetsverket"
+      },
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (elektriska enheter)"
+      }
+    ]
+  },
+  {
+    "id": "k_164",
+    "createdAt": "2027-01-02",
+    "type": "exercise",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "ritningsläsning"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 vanliga begrepp inom ritningsläsning",
+    "teaserItems": [
+      "Skala 1:50",
+      "Sektion",
+      "Tolerans"
+    ],
+    "items": [
+      {
+        "itemId": "e_yr_006",
+        "prompt": "Skala 1:50",
+        "answer": "1 cm på ritningen motsvarar 50 cm i verkligheten",
+        "label": "Ritningsterm",
+        "color": "blue",
+        "note": "Vanlig byggskala för planritningar på mindre byggnader. 1:100 är mer översiktlig, medan 1:10 används för detaljer."
+      },
+      {
+        "itemId": "e_yr_007",
+        "prompt": "Planritning",
+        "answer": "Vy sedd uppifrån i ett horisontellt snitt",
+        "label": "Ritningsterm",
+        "color": "sage",
+        "note": "Visar rumsindelning, väggtjocklek, dörrar, fönster och ofta fast inredning."
+      },
+      {
+        "itemId": "e_yr_008",
+        "prompt": "Sektion (genomskärning)",
+        "answer": "Vy rakt genom objektet längs en markerad snittlinje",
+        "label": "Ritningsterm",
+        "color": "terracotta",
+        "note": "Används för att visa dolda höjder, vägguppbyggnad, bjälklag och inre konstruktion."
+      },
+      {
+        "itemId": "e_yr_009",
+        "prompt": "Fasadritning",
+        "answer": "Byggnadens utsida sedd rakt framifrån",
+        "label": "Ritningsterm",
+        "color": "ochre",
+        "note": "Anges ofta per väderstreck och visar taklutning, fönsterplacering och marknivå."
+      },
+      {
+        "itemId": "e_yr_010",
+        "prompt": "Tolerans",
+        "answer": "Tillåten avvikelse från det nominella måttet",
+        "label": "Ritningsterm",
+        "color": "purple",
+        "note": "Ingen detalj kan tillverkas helt utan avvikelse; toleransen anger hur stor skillnad som fortfarande är godtagbar."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.sis.se/",
+        "label": "SIS (standarder för tekniska ritningar)"
+      },
+      {
+        "url": "https://www.boverket.se/",
+        "label": "Boverket"
+      }
+    ]
+  },
+  {
+    "id": "k_165",
+    "createdAt": "2027-01-02",
+    "type": "exercise",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "arbetsmiljö"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 begrepp inom arbetsmiljö och säkerhet",
+    "teaserItems": [
+      "Tillbud",
+      "Riskbedömning",
+      "Ergonomi"
+    ],
+    "items": [
+      {
+        "itemId": "e_yr_011",
+        "prompt": "Tillbud",
+        "answer": "En oönskad händelse som hade kunnat leda till skada",
+        "label": "Arbetsmiljö",
+        "color": "ochre",
+        "note": "Till exempel ett föremål som faller från en ställning utan att träffa någon. Rapportering hjälper till att förebygga olyckor."
+      },
+      {
+        "itemId": "e_yr_012",
+        "prompt": "Riskbedömning",
+        "answer": "Genomgång av vad som kan skada och hur det förebyggs",
+        "label": "Arbetsmiljö",
+        "color": "blue",
+        "note": "Väger samman både sannolikheten för en händelse och hur allvarlig följden kan bli."
+      },
+      {
+        "itemId": "e_yr_013",
+        "prompt": "Åtgärdstrappan",
+        "answer": "Prioriteringsordning: ta bort risken först, skydda sist",
+        "label": "Arbetsmiljö",
+        "color": "sage",
+        "note": "Personlig skyddsutrustning används när risken inte kan tas bort eller begränsas på högre nivå."
+      },
+      {
+        "itemId": "e_yr_014",
+        "prompt": "Ergonomi",
+        "answer": "Anpassning av arbete, verktyg och miljö efter människan",
+        "label": "Arbetsmiljö",
+        "color": "teal",
+        "note": "Omfattar bland annat arbetsställningar, lyft, belysning, ljud och återhämtning."
+      },
+      {
+        "itemId": "e_yr_015",
+        "prompt": "Skyddsombud",
+        "answer": "Arbetstagarnas valda företrädare i arbetsmiljöfrågor",
+        "label": "Arbetsmiljö",
+        "color": "terracotta",
+        "note": "Utses normalt på arbetsställen med minst fem regelbundet anställda och samverkar med arbetsgivaren."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.av.se/",
+        "label": "Arbetsmiljöverket (systematiskt arbetsmiljöarbete)"
+      }
+    ]
+  },
+  {
+    "id": "k_166",
+    "createdAt": "2027-01-02",
+    "type": "exercise",
+    "subjects": [
+      "yr",
+      "te"
+    ],
+    "tags": [
+      "svetsning"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "ttsLang": "",
+    "title": "5 vanliga svetsmetoder – vad betyder förkortningarna?",
+    "teaserItems": [
+      "MMA",
+      "MIG",
+      "TIG"
+    ],
+    "items": [
+      {
+        "itemId": "e_yr_016",
+        "prompt": "MMA (pinnsvets)",
+        "answer": "Manuell metallbågsvetsning med belagd elektrod",
+        "label": "Svetsmetod",
+        "color": "stone",
+        "note": "Höljet på elektroden bildar skyddsgas och slagg över smältbadet, vilket gör metoden användbar även utomhus."
+      },
+      {
+        "itemId": "e_yr_017",
+        "prompt": "MIG",
+        "answer": "Metall-inert gas-svetsning",
+        "label": "Svetsmetod",
+        "color": "blue",
+        "note": "Använder matad tråd och en inert skyddsgas (t.ex. argon) som inte reagerar med smältan – vanligt vid aluminium."
+      },
+      {
+        "itemId": "e_yr_018",
+        "prompt": "MAG",
+        "answer": "Metall-aktiv gas-svetsning",
+        "label": "Svetsmetod",
+        "color": "ochre",
+        "note": "Samma princip som MIG men med aktiv gas (t.ex. koldioxid eller blandgas) – mycket vanlig för olegerat stål."
+      },
+      {
+        "itemId": "e_yr_019",
+        "prompt": "TIG",
+        "answer": "Volfram-inert gas-svetsning",
+        "label": "Svetsmetod",
+        "color": "purple",
+        "note": "Ljusbågen brinner mot en icke-smältande volframelektrod. Ger hög precision, ofta för rostfritt stål och tunna godstjocklekar."
+      },
+      {
+        "itemId": "e_yr_020",
+        "prompt": "Gassvetsning",
+        "answer": "Svetsning med bränngas- och syrgaslåga (t.ex. acetylen)",
+        "label": "Svetsmetod",
+        "color": "terracotta",
+        "note": "Förekommer bland annat för tunnväggiga rör, reparationer och besläktade arbeten som hårdlödning och gasskärning."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.svets.se/",
+        "label": "Svetskommissionen"
+      },
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (svetsning)"
+      }
+    ]
+  },
+  {
+    "id": "k_167",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "subjects": [
+      "yr",
+      "fy"
+    ],
+    "tags": [
+      "ellära",
+      "måttenheter"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vilken elektrisk storhet mäts i enheten ohm (Ω)?",
+    "options": [
+      "Spänning",
+      "Ström",
+      "Resistans",
+      "Effekt"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ohm (Ω) är SI-enheten för elektrisk resistans, alltså hur starkt ett material eller en komponent motverkar strömmen. Enheten är uppkallad efter den tyske fysikern Georg Simon Ohm.",
+    "sources": [
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (ohm)"
+      },
+      {
+        "url": "https://www.elsakerhetsverket.se/",
+        "label": "Elsäkerhetsverket"
+      }
+    ]
+  },
+  {
+    "id": "k_168",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "vvs",
+      "mätteknik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad anger beteckningen DN på ett rör eller en ventil (t.ex. DN 50)?",
+    "options": [
+      "Maximalt drifttryck i bar",
+      "Nominell diameter – ett standardiserat storleksnamn",
+      "Rörets exakta godstjocklek i millimeter",
+      "Högsta tillåtna vattentemperatur"
+    ],
+    "correctIndex": 1,
+    "explanation": "DN står för ”diamètre nominal” (nominell diameter). Beteckningen gör det lättare att kombinera rör och ventiler i samma storleksklass; det faktiska inner- eller yttermåttet i millimeter kan variera något beroende på material och tryckklass.",
+    "sources": [
+      {
+        "url": "https://www.sis.se/",
+        "label": "SIS (rörstandarder, DN)"
+      },
+      {
+        "url": "https://www.sakervatten.se/",
+        "label": "Säker Vatten"
+      }
+    ]
+  },
+  {
+    "id": "k_169",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "byggteknik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Varför placeras en ångspärr normalt nära den varma insidan av en isolerad yttervägg i svenskt klimat?",
+    "options": [
+      "För att stoppa regn utifrån från att nå fasaden",
+      "För att hindra varm, fuktig inomhusluft från att nå kalla delar och kondensera",
+      "För att bära takets snölast",
+      "För att fungera som huvudskydd mot trafikbuller"
+    ],
+    "correctIndex": 1,
+    "explanation": "Varm inomhusluft rymmer betydligt mer vattenånga än kall utomhusluft. Om den når kalla skikt längre ut i väggen kan ångan kondensera till vätska och bidra till fukt- och mögelproblem. Regn utifrån stoppas av fasad och vindskydd på utsidan.",
+    "sources": [
+      {
+        "url": "https://www.traguiden.se/",
+        "label": "Träguiden (ångspärr och fukt)"
+      },
+      {
+        "url": "https://www.boverket.se/",
+        "label": "Boverket"
+      }
+    ]
+  },
+  {
+    "id": "k_170",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "snickeri",
+      "materiallära"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad skiljer kärnved från splintved i en trädstam?",
+    "options": [
+      "Kärnveden ligger ytterst och är alltid mjukare",
+      "Kärnveden är den inre, äldre veden som ofta står emot röta bättre",
+      "Splintveden är helt död och leder inget vatten",
+      "Orden är synonymer för gran och furu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Splintveden sitter i den yttre delen av stammen och transporterar vatten i det levande trädet. Kärnveden är den inre, äldre delen som slutat leda vatten – hos bland annat furu och ek innehåller den naturliga ämnen som ger bättre rötbeständighet.",
+    "sources": [
+      {
+        "url": "https://www.svenskttra.se/",
+        "label": "Svenskt Trä (kärnved och splintved)"
+      },
+      {
+        "url": "https://www.traguiden.se/",
+        "label": "Träguiden – Svenskt Trä"
+      }
+    ]
+  },
+  {
+    "id": "k_171",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "subjects": [
+      "yr",
+      "fy"
+    ],
+    "tags": [
+      "fordonsteknik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad är bromsvätskans huvuduppgift i en personbils hydrauliska bromssystem?",
+    "options": [
+      "Att smörja bromsbeläggen mot skivan",
+      "Att leda bort värme från motorn",
+      "Att i princip okomprimerbart överföra kraften från pedalen till bromsoken",
+      "Att förhindra att däcken fryser fast"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vätskor låter sig i princip inte komprimeras, så trycket från bromspedalen överförs direkt genom ledningarna till bromsoken. Vanlig glykolbaserad bromsvätska är dessutom hygroskopisk (drar åt sig fukt), vilket med tiden sänker kokpunkten om den inte byts.",
+    "sources": [
+      {
+        "url": "https://www.transportstyrelsen.se/",
+        "label": "Transportstyrelsen"
+      },
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (hydraulisk broms)"
+      }
+    ]
+  },
+  {
+    "id": "k_172",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "subjects": [
+      "yr",
+      "ke"
+    ],
+    "tags": [
+      "materiallära"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Vad är det främsta syftet med att varmförzinka (galvanisera) en stålkonstruktion?",
+    "options": [
+      "Att göra stålet lättare att forma i kyla",
+      "Att skydda stålet mot rost med ett zinkskikt",
+      "Att minska stålets elektriska ledningsförmåga",
+      "Att göra stålet omagnetiskt"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zinkskiktet skyddar stålet både som barriär mot luft och fukt och genom katodiskt skydd (offeranod). Eftersom zink är oädlare än järn korroderar zinken i första hand även om ytan får en liten repa.",
+    "sources": [
+      {
+        "url": "https://www.jernkontoret.se/",
+        "label": "Jernkontoret"
+      },
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (varmförzinkning)"
+      }
+    ]
+  },
+  {
+    "id": "k_173",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "quizVariant": "ranking",
+    "subjects": [
+      "yr",
+      "ma"
+    ],
+    "tags": [
+      "mätteknik",
+      "måttenheter"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Ordna längdenheterna från minst till störst.",
+    "options": [
+      "Millimeter",
+      "Centimeter",
+      "Decimeter",
+      "Meter",
+      "Kilometer"
+    ],
+    "optionDetails": [
+      "0,001 m",
+      "0,01 m",
+      "0,1 m",
+      "1 m",
+      "1 000 m"
+    ],
+    "explanation": "Måttenheterna tillhör metersystemet (SI). Inom många hantverksyrken anges ritningsmått direkt i millimeter, vilket minskar behovet av decimaler och kommatecken.",
+    "sources": [
+      {
+        "url": "https://www.sis.se/",
+        "label": "SIS (SI-enheter och mått)"
+      },
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (metersystemet)"
+      }
+    ]
+  },
+  {
+    "id": "k_174",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "quizVariant": "ranking",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "arbetsmiljö"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Ordna stegen i arbetsmiljöns åtgärdstrappa från första prioritet till sista utväg.",
+    "options": [
+      "Eliminera risken helt",
+      "Byt ut farliga ämnen eller metoder mot mindre farliga",
+      "Tekniska skydd (t.ex. avskärmning eller ventilation)",
+      "Organisatoriska åtgärder (t.ex. rutiner och utbildning)",
+      "Personlig skyddsutrustning (t.ex. hjälm och hörselskydd)"
+    ],
+    "optionDetails": [
+      "Ta bort källan till risken",
+      "Substitutionsprincipen",
+      "Begränsar risken vid källan",
+      "Styr hur arbetet utförs",
+      "Används när övriga steg inte räcker"
+    ],
+    "explanation": "Principen bygger på att det normalt är säkrare att ta bort eller bygga bort en risk än att enbart förlita sig på att individen bär rätt skyddsutrustning vid varje tillfälle.",
+    "sources": [
+      {
+        "url": "https://www.av.se/",
+        "label": "Arbetsmiljöverket (åtgärdstrappan)"
+      }
+    ]
+  },
+  {
+    "id": "k_175",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "quizVariant": "ranking",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "ellära",
+      "mätteknik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Ordna dessa vanliga ledarareor för kopparkabel från tunnast till tjockast.",
+    "options": [
+      "1,5 mm²",
+      "2,5 mm²",
+      "4 mm²",
+      "6 mm²",
+      "10 mm²"
+    ],
+    "optionDetails": [
+      "Ofta vid 10 A-grupper",
+      "Ofta vid 16 A-grupper",
+      "Grövre grupp- eller apparatledning",
+      "Högre strömbelastning",
+      "Grövre matarledning"
+    ],
+    "explanation": "Tvärsnittsarean mäts i kvadratmillimeter (mm²). Ju större ström som ska gå genom en kopparledare, desto större area behövs generellt för att begränsa värmeutveckling och spänningsfall.",
+    "sources": [
+      {
+        "url": "https://www.elsakerhetsverket.se/",
+        "label": "Elsäkerhetsverket"
+      },
+      {
+        "url": "https://www.sis.se/",
+        "label": "SIS (elinstallationsregler)"
+      }
+    ]
+  },
+  {
+    "id": "k_176",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "quizVariant": "ranking",
+    "subjects": [
+      "yr",
+      "ke"
+    ],
+    "tags": [
+      "materiallära",
+      "svetsning"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Ordna dessa metaller från lägst till högst smältpunkt.",
+    "options": [
+      "Tenn",
+      "Bly",
+      "Aluminium",
+      "Koppar",
+      "Järn"
+    ],
+    "optionDetails": [
+      "ca 232 °C",
+      "ca 327 °C",
+      "ca 660 °C",
+      "ca 1 085 °C",
+      "ca 1 538 °C"
+    ],
+    "explanation": "Skillnaderna i smältpunkt avgör hur metallerna bearbetas och fogas samman. Mjuklödning använder lågsmältande legeringar som tenn, medan svetsning i koppar eller järn kräver betydligt högre temperaturer.",
+    "sources": [
+      {
+        "url": "https://www.jernkontoret.se/",
+        "label": "Jernkontoret"
+      },
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (smältpunkter för metaller)"
+      }
+    ]
+  },
+  {
+    "id": "k_177",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "quizVariant": "ranking",
+    "subjects": [
+      "yr",
+      "ma"
+    ],
+    "tags": [
+      "ritningsläsning",
+      "mätteknik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Ordna dessa ritningsskalor från störst detaljnivå (minst verklig yta per centimeter) till mest översikt.",
+    "options": [
+      "1:1",
+      "1:10",
+      "1:50",
+      "1:100",
+      "1:500"
+    ],
+    "optionDetails": [
+      "Full skala (1 cm = 1 cm)",
+      "Detaljritning (1 cm = 10 cm)",
+      "Planritning (1 cm = 0,5 m)",
+      "Byggnadsöversikt (1 cm = 1 m)",
+      "Situationsplan (1 cm = 5 m)"
+    ],
+    "explanation": "Skalan visar förhållandet mellan mått på ritningen och mått i verkligheten. Ju större talet efter kolonet är, desto mer förminskad är avbildningen – därför ritas beslag ofta i 1:1 eller 1:10 och hela tomter i 1:500.",
+    "sources": [
+      {
+        "url": "https://www.sis.se/",
+        "label": "SIS (skalor på ritningar)"
+      },
+      {
+        "url": "https://www.boverket.se/",
+        "label": "Boverket"
+      }
+    ]
+  },
+  {
+    "id": "k_178",
+    "createdAt": "2027-01-02",
+    "type": "quiz",
+    "quizVariant": "ranking",
+    "subjects": [
+      "yr"
+    ],
+    "tags": [
+      "fordonsteknik"
+    ],
+    "startDate": "",
+    "endDate": "",
+    "yearly": false,
+    "question": "Ordna de fyra takterna i en fyrtaktsmotor i rätt följd från arbetscykelns början.",
+    "options": [
+      "Insugningstakt",
+      "Kompressionstakt",
+      "Arbetstakt",
+      "Avgastakt"
+    ],
+    "optionDetails": [
+      "Kolven rör sig nedåt, luft/bränsle tas in",
+      "Kolven rör sig uppåt och komprimerar",
+      "Förbränning driver kolven nedåt",
+      "Kolven rör sig uppåt och pressar ut avgaser"
+    ],
+    "explanation": "De fyra takterna utgör tillsammans en arbetscykel på två varv av vevaxeln. Ventilerna öppnar under insugnings- och avgastakten och hålls stängda under kompression och arbete.",
+    "sources": [
+      {
+        "url": "https://www.ne.se/",
+        "label": "NE (fyrtaktsmotor)"
+      },
+      {
+        "url": "https://www.tekniskamuseet.se/",
+        "label": "Tekniska museet"
       }
     ]
   }

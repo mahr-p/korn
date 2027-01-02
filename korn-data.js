@@ -80,6 +80,7 @@
       }
       if (!p.createdAt) warn("publiceringsdatum saknas.");
       if (p.yearly !== undefined && typeof p.yearly !== "boolean") err("yearly måste vara true eller false.");
+      if (p.dormant !== undefined && typeof p.dormant !== "boolean") err("dormant måste vara true eller false.");
       if (!p.yearly && p.startDate && p.endDate && p.startDate > p.endDate) err("slutdatum ligger före startdatum.");
       if (p.sources !== undefined) {
         if (!Array.isArray(p.sources) || p.sources.length > 2) err("sources får innehålla högst två länkar.");
